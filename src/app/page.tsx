@@ -480,30 +480,52 @@ export default function Home() {
               </motion.p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6 mb-12">
+            <div className="grid md:grid-cols-3 gap-6 mb-12 items-stretch">
               {[
                 {
                   icon: MapPin,
                   title: "Localização",
-                  info: "Estrada Haroldo Soares Glavan, 3010",
-                  subinfo: "Cacupé, Florianópolis - SC",
+                  content: (
+                    <>
+                      <p className="text-lg font-medium mb-1">Estrada Haroldo Soares Glavan, 3010</p>
+                      <p className="text-sm opacity-80">Cacupé, Florianópolis - SC</p>
+                    </>
+                  ),
                   link: "https://maps.google.com/?q=Taipei+Coffee+House+Cacupe",
                   delay: 0
                 },
                 {
                   icon: Phone,
                   title: "Telefone",
-                  info: "(48) 98500-8964",
-                  subinfo: "WhatsApp disponível",
+                  content: (
+                    <>
+                      <p className="text-lg font-medium mb-1">(48) 98500-8964</p>
+                      <p className="text-sm opacity-80">WhatsApp disponível</p>
+                    </>
+                  ),
                   link: "https://wa.me/5548985008964",
                   delay: 0.1
                 },
                 {
                   icon: Calendar,
                   title: "Horário",
-                  info: "Ter-Sex: 11h-20h",
-                  subinfo: "Sáb: 10h-20h | Dom: 10h-19h",
-                  link: null,
+                  content: (
+                    <div className="space-y-1">
+                      <p className="text-base sm:text-lg font-medium leading-snug">
+                        Ter e Qua: 11h–19h <span className="hidden sm:inline">|</span> <span className="block sm:inline">Qui e Sex: 11h–20h</span>
+                      </p>
+                      <p className="text-sm opacity-85">
+                        Sáb: 10h–20h | Dom: 10h–19h
+                      </p>
+                      <p className="text-xs opacity-75">
+                        Segunda-feira: Fechado
+                      </p>
+                      <p className="text-[11px] opacity-70 pt-1 italic">
+                        * Em feriados, consulte horários no Google
+                      </p>
+                    </div>
+                  ),
+                  link: "https://maps.google.com/?q=Taipei+Coffee+House+Cacupe",
                   delay: 0.2
                 }
               ].map((item, index) => (
@@ -513,30 +535,18 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: item.delay }}
-                  whileHover={{ scale: 1.05 }}
-                  className="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all cursor-pointer"
+                  whileHover={{ scale: 1.03 }}
+                  className="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-all cursor-pointer h-full flex flex-col justify-center"
                 >
-                  {item.link ? (
-                    <a href={item.link} target="_blank" rel="noopener noreferrer" className="block">
-                      <div className="flex flex-col items-center text-center">
-                        <div className="bg-white/20 p-4 rounded-full mb-4">
-                          <item.icon size={32} />
-                        </div>
-                        <p className="text-xl font-serif mb-2 font-semibold">{item.title}</p>
-                        <p className="text-lg font-medium mb-1">{item.info}</p>
-                        <p className="text-sm opacity-80">{item.subinfo}</p>
-                      </div>
-                    </a>
-                  ) : (
+                  <a href={item.link} target="_blank" rel="noopener noreferrer" className="block w-full h-full flex flex-col items-center justify-center">
                     <div className="flex flex-col items-center text-center">
                       <div className="bg-white/20 p-4 rounded-full mb-4">
                         <item.icon size={32} />
                       </div>
                       <p className="text-xl font-serif mb-2 font-semibold">{item.title}</p>
-                      <p className="text-lg font-medium mb-1">{item.info}</p>
-                      <p className="text-sm opacity-80">{item.subinfo}</p>
+                      {item.content}
                     </div>
-                  )}
+                  </a>
                 </motion.div>
               ))}
             </div>
