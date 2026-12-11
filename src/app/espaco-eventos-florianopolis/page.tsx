@@ -73,7 +73,7 @@ export default function EspacoEventos() {
               fill
               className="object-cover object-[center_35%]"
               priority
-              quality={90}
+              quality={75}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-taipei-red/80 via-taipei-brown/70 to-taipei-red/80" />
           </div>

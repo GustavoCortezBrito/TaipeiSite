@@ -37,7 +37,7 @@ export default function CafeteriaComEspacoKids() {
               className="object-cover"
               style={{ objectPosition: "center 65%" }} // Ajuste preciso para enquadrar mais da parte de baixo do parquinho
               priority
-              quality={90}
+              quality={75}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-taipei-red/55 via-taipei-brown/40 to-taipei-brown/60" />
           </div>

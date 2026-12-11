@@ -416,7 +416,7 @@ export default function Menu() {
         {/* Hero */}
         <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <Image src="/images/menu/cafe-especial.jpg" alt="Menu Taipei Coffee House" fill className="object-cover object-[center_45%]" priority quality={90} />
+            <Image src="/images/menu/cafe-especial.jpg" alt="Menu Taipei Coffee House" fill className="object-cover object-[center_45%]" priority quality={75} />
             <div className="absolute inset-0 bg-gradient-to-br from-taipei-brown/80 via-taipei-red/60 to-taipei-brown/80" />
           </div>
           <div className="relative text-center px-4 z-10">

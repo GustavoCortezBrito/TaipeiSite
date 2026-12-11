@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "./globals.css";
+import Tracking from "@/components/Tracking";
+import JsonLd from "@/components/JsonLd";
+import { businessSchema, websiteSchema } from "@/lib/schema";
 
-// IDs de Rastreamento
-const META_PIXEL_ID = "1004217395784376";
-const GA_TRACKING_ID = "G-6CJ4J83H41";
+// IDs do Google Analytics e do Meta Pixel: src/lib/site.ts (carregados em src/components/Tracking.tsx, com consentimento)
 
 export const metadata: Metadata = {
   title: "Taipei Coffee House | Café e Brunch em Cacupé - Florianópolis",
   description: "Café e restaurante em Florianópolis com vista para o mar. Brunch, almoço e cafés especiais em Cacupé. Experiência gastronômica única.",
-  keywords: ["restaurante florianópolis", "brunch florianópolis", "café florianópolis", "restaurante cacupé", "vista para o mar", "eventos florianópolis"],
   authors: [{ name: "Taipei Coffee House" }],
   creator: "Taipei Coffee House",
   publisher: "Taipei Coffee House",
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "Taipei Coffee House",
     images: [
       {
-        url: "https://www.taipeicoffeehouse.com.br/images/hero/hero-main.jpg",
+        url: "https://www.taipeicoffeehouse.com.br/og/home.jpg",
         width: 1200,
         height: 630,
         alt: "Taipei Coffee House - Cacupé, Florianópolis",
@@ -44,15 +43,13 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Taipei Coffee House | Café e Brunch em Cacupé - Florianópolis",
     description: "Café e restaurante em Florianópolis com vista para o mar. Brunch, almoço e cafés especiais em Cacupé.",
-    images: ["https://www.taipeicoffeehouse.com.br/images/hero/hero-main.jpg"],
+    images: ["https://www.taipeicoffeehouse.com.br/og/home.jpg"],
   },
   icons: {
     icon: "/favicon.png",
     apple: "/apple-touch-icon.png",
   },
-  verification: {
-    google: "google9cd2227f30a2ba37",
-  },
+  // A verificação do Search Console é pelo arquivo public/google9cd2227f30a2ba37.html.
 };
 
 export default function RootLayout({
@@ -71,46 +68,10 @@ export default function RootLayout({
         <meta name="ICBM" content="-27.4817, -48.5208" />
       </head>
       <body className="antialiased">
-        {/* Google Analytics */}
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_TRACKING_ID}');
-          `}
-        </Script>
-
-        {/* Meta Pixel */}
-        <Script id="meta-pixel" strategy="afterInteractive">
-          {`
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '${META_PIXEL_ID}');
-            fbq('track', 'PageView');
-          `}
-        </Script>
-        <noscript>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            height="1"
-            width="1"
-            style={{ display: "none" }}
-            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
-            alt=""
-          />
-        </noscript>
+        <JsonLd data={businessSchema} />
+        <JsonLd data={websiteSchema} />
         {children}
+        <Tracking />
       </body>
     </html>
   );

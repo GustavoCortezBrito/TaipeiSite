@@ -40,7 +40,7 @@ export default function EventosSociais() {
               fill
               className="object-cover object-[center_30%]"
               priority
-              quality={90}
+              quality={75}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-taipei-red/50 via-taipei-brown/40 to-taipei-brown/60" />
           </div>

@@ -1,0 +1,39 @@
+/**
+ * Dados do negócio usados nos dados estruturados (JSON-LD), na política de privacidade
+ * e nas tags. Uma fonte só: se mudar aqui, confira o rodapé (src/components/Footer.tsx)
+ * e o Perfil da Empresa no Google, que precisam dizer o mesmo.
+ */
+export const SITE_URL = "https://www.taipeicoffeehouse.com.br";
+export const GA_TRACKING_ID = "G-6CJ4J83H41";
+export const META_PIXEL_ID = "1004217395784376";
+
+export const business = {
+  name: "Taipei Coffee House",
+  description:
+    "Café e restaurante em Cacupé, Florianópolis, com vista para o mar. Brunch, almoço, cafés especiais, espaço kids e eventos.",
+  telephone: "+55 48 98500-8964",
+  email: "contato@taipeicoffeehouse.com.br",
+  address: {
+    streetAddress: "Estrada Haroldo Soares Glavan, 3010",
+    addressLocality: "Florianópolis",
+    addressRegion: "SC",
+    postalCode: "88050-005",
+    addressCountry: "BR",
+    neighborhood: "Cacupé",
+  },
+  mapsUrl: "https://maps.google.com/?q=Taipei+Coffee+House+Cacupe+Florianopolis",
+  logo: `${SITE_URL}/logo-taipei.png`,
+  image: `${SITE_URL}/og/home.jpg`,
+  sameAs: [
+    "https://www.instagram.com/taipeicoffeehouse/",
+    "https://www.facebook.com/taipeicoffeehouse",
+    "https://www.linkedin.com/company/taipei-coffee-house/",
+  ],
+  // Mesmo horário da seção "Horários" da página inicial (src/app/page.tsx). Segunda: fechado.
+  openingHours: [
+    { days: ["Tuesday", "Wednesday"], opens: "11:00", closes: "19:00" },
+    { days: ["Thursday", "Friday"], opens: "11:00", closes: "20:00" },
+    { days: ["Saturday"], opens: "10:00", closes: "20:00" },
+    { days: ["Sunday"], opens: "10:00", closes: "19:00" },
+  ],
+} as const;

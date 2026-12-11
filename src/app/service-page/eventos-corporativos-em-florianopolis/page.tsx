@@ -49,7 +49,7 @@ export default function EventosCorporativos() {
               fill
               className="object-cover object-[center_35%]"
               priority
-              quality={90}
+              quality={75}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-taipei-brown/70 via-taipei-sage/50 to-taipei-brown/70" />
           </div>

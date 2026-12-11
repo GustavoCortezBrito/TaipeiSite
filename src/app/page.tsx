@@ -30,7 +30,7 @@ export default function Home() {
               fill
               className="object-cover object-center md:object-[center_35%]"
               priority
-              quality={90}
+              quality={75}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-taipei-brown/80 via-taipei-red/60 to-taipei-brown/80" />
           </div>

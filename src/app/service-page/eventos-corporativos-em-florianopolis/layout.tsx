@@ -1,9 +1,10 @@
 import { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Eventos Corporativos em Florianópolis | Taipei Coffee House",
   description: "Espaço para eventos corporativos em Florianópolis. Reuniões, workshops, treinamentos e confraternizações com estrutura completa e vista para o mar.",
-  keywords: ["eventos corporativos florianópolis", "reuniões empresariais", "workshops florianópolis", "espaço corporativo cacupé", "eventos empresariais"],
   alternates: {
     canonical: "https://www.taipeicoffeehouse.com.br/service-page/eventos-corporativos-em-florianopolis",
   },
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     url: "https://www.taipeicoffeehouse.com.br/service-page/eventos-corporativos-em-florianopolis",
     type: "website",
     locale: "pt_BR",
+    images: [{ url: "https://www.taipeicoffeehouse.com.br/og/eventos.jpg", width: 1200, height: 630, alt: "Eventos corporativos no Taipei Coffee House" }],
   },
 };
 
@@ -21,5 +23,10 @@ export default function EventosCorporativosLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema([{ name: "Eventos Corporativos", path: "/service-page/eventos-corporativos-em-florianopolis" }])} />
+      {children}
+    </>
+  );
 }

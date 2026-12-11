@@ -2,6 +2,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin } from "lucide-react";
 import TrackingLink from "@/components/TrackingLink";
+import CookiePreferencesButton from "@/components/CookiePreferencesButton";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -174,6 +175,12 @@ export default function Footer() {
           transition={{ duration: 0.6, delay: 0.4 }}
         >
           <p>&copy; {currentYear} Taipei Coffee House. Todos os direitos reservados.</p>
+          <p className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
+            <Link href="/politica-de-privacidade" className="hover:text-white transition-colors underline-offset-2 hover:underline">
+              Política de Privacidade
+            </Link>
+            <CookiePreferencesButton className="hover:text-white transition-colors underline-offset-2 hover:underline" />
+          </p>
         </motion.div>
       </div>
     </footer>

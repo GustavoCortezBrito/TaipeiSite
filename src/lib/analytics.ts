@@ -40,27 +40,51 @@ declare global {
       params?: EventParams
     ) => void;
     dataLayer?: unknown[];
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
 /**
- * Função principal para enviar eventos ao GA4
- * 
+ * Evento padrão do Meta Pixel equivalente a cada evento do GA4, para os públicos de
+ * remarketing (planos/plano-remarketing.md). Eventos sem equivalente não vão ao Pixel.
+ */
+const PIXEL_EVENT: Partial<Record<EventName, string>> = {
+  click_whatsapp: 'Contact',
+  click_ligar: 'Contact',
+  click_reserva: 'Schedule',
+  form_submit_reserva: 'Schedule',
+  form_submit_eventos: 'Lead',
+  click_como_chegar: 'FindLocation',
+  click_menu: 'ViewContent',
+};
+
+/**
+ * Função principal para enviar eventos ao GA4 (e ao Meta Pixel, quando há equivalente).
+ * As duas etiquetas só existem depois que o visitante aceita os cookies
+ * (src/components/Tracking.tsx); antes disso, nada é enviado.
+ *
  * @param eventName - Nome do evento (ex: 'click_whatsapp')
  * @param params - Parâmetros adicionais do evento
  */
 export const trackEvent = (eventName: EventName, params?: EventParams): void => {
-  // Verifica se o gtag está disponível
-  if (typeof window === 'undefined' || !window.gtag) {
-    console.warn('GA4 não está carregado');
-    return;
-  }
+  if (typeof window === 'undefined') return;
 
   // Adiciona informações automáticas
   const eventParams: EventParams = {
     page_path: window.location.pathname,
     ...params,
   };
+
+  const pixelEvent = PIXEL_EVENT[eventName];
+  if (pixelEvent && window.fbq) {
+    window.fbq('track', pixelEvent, {
+      content_name: eventParams.cta_name ?? eventName,
+      content_category: getPageSection(window.location.pathname),
+    });
+  }
+
+  // Sem consentimento o gtag não existe
+  if (!window.gtag) return;
 
   // Envia o evento
   window.gtag('event', eventName, eventParams);

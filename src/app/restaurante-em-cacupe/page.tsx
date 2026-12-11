@@ -23,7 +23,7 @@ export default function RestauranteEmCacupe() {
               fill
               className="object-cover object-[center_50%]"
               priority
-              quality={90}
+              quality={75}
             />
             <div className="absolute inset-0 bg-gradient-to-br from-taipei-brown/85 via-taipei-red/40 to-taipei-brown/85" />
           </div>
