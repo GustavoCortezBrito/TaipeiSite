@@ -3,8 +3,9 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Escolha do visitante sobre cookies de análise e publicidade (LGPD), guardada no
- * próprio navegador. Mesmo modelo do site da GeoForte.
+ * Escolha do visitante sobre cookies de publicidade, guardada no próprio navegador. O Meta Pixel
+ * fica ligado até a pessoa recusar ("denied"); os sinais de anúncio do Google só com "granted".
+ * O Google Analytics não depende dela.
  * "pending": valor no servidor, antes de saber a escolha; "unset": ninguém escolheu ainda.
  */
 export type Consent = "pending" | "unset" | "granted" | "denied";

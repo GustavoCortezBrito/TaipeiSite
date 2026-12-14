@@ -28,6 +28,7 @@ export default function Home() {
               src="/images/eventos/espaco-frente-eventos.jpg"
               alt="Lounge de eventos do Taipei"
               fill
+              sizes="100vw"
               className="object-cover object-center md:object-[center_35%]"
               priority
               quality={75}
@@ -194,6 +195,7 @@ export default function Home() {
                       src="/images/sobre/fundadora.jpg"
                       alt="Daiane Shuai — Fundadora do Taipei Coffee House"
                       fill
+                      sizes="(min-width: 768px) 330px, 290px"
                       className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-taipei-brown/30 to-transparent" />
@@ -212,6 +214,7 @@ export default function Home() {
                       src="/images/sobre/daiane-jornal.png"
                       alt="Daiane Shuai em reportagem sobre o Taipei Coffee House"
                       fill
+                      sizes="(min-width: 768px) 210px, 190px"
                       className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-taipei-brown/20 to-transparent" />
@@ -244,6 +247,7 @@ export default function Home() {
                       src="/images/sobre/taiwan-scenic.png"
                       alt="Paisagem da Ilha de Taiwan"
                       fill
+                      sizes="(min-width: 768px) 330px, 290px"
                       className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-taipei-brown/30 to-transparent" />
@@ -262,6 +266,7 @@ export default function Home() {
                       src="/images/sobre/cacupe-front-sea.png"
                       alt="Taipei Coffee House frente-mar em Cacupé"
                       fill
+                      sizes="(min-width: 768px) 210px, 190px"
                       className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-taipei-brown/20 to-transparent" />
@@ -417,6 +422,7 @@ export default function Home() {
                     src={item.src}
                     alt={item.alt}
                     fill
+                    sizes="(min-width: 1024px) 760px, 100vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-taipei-brown/95 via-taipei-brown/40 to-transparent group-hover:via-taipei-brown/50 transition-all duration-300" />

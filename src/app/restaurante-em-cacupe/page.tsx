@@ -18,10 +18,11 @@ export default function RestauranteEmCacupe() {
         <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
             <Image
-              src="/images/ambiente/vista-mar.jpg"
+              src="/images/hero/hero-vista.jpg"
               alt="Vista para o mar do restaurante em Cacupé"
               fill
-              className="object-cover object-[center_50%]"
+              sizes="100vw"
+              className="object-cover object-[center_68%]"
               priority
               quality={75}
             />
@@ -90,6 +91,7 @@ export default function RestauranteEmCacupe() {
                   src="/images/ambiente/almoco-pessoas.png"
                   alt="Clientes aproveitando o almoço no restaurante em Cacupé"
                   fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-taipei-brown/85 via-taipei-brown/30 to-transparent" />
@@ -196,6 +198,7 @@ export default function RestauranteEmCacupe() {
                   src="/images/ambiente/almoco-pratos.png"
                   alt="Pratos gourmet servidos no almoço do Taipei Coffee House"
                   fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </motion.div>

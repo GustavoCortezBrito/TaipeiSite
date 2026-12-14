@@ -31,6 +31,7 @@ interface TrackingLinkProps {
   className?: string;
   target?: string;
   rel?: string;
+  "aria-label"?: string;
   onClick?: () => void;
 }
 
@@ -56,6 +57,7 @@ export default function TrackingLink({
   className,
   target,
   rel,
+  "aria-label": ariaLabel,
   onClick,
 }: TrackingLinkProps) {
   const pathname = usePathname();
@@ -133,6 +135,7 @@ export default function TrackingLink({
         className={className}
         target={target}
         rel={rel || (target === '_blank' ? 'noopener noreferrer' : undefined)}
+        aria-label={ariaLabel}
         onClick={handleClick}
       >
         {children}
@@ -141,7 +144,7 @@ export default function TrackingLink({
   }
 
   return (
-    <Link href={href} className={className} target={target} onClick={handleClick}>
+    <Link href={href} className={className} target={target} aria-label={ariaLabel} onClick={handleClick}>
       {children}
     </Link>
   );

@@ -38,6 +38,7 @@ export default function EventosSociais() {
               src="/images/pessoas-evento.jpg"
               alt="Eventos sociais no Taipei Coffee House"
               fill
+              sizes="100vw"
               className="object-cover object-[center_30%]"
               priority
               quality={75}
@@ -115,7 +116,7 @@ export default function EventosSociais() {
                   whileHover={{ scale: 1.03 }}
                   className="relative h-56 md:h-72 rounded-2xl overflow-hidden shadow-lg"
                 >
-                  <Image src={img.src} alt={img.alt} fill className="object-cover" />
+                  <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-taipei-brown/30 to-transparent" />
                 </motion.div>
               ))}

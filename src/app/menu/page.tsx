@@ -73,7 +73,7 @@ const menuData: MenuCategory[] = [
     sections: [
       {
         title: "Brunch Especial Taipei",
-        subtitle: "Sabado e Domingo - das 10h30 as 12h30",
+        subtitle: "Sabado e Domingo - das 10h as 13h",
         items: [
           { name: "Brunch Taipei", description: "Mini croissants puros, mini pao de queijo, fatia de bolo, fatia de pao de campanha, maca, fatias de mussarela, fatias de presunto, ramekin de manteiga, ramekin de geleia (do nosso emporio), suco de laranja, cafe com leite ou chocolate quente." },
         ],
@@ -416,7 +416,7 @@ export default function Menu() {
         {/* Hero */}
         <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <Image src="/images/menu/cafe-especial.jpg" alt="Menu Taipei Coffee House" fill className="object-cover object-[center_45%]" priority quality={75} />
+            <Image src="/images/menu/cafe-especial.jpg" alt="Menu Taipei Coffee House" fill sizes="100vw" className="object-cover object-[center_45%]" priority quality={75} />
             <div className="absolute inset-0 bg-gradient-to-br from-taipei-brown/80 via-taipei-red/60 to-taipei-brown/80" />
           </div>
           <div className="relative text-center px-4 z-10">

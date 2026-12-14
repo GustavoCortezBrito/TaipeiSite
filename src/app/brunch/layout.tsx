@@ -4,7 +4,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Brunch em Florianópolis com Vista Mar | Taipei Coffee House",
-  description: "Brunch especial aos finais de semana em Florianópolis. Pratos autorais, cafés especiais e vista para o mar em Cacupé. Reserve sua mesa!",
+  description: "Brunch especial aos finais de semana em Florianópolis. Pratos autorais, cafés especiais e vista para o mar em Cacupé.",
   alternates: {
     canonical: "https://www.taipeicoffeehouse.com.br/brunch",
   },

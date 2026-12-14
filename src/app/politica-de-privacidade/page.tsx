@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import CookiePreferencesButton from "@/components/CookiePreferencesButton";
 import { business } from "@/lib/site";
 
-const UPDATED_AT = "11 de dezembro de 2026";
+const UPDATED_AT = "14 de dezembro de 2026";
 const a = business.address;
 
 function Section({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
@@ -53,19 +53,19 @@ export default function PoliticaDePrivacidadePage() {
               WhatsApp, com os dados que você decidir enviar.
             </p>
             <p>
-              <strong>Navegação, só se você aceitar os cookies:</strong> páginas visitadas, cliques em botões (como
-              WhatsApp, reserva e &ldquo;como chegar&rdquo;), tipo de aparelho e navegador, cidade aproximada e a origem
-              da visita. Veja a seção de cookies.
+              <strong>Navegação:</strong> páginas visitadas, cliques em botões (como WhatsApp, reserva e
+              &ldquo;como chegar&rdquo;), tipo de aparelho e navegador, cidade aproximada e a origem da visita. Esses
+              dados são usados em estatísticas do site. Veja a seção de cookies.
             </p>
           </Section>
 
           <Section title="3. Para que usamos os dados">
             <ul className="list-disc pl-6 space-y-2">
               <li>Responder ao seu contato e organizar reservas e eventos.</li>
-              <li>Entender como o site é usado e melhorá-lo (Google Analytics).</li>
+              <li>Entender como o site é usado e melhorá-lo, com estatísticas (Google Analytics).</li>
               <li>
-                Mostrar anúncios do {business.name} no Instagram, no Facebook e no Google a quem já visitou o site
-                (remarketing), apenas com o seu consentimento.
+                Mostrar anúncios do {business.name} a quem já visitou o site (remarketing): no Instagram e no
+                Facebook, enquanto você não recusar; no Google, só se você aceitar.
               </li>
             </ul>
           </Section>
@@ -73,20 +73,23 @@ export default function PoliticaDePrivacidadePage() {
           <Section title="4. Base legal">
             <p>
               Para responder ao seu contato, usamos os dados para atender ao seu pedido (procedimentos preliminares a
-              um contrato, art. 7º, V, da LGPD). Para medição e publicidade, usamos o seu consentimento (art. 7º, I),
-              que pode ser retirado a qualquer momento.
+              um contrato, art. 7º, V, da LGPD). Para as estatísticas do site e para a publicidade no Instagram e no
+              Facebook (Meta Pixel), usamos o nosso legítimo interesse em saber como o site é usado e em divulgar o café
+              a quem já o visitou (art. 7º, IX); você pode se opor a qualquer momento (art. 18, § 2º), em
+              &ldquo;Recusar anúncios&rdquo; (para a publicidade) ou pelo e-mail da seção 10. Para os anúncios no Google,
+              usamos o seu consentimento (art. 7º, I), que pode ser retirado a qualquer momento.
             </p>
           </Section>
 
           <Section title="5. Com quem compartilhamos">
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                <strong>Google</strong> (Google Analytics e, se houver campanha, Google Ads): medição e anúncios, só
-                com consentimento.
+                <strong>Google</strong> (Google Analytics e, se houver campanha, Google Ads): estatísticas do site e,
+                só com o seu consentimento, anúncios.
               </li>
               <li>
-                <strong>Meta</strong> (Meta Pixel, Instagram, Facebook e WhatsApp): anúncios, só com consentimento, e
-                as conversas que você iniciar pelo WhatsApp.
+                <strong>Meta</strong> (Meta Pixel, Instagram, Facebook e WhatsApp): páginas visitadas e cliques em
+                botões, para anúncios, enquanto você não recusar; e as conversas que você iniciar pelo WhatsApp.
               </li>
               <li>
                 <strong>Resend</strong>: serviço que entrega ao nosso e-mail as mensagens enviadas pelos formulários.
@@ -112,16 +115,22 @@ export default function PoliticaDePrivacidadePage() {
 
           <Section id="cookies" title="8. Cookies">
             <p>
-              O site só ativa cookies de medição e de publicidade depois que você clica em &ldquo;Aceitar&rdquo; no aviso
-              de cookies. Se recusar, o site funciona normalmente, sem essas ferramentas.
+              O site usa o Google Analytics para estatísticas e o Meta Pixel para publicidade, ativos desde a sua
+              entrada no site. Os cookies de anúncios do Google só são ativados depois que você clica em
+              &ldquo;Aceitar&rdquo; no aviso de cookies. Se clicar em &ldquo;Recusar anúncios&rdquo;, o Pixel do Meta é
+              desligado, os cookies de anúncio são apagados e o site funciona normalmente.
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                <strong>Google Analytics</strong> (cookies <code>_ga</code>): medir visitas e cliques.
+                <strong>Google Analytics</strong> (cookies <code>_ga</code>): medir visitas e cliques. Para não ser medido, você pode usar o complemento de desativação do Google Analytics para o navegador ou pedir pelo e-mail da seção 10.
               </li>
               <li>
-                <strong>Meta Pixel</strong> (cookies <code>_fbp</code> e <code>_fbc</code>): medir visitas vindas de
-                anúncios e mostrar anúncios a quem já visitou o site.
+                <strong>Meta Pixel</strong> (cookies <code>_fbp</code>, <code>_fbc</code>): medir visitas vindas de
+                anúncios e mostrar anúncios a quem já visitou o site; ativo até você recusar.
+              </li>
+              <li>
+                <strong>Anúncios do Google</strong> (cookies <code>_gcl_*</code>): a mesma finalidade, só com o seu
+                aceite.
               </li>
               <li>
                 <strong>Armazenamento local</strong> (<code>taipei-consent</code>): guarda a sua escolha no aviso de

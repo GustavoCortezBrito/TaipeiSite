@@ -71,6 +71,7 @@ export default function EspacoEventos() {
               src="/images/eventos/bar-eventos.jpg"
               alt="Espaço para eventos no Taipei Coffee House"
               fill
+              sizes="100vw"
               className="object-cover object-[center_35%]"
               priority
               quality={75}
@@ -138,6 +139,7 @@ export default function EspacoEventos() {
     src="/images/hero/hero-main.jpg"
     alt="Decoração de eventos exclusivos com balões de frente para o mar"
     fill
+    sizes="(min-width: 768px) 50vw, 100vw"
     className="object-cover"
   />
 </motion.div>
@@ -151,6 +153,7 @@ export default function EspacoEventos() {
     src="/images/eventos/espaco-2andar.jpg"
     alt="Espaço do segundo andar para eventos"
     fill
+    sizes="(min-width: 768px) 50vw, 100vw"
     className="object-cover"
   />
 </motion.div>

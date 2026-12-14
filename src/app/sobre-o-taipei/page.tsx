@@ -63,6 +63,7 @@ export default function SobreOTaipei() {
               src="/images/sobre/historia.jpg"
               alt="Taipei Coffee House - Nossa História e Cultura Taiwanesa"
               fill
+              sizes="100vw"
               className="object-cover object-[center_70%]"
               priority
               quality={75}
@@ -163,7 +164,7 @@ export default function SobreOTaipei() {
                   whileHover={{ scale: 1.03, y: -4 }}
                   className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-xl"
                 >
-                  <Image src={img.src} alt={img.alt} fill className="object-cover" />
+                  <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 330px, 33vw" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-taipei-brown/30 to-transparent" />
                 </motion.div>
               ))}

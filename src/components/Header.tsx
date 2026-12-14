@@ -85,7 +85,7 @@ export default function Header() {
               <motion.li key={item.href} whileHover={{ y: -2 }} whileTap={{ y: 0 }}>
                 <Link
                   href={item.href}
-                  className="text-taipei-brown hover:text-taipei-red transition-colors relative group font-medium"
+                  className="text-taipei-ink hover:text-taipei-red transition-colors relative group font-medium"
                 >
                   {item.label}
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-taipei-red transition-all group-hover:w-full" />
@@ -97,7 +97,7 @@ export default function Header() {
             <li ref={dropdownRef} className="relative">
               <button
                 onClick={() => setEventosOpen(!eventosOpen)}
-                className="flex items-center gap-1 text-taipei-brown hover:text-taipei-red transition-colors font-medium relative group"
+                className="flex items-center gap-1 text-taipei-ink hover:text-taipei-red transition-colors font-medium relative group"
               >
                 Eventos
                 <motion.span animate={{ rotate: eventosOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
@@ -126,10 +126,10 @@ export default function Header() {
                           <item.icon size={18} className="text-taipei-red" />
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-taipei-brown group-hover:text-taipei-red transition-colors">
+                          <p className="text-sm font-medium text-taipei-ink group-hover:text-taipei-red transition-colors">
                             {item.label}
                           </p>
-                          <p className="text-xs text-taipei-brown/60">{item.desc}</p>
+                          <p className="text-xs text-taipei-ink/90">{item.desc}</p>
                         </div>
                       </Link>
                     ))}
@@ -189,7 +189,7 @@ export default function Header() {
                     <Link
                       href={item.href}
                       onClick={() => setIsOpen(false)}
-                      className="block text-taipei-brown hover:text-taipei-red transition-colors py-2"
+                      className="block text-taipei-ink hover:text-taipei-red transition-colors py-2"
                     >
                       {item.label}
                     </Link>
@@ -200,7 +200,7 @@ export default function Header() {
                 <motion.li initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: menuItems.length * 0.1 }}>
                   <button
                     onClick={() => setMobileEventosOpen(!mobileEventosOpen)}
-                    className="flex items-center justify-between w-full text-taipei-brown hover:text-taipei-red transition-colors py-2"
+                    className="flex items-center justify-between w-full text-taipei-ink hover:text-taipei-red transition-colors py-2"
                   >
                     Eventos
                     <motion.span animate={{ rotate: mobileEventosOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
@@ -221,7 +221,7 @@ export default function Header() {
                             <Link
                               href={item.href}
                               onClick={() => { setIsOpen(false); setMobileEventosOpen(false); }}
-                              className="block text-taipei-brown/80 hover:text-taipei-red transition-colors py-1.5 text-sm"
+                              className="block text-taipei-ink hover:text-taipei-red transition-colors py-1.5 text-sm"
                             >
                               {item.label}
                             </Link>

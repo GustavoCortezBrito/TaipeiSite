@@ -34,6 +34,7 @@ export default function CafeteriaComEspacoKids() {
               src="/images/parquinho-kids-cacupe.jpg"
               alt="Espaco kids do Taipei Coffee House em Cacupe"
               fill
+              sizes="100vw"
               className="object-cover"
               style={{ objectPosition: "center 65%" }} // Ajuste preciso para enquadrar mais da parte de baixo do parquinho
               priority
@@ -93,6 +94,7 @@ export default function CafeteriaComEspacoKids() {
                   src="/images/parquinho-kids-cacupe.jpg"
                   alt="Parquinho do Taipei Coffee House"
                   fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                   style={{ objectPosition: "center 50%" }} // Ajuste de enquadramento da foto lateral
                 />
@@ -172,6 +174,7 @@ export default function CafeteriaComEspacoKids() {
                   src="/images/pet-friendly-cacupe.png"
                   alt="Pet friendly no Taipei Coffee House"
                   fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
               </motion.div>

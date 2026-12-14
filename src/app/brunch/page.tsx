@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AnimatedSection from "@/components/AnimatedSection";
 import ContactSection from "@/components/ContactSection";
-import TrackingLink from "@/components/TrackingLink";
 import { motion } from "framer-motion";
 import { Clock, UtensilsCrossed, Coffee, Sparkles, Plus } from "lucide-react";
 import Image from "next/image";
@@ -60,6 +59,7 @@ export default function Brunch() {
               src="/images/brunch/brunch-hero.png"
               alt="Brunch do Taipei Coffee House em Cacupé"
               fill
+              sizes="100vw"
               className="object-cover object-[center_45%]"
               priority
               quality={75}
@@ -132,7 +132,7 @@ export default function Brunch() {
                   whileHover={{ scale: 1.05 }}
                   className="relative h-80 rounded-2xl overflow-hidden shadow-lg"
                 >
-                  <Image src={img.src} alt={img.alt} fill className="object-cover" />
+                  <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                 </motion.div>
               ))}
             </div>
@@ -222,7 +222,7 @@ export default function Brunch() {
               <div className="w-24 h-1 bg-white mx-auto mb-8" />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="max-w-xl mx-auto">
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -242,31 +242,6 @@ export default function Brunch() {
                 >
                   Conheça o Espaço
                 </motion.a>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="bg-white/10 backdrop-blur-sm p-8 rounded-2xl flex flex-col"
-              >
-                <h3 className="text-2xl font-serif mb-4">Reservas</h3>
-                <p className="opacity-90 leading-relaxed mb-6">
-                  Recomendamos reserva prévia, especialmente aos domingos. Entre em contato pelo 
-                  WhatsApp ou Instagram para garantir sua mesa.
-                </p>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <TrackingLink
-                    href="https://wa.me/5548985008964"
-                    trackingType="whatsapp"
-                    ctaName="whatsapp_brunch_reserva"
-                    clickLocation="Brunch Page - Reserva Section"
-                    target="_blank"
-                    className="inline-block bg-white text-taipei-red px-8 py-3 rounded-full font-semibold hover:bg-taipei-cream transition-colors"
-                  >
-                    Fazer Reserva
-                  </TrackingLink>
-                </motion.div>
               </motion.div>
             </div>
           </div>

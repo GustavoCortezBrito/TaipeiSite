@@ -60,8 +60,8 @@ const PIXEL_EVENT: Partial<Record<EventName, string>> = {
 
 /**
  * Função principal para enviar eventos ao GA4 (e ao Meta Pixel, quando há equivalente).
- * As duas etiquetas só existem depois que o visitante aceita os cookies
- * (src/components/Tracking.tsx); antes disso, nada é enviado.
+ * O GA4 mede todas as visitas; o Pixel também, menos para quem recusa os anúncios
+ * (src/components/Tracking.tsx), e aí nada vai ao Meta.
  *
  * @param eventName - Nome do evento (ex: 'click_whatsapp')
  * @param params - Parâmetros adicionais do evento
@@ -83,7 +83,7 @@ export const trackEvent = (eventName: EventName, params?: EventParams): void => 
     });
   }
 
-  // Sem consentimento o gtag não existe
+  // Pode não existir se o script do Google foi bloqueado pelo navegador
   if (!window.gtag) return;
 
   // Envia o evento
@@ -140,7 +140,7 @@ export const trackLigarClick = (params: {
 }) => {
   trackEvent('click_ligar', {
     ...params,
-    link_url: 'tel:+554832332747',
+    link_url: 'tel:+5548985008964',
   });
 };
 
