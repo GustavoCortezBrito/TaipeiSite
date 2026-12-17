@@ -60,6 +60,8 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <head>
+        {/* Comprova que o site é do Taipei, no cadastro do perfil de empresa no ChatGPT */}
+        <meta name="business-profile-verification" content="pTbhXQHri7h2XaS-B_Gmn7kLvz9nXZSG81bKW9Rl0ko" />
         <meta name="theme-color" content="#A84544" />
         <meta name="format-detection" content="telephone=yes" />
         <meta name="geo.region" content="BR-SC" />
