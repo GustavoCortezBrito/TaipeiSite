@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Restaurante em Cacupé | Taipei Coffee House",
-    description: "Restaurante em Cacupé com vista para o mar and gastronomia especial.",
+    description: "Restaurante em Cacupé com vista para o mar e gastronomia especial.",
     url: "https://www.taipeicoffeehouse.com.br/restaurante-em-cacupe",
     type: "website",
     locale: "pt_BR",

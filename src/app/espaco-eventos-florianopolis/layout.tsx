@@ -4,7 +4,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Espaço para Eventos em Florianópolis | Taipei Coffee House",
-  description: "Espaço para eventos em Florianópolis com vista para o mar. Aniversários, formaturas, eventos corporativos e celebrações especiais em Cacupé.",
+  description: "Espaço para eventos e festas em Florianópolis, com vista para o mar em Cacupé. Aniversários, formaturas, confraternizações e eventos corporativos.",
   alternates: {
     canonical: "https://www.taipeicoffeehouse.com.br/espaco-eventos-florianopolis",
   },

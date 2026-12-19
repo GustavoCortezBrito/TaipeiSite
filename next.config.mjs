@@ -30,6 +30,29 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
+      // Endereços antigos que o Search Console mostrava como 404 (19/12/2026):
+      // o antigo do brunch e uma antiga versão em inglês
+      {
+        source: '/brunch-florianopolis',
+        destination: '/brunch',
+        permanent: true,
+      },
+      {
+        source: '/en',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/en/:path+',
+        destination: '/:path+',
+        permanent: true,
+      },
+      // Página de agendamento do Wix que ainda recebe links (Semrush, 19/12/2026)
+      {
+        source: '/book-online',
+        destination: '/',
+        permanent: true,
+      },
       // Redireciona caminhos comuns em português para suas novas rotas
       {
         source: '/cardapio',

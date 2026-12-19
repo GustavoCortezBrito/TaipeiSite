@@ -29,7 +29,8 @@ export const businessSchema = {
   },
   hasMap: business.mapsUrl,
   hasMenu: `${SITE_URL}/menu`,
-  servesCuisine: ["Café", "Brunch"],
+  // Taiwanesa: baos e guiozas no /menu e a história da fundadora no /sobre-o-taipei
+  servesCuisine: ["Café", "Brunch", "Taiwanesa"],
   areaServed: { "@type": "City", name: "Florianópolis" },
   openingHoursSpecification: business.openingHours.map((h) => ({
     "@type": "OpeningHoursSpecification",

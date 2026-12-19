@@ -8,7 +8,7 @@ import { businessSchema, websiteSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Taipei Coffee House | Café e Brunch em Cacupé - Florianópolis",
-  description: "Café e restaurante em Florianópolis com vista para o mar. Brunch, almoço e cafés especiais em Cacupé. Experiência gastronômica única.",
+  description: "Cafeteria e restaurante em Cacupé, Florianópolis, com vista para o mar. Brunch no fim de semana, almoço, cafés especiais, espaço kids e eventos.",
   authors: [{ name: "Taipei Coffee House" }],
   creator: "Taipei Coffee House",
   publisher: "Taipei Coffee House",

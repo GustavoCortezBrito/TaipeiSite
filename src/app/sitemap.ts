@@ -4,12 +4,14 @@ import { SITE_URL } from "@/lib/site";
 // Data da última mudança de conteúdo de cada página (tirada do git em 11/12/2026).
 // Atualizar a data quando o texto da página mudar: data sempre "hoje" faz o Google ignorar o campo.
 const routes: { path: string; lastModified: string }[] = [
-  { path: "", lastModified: "2026-09-11" },
-  { path: "/brunch", lastModified: "2026-09-01" },
-  { path: "/cafeteria-com-espaco-kids-florianopolis", lastModified: "2026-09-01" },
+  // 14/12: FAQ e reservas do fim de semana (home, brunch, restaurante), horário do brunch (menu), foto (restaurante).
+  // 19/12: título da página kids.
+  { path: "", lastModified: "2026-12-14" },
+  { path: "/brunch", lastModified: "2026-12-14" },
+  { path: "/cafeteria-com-espaco-kids-florianopolis", lastModified: "2026-12-19" },
   { path: "/espaco-eventos-florianopolis", lastModified: "2026-09-01" },
-  { path: "/menu", lastModified: "2026-09-01" },
-  { path: "/restaurante-em-cacupe", lastModified: "2026-05-27" },
+  { path: "/menu", lastModified: "2026-12-14" },
+  { path: "/restaurante-em-cacupe", lastModified: "2026-12-14" },
   { path: "/sobre-o-taipei", lastModified: "2026-09-01" },
   { path: "/service-page/eventos-corporativos-em-florianopolis", lastModified: "2026-09-01" },
   { path: "/service-page/eventos-sociais", lastModified: "2026-09-01" },
@@ -18,7 +20,8 @@ const routes: { path: string; lastModified: string }[] = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map(({ path, lastModified }) => ({
-    url: `${SITE_URL}${path}`,
+    // Home com barra final, igual aos links internos (Semrush via "/" e "sem barra" como páginas diferentes)
+    url: `${SITE_URL}${path || "/"}`,
     lastModified,
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1.0 : path === "/politica-de-privacidade" ? 0.3 : 0.8,

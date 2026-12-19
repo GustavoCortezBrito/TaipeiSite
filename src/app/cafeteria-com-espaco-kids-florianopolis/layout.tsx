@@ -3,13 +3,14 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Cafeteria com Espaço Kids e Pet Friendly | Taipei Coffee House",
-  description: "Cafeteria com espaço kids e pet friendly em Florianópolis. Ambiente seguro para crianças e pets na área externa com vista para o mar em Cacupé.",
+  // "restaurante com espaço kids" tem ~1.000 buscas/mês no Brasil; "cafeteria com espaço kids" ~50 (Semrush, 19/12/2026)
+  title: "Restaurante e Café com Espaço Kids em Florianópolis | Taipei",
+  description: "Restaurante e cafeteria com espaço kids e pet friendly em Florianópolis. Cantinho de brincar e área externa para pets, com vista para o mar em Cacupé.",
   alternates: {
     canonical: "https://www.taipeicoffeehouse.com.br/cafeteria-com-espaco-kids-florianopolis",
   },
   openGraph: {
-    title: "Cafeteria com Espaço Kids e Pet Friendly | Taipei Coffee House",
+    title: "Restaurante e Café com Espaço Kids em Florianópolis | Taipei",
     description: "Cafeteria com espaço kids seguro e área pet friendly em Florianópolis. Traga toda a família!",
     url: "https://www.taipeicoffeehouse.com.br/cafeteria-com-espaco-kids-florianopolis",
     type: "website",
