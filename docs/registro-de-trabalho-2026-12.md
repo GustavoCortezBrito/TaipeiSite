@@ -10,23 +10,26 @@ Período: 11 a 19/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 | `42695b3` | 14/12 | Pixel igual ao GA4 (carrega sem aceite), contraste do menu, `sizes` nas imagens, foto do restaurante, fim das reservas no fim de semana |
 | `bb0ee1c` | 17/12 | Meta tag de verificação do perfil de empresa no ChatGPT |
 | `4c9d2a6` | 19/12 | Ajustes guiados pelo Semrush: títulos e descrições, redirecionamentos, sitemap, `llms.txt`, culinária taiwanesa no JSON-LD |
+| `bbaabdb` | 19/12 | Registro do trabalho de SEO, medição e IA em `docs/registro-de-trabalho-2026-12.md` |
+| `ab09c18` | 19/12 | Schema `Organization` explícito com `sameAs`, IndexNow, 17 novos redirecionamentos 308, cardápio e FAQ completos no HTML inicial (SSR), aviso de fim de semana sem reserva, H1s/títulos/descrições, correção de acentos e galerias de eventos |
 
 ## 1. SEO técnico
 
-- **Dados estruturados (JSON-LD):** `CafeOrCoffeeShop` com endereço, telefone, horário, cardápio, mapa, redes e `servesCuisine` (Café, Brunch, Taiwanesa); `WebSite`; `BreadcrumbList` nas 9 páginas internas. Dados em `src/lib/site.ts` e `src/lib/schema.ts`.
+- **Dados estruturados (JSON-LD):** `Organization` explícito (com `name`, `url`, `logo`, `contactPoint` e `sameAs`, resolvendo a checagem de legibilidade por máquina do Ahrefs AI Discoverability), `CafeOrCoffeeShop` com endereço, telefone, horário, cardápio, mapa, redes e `servesCuisine` (Café, Brunch, Taiwanesa); `WebSite`; `BreadcrumbList` nas 9 páginas internas. Dados em `src/lib/site.ts` e `src/lib/schema.ts`.
 - **Open Graph:** imagem própria de 1200×630 por página em `public/og/` (antes, 8 páginas sem imagem e a da home com 11 MB).
 - **Imagens:** AVIF/WebP, largura máxima de 1920 px, qualidade 75 e `sizes` nas 24 imagens.
-- **Acessibilidade:** menu do topo com contraste 5,3:1 (cor `taipei-ink`), `aria-label` no link do Instagram. Lighthouse mobile da home: 100 em Acessibilidade, Boas práticas e SEO.
-- **Sitemap:** datas reais de alteração (antes, "hoje" a cada acesso) e home com barra final.
-- **Redirecionamentos 308** (`next.config.mjs`): `/brunch-florianopolis`, `/en` e `/en/*`, `/book-online`, além dos antigos do Wix.
-- **Títulos e descrições** revisados com volume de busca do Semrush (ver seção 5). Página kids passou a mirar "restaurante com espaço kids".
+- **Acessibilidade:** menu do topo com contraste 5,3:1 (cor `taipei-ink`), `aria-label` no link do Instagram. Lighthouse mobile da home: 100 em Acessibilidade, Boas práticas e SEO. Core Web Vitals (Semrush): 10/10 páginas em "Bom" (LCP de 0,52s a 1,09s).
+- **Sitemap e IndexNow:** datas reais de alteração e home com barra final no `sitemap.xml`; chave pública do IndexNow em `public/7f4c9a2e8b1d4e6f903a5c7e2d8b4a1f.txt` e script `npm run seo:indexnow` (`scripts/seo/enviar-indexnow.cjs`) para notificar Bing e parceiros a cada publicação.
+- **Redirecionamentos 308** (`next.config.mjs`): `/brunch-florianopolis`, `/eventos-florianopolis`, `/menus`, `/caferia-com-espaco-kids-florianopolis`, `/incio`, `/reservations`, `/online-ordering`, `/category/*`, `/book-online`, `/booking-calendar/*`, `/en` e `/en/*` (incluindo rotas diretas sem cadeia de 2 saltos), além dos antigos do Wix.
+- **Títulos, H1s, descrições e links internos:** revisados com dados do Semrush, Search Console, Bing e Ahrefs — página kids mirando "restaurante com espaço kids" e pet friendly; `/restaurante-em-cacupe` com "com vista para o mar" no título e no `h1`; eventos corporativos com "confraternização de empresa"; H1s curtos (< 20 car.) expandidos em `/brunch`, `/menu`, `/espaco-eventos-florianopolis` e `/service-page/eventos-sociais`; âncora interna da home para `/brunch` ajustada para "Brunch em Florianópolis".
+- **Conteúdo indexável no HTML inicial (SSR):** todas as 17 categorias do `/menu` (com preços, cafés de microlotes, pão sem glúten, leite vegetal e opções vegetarianas) e todas as 22 respostas do `FAQ` agora saem no HTML inicial com marcação acessível (`role="tabpanel"` / `hidden`), resolvendo a baixa razão texto/HTML (0,01 em `/menu`) sem alterar o visual.
 - **Auditoria local:** `npm run seo:auditar -- <url>` (título até 580 px, description de 70 a 160 caracteres, um h1, canonical, og, alt, JSON-LD). Resultado em 19/12: 10 páginas, 0 erro, 0 aviso.
 
 ## 2. Conteúdo
 
-- Reservas: o site não convida mais a reservar no fim de semana (página do brunch, FAQ, descrição). Reserva continua para dias de semana (grupos acima de 6 pessoas) e eventos.
-- Brunch: sábado e domingo, das 10h às 13h.
-- Foto de topo de "Restaurante em Cacupé" trocada por `hero/hero-vista.jpg` (a anterior, `vista-mar.jpg`, é um prato de croquetes).
+- **Reservas no fim de semana:** aviso explícito de que não fazemos reservas aos finais de semana adicionado na página `/brunch` (meta description, topo, destaque, cardápio e bloco final), no `/menu` (seção Brunch), no `ContactSection`, na home (abaixo do botão WhatsApp), em `/sobre-o-taipei`, no `FAQ` (movido para as 6 perguntas visíveis iniciais) e em `public/llms.txt`. Reserva continua para dias de semana (terça a sexta, grupos acima de 6 pessoas) e eventos.
+- **Brunch:** sábado e domingo, das 10h às 13h.
+- **Correções visuais e ortográficas:** foto de topo de "Restaurante em Cacupé" trocada por `hero/hero-vista.jpg`; fotos trocadas nas galerias de eventos sociais e corporativos substituídas por fotos reais do espaço e eventos; removidos asteriscos literais `**` e erro de grafia ("Bão" → "Bao") em `/restaurante-em-cacupe`; botão "Solicitar Orçamento" do topo de `/espaco-eventos-florianopolis` ligado ao formulário (`#contato-eventos`); acentos em português revisados em `/menu`, `/cafeteria-com-espaco-kids-florianopolis`, `/service-page/eventos-corporativos-em-florianopolis`, `/service-page/eventos-sociais` e `Header`.
 
 ## 3. Medição e remarketing
 
@@ -49,21 +52,24 @@ Período: 11 a 19/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 - **Autoridade (Authority Score):** Taipei 8, Garapuvu 24, Zé do Cacupé 10, Botânico 8, Goma 7.
 - **Volume de busca por mês:** cacupé 2.900; taipei coffee house 1.600; coffee shop floripa 1.300; restaurante com espaço kids 1.000; café florianópolis 480; café da manhã em florianópolis 260; salão de festas florianópolis 170; brunch florianópolis 140; cafeteria com brinquedoteca 140.
 - **Posições do Taipei:** "brunch florianópolis" 6º e 8º; "taipei coffee house" 6º (à frente, só posts do próprio Taipei no Facebook e no Instagram).
-- **IA:** no ChatGPT, o Taipei é o café de Florianópolis mais citado (10% das respostas; Café Cultura 5%), com 85% de sentimento favorável. Críticas recorrentes: preço, fila no pico do fim de semana, distância de Cacupé. Não foi encontrada informação errada sobre o Taipei.
-- **Local:** nota 4,8 com 808 avaliações no Google. Sem cadastro no Bing Places e no Apple Business Connect; Facebook sem telefone.
-- **Links:** 98% dos 265 domínios de referência são spam automático (os concorrentes recebem o mesmo). Sem disavow. Sites reais que citam concorrentes e não o Taipei: Wanderlog, Bom Gourmet, meupetpodeir.com.br, melhoreslugares.com.br, todosnegocios.com, menudigital.app.br, skip.menu, portaldocasamento.com.br, jornalnd.com.br, floripa.sc, guia2x.com.
+- **IA:** no ChatGPT, o Taipei é o café de Florianópolis mais citado (10,26% das respostas; Café Cultura 5%), com 85% de sentimento favorável e 1º lugar em 76% das perguntas monitoradas; `taipeicoffeehouse.com.br` é a 2ª fonte mais citada (86 citações), atrás apenas do `tripadvisor.com.br` (150). No Google AI Overview, o Taipei aparece em 1º lugar para `eventos corporativos florianópolis`, mas ainda ausente em brunch. A auditoria identificou o ChatGPT afirmando que o Taipei aceita reserva para brunch via WhatsApp (corrigido no site e no `llms.txt`) e repetindo "jantar intimista" a partir de `/sobre-o-taipei` (pendente revisão com o Taipei). Críticas recorrentes: preço, fila no pico do fim de semana e distância de Cacupé.
+- **Local e Maps:** nota 4,8 com 809 avaliações no Google, mas a categoria principal está como "Restaurante", a última postagem do proprietário é de 09/10/2026 e a URL da ficha ainda aponta para `http://taipeicoffeehouse.com.br/` (sem HTTPS e sem `www`), gerando canibalização com `https://www.taipeicoffeehouse.com.br/`. Sem cadastro no Bing Places e no Apple Business Connect; Facebook sem telefone.
+- **Ahrefs e Bing:** Ahrefs Site Audit com saúde 100 e AI Discoverability 93 (legibilidade por máquina estava em 0 por falta do nó `Organization` com `sameAs` e 10 páginas sem IndexNow — ambos corrigidos no código). Bing Webmaster Tools com 10 citações no Copilot em 6 meses e IndexNow inativo desde maio/2026 (Wix); 8 URLs antigas em 404 mapeadas e redirecionadas com 308.
+- **Links:** 98% dos domínios de referência são spam automático (os concorrentes recebem o mesmo). Sem disavow. Sites reais que citam concorrentes e não o Taipei: Wanderlog, Bom Gourmet, meupetpodeir.com.br, melhoreslugares.com.br, todosnegocios.com, menudigital.app.br, skip.menu, portaldocasamento.com.br, jornalnd.com.br, floripa.sc, guia2x.com, diariodefloripa.com.br.
 
 ## Pendências
 
 | Item | Quem |
 |---|---|
+| Perfil da Empresa no Google: atualizar URL do site para `https://www.taipeicoffeehouse.com.br/`, ajustar categoria principal ("Cafeteria" ou "Restaurante de brunch") + secundárias, retomar postagens semanais e responder avaliações citando brunch e kids | Taipei |
+| Confirmar se o trecho "jantar com atmosfera intimista" em `/sobre-o-taipei` permanece ou muda para "fins de tarde ao pôr do sol" | Taipei |
 | Acesso à conta de anúncios do Meta (como parceiro) e verba/período do remarketing | Taipei |
-| Vercel: redirecionamento do domínio sem www de 307 para 308 | Taipei / Gustavo |
+| Vercel: redirecionamento do domínio sem www de 307 para 308 (consolida 249 domínios apontando para sem-www) | Taipei / Gustavo |
 | Vercel: variável `INSTAGRAM_ACCESS_TOKEN` (sem ela, o feed do Instagram usa fotos locais) | Taipei / Gustavo |
-| Cadastro no Bing Places e no Apple Business Connect; telefone no Facebook | Taipei |
+| Atualizar TripAdvisor (fonte #1 das IAs); cadastro no Bing Places e no Apple Business Connect; telefone no Facebook | Taipei |
 | Fotos dos baos e das guiozas | Taipei |
 | Decisão sobre consentimento do Pixel (manter como está ou pedir aceite antes) | Taipei |
-| GA4: marcar WhatsApp, reserva e formulário de eventos como eventos principais | Gustavo |
-| Search Console: "Validar correção" dos 404 | Gustavo |
-| Pedir cadastro nos guias listados na seção 5 | Gustavo |
+| GA4 e Google Ads: marcar WhatsApp, ligação, "como chegar", reserva e formulário de eventos como eventos principais e importar como conversões no Google Ads | Gustavo |
+| Pós-deploy: rodar `npm run seo:indexnow`, clicar em "Validar correção" dos 404 no Search Console e disparar novo crawl no Ahrefs e no Semrush | Gustavo |
+| Pedir cadastro/atualização nos guias listados na seção 5 | Gustavo |
 | Colar as diretrizes no criador de agentes do ChatGPT quando for liberado | Gustavo |
