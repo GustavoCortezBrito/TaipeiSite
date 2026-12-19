@@ -3,14 +3,14 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Restaurante em Cacupé Florianópolis | Taipei Coffee House",
-  description: "Restaurante em Cacupé com vista para o mar. Localização privilegiada, estacionamento gratuito e gastronomia especial em Florianópolis.",
+  title: "Restaurante em Cacupé com Vista para o Mar | Taipei",
+  description: "Restaurante em Cacupé, Florianópolis, com vista para o mar. Brunch no fim de semana, almoço com influência taiwanesa, espaço kids e estacionamento.",
   alternates: {
     canonical: "https://www.taipeicoffeehouse.com.br/restaurante-em-cacupe",
   },
   openGraph: {
-    title: "Restaurante em Cacupé | Taipei Coffee House",
-    description: "Restaurante em Cacupé com vista para o mar e gastronomia especial.",
+    title: "Restaurante em Cacupé com Vista para o Mar | Taipei",
+    description: "Restaurante em Cacupé com vista para o mar, brunch no fim de semana, almoço com influência taiwanesa e estacionamento gratuito.",
     url: "https://www.taipeicoffeehouse.com.br/restaurante-em-cacupe",
     type: "website",
     locale: "pt_BR",

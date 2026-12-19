@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Restaurante e Café com Espaço Kids em Florianópolis | Taipei",
-    description: "Cafeteria com espaço kids seguro e área pet friendly em Florianópolis. Traga toda a família!",
+    description: "Restaurante e cafeteria com espaço kids seguro e área externa pet friendly em Cacupé, Florianópolis. Vista para o mar para toda a família.",
     url: "https://www.taipeicoffeehouse.com.br/cafeteria-com-espaco-kids-florianopolis",
     type: "website",
     locale: "pt_BR",

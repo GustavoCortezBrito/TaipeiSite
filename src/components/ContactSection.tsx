@@ -249,7 +249,10 @@ export default function ContactSection() {
           </h2>
           <div className="w-24 h-1 bg-taipei-red mx-auto mb-4" />
           <p className="text-taipei-brown text-lg">
-            Reservas, eventos ou dúvidas — estamos aqui para ajudar.
+            Reservas durante a semana (grupos acima de 6 pessoas), eventos ou dúvidas — estamos aqui para ajudar.
+          </p>
+          <p className="text-taipei-red text-sm font-medium mt-2">
+            Aos finais de semana não fazemos reservas.
           </p>
         </motion.div>
 

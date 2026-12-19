@@ -7,6 +7,7 @@ import ContactSection from "@/components/ContactSection";
 import { motion } from "framer-motion";
 import { Clock, UtensilsCrossed, Coffee, Sparkles, Plus } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const brunchMain = {
   name: "Brunch Taipei",
@@ -29,7 +30,7 @@ export default function Brunch() {
     {
       icon: Clock,
       title: "Finais de Semana",
-      description: "Sábado e Domingo — das 10h às 13h",
+      description: "Sábado e Domingo, 10h às 13h · Sem reserva",
     },
     {
       icon: UtensilsCrossed,
@@ -87,28 +88,28 @@ export default function Brunch() {
 
           <div className="relative text-center px-4 z-20">
             <motion.h1
-              className="text-6xl md:text-8xl font-serif text-white mb-6"
+              className="text-5xl md:text-7xl font-serif text-white mb-6"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8 }}
             >
-              Brunch
+              Brunch em Florianópolis
             </motion.h1>
             <motion.p
-              className="text-2xl md:text-3xl text-taipei-cream mb-8 font-light"
+              className="text-2xl md:text-3xl text-taipei-cream mb-6 font-light"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              O melhor brunch de Florianópolis
+              Brunch à beira-mar em Cacupé
             </motion.p>
             <motion.p
-              className="text-lg text-white/80 max-w-2xl mx-auto"
+              className="text-lg text-white/90 max-w-2xl mx-auto"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
             >
-              Finais de semana especiais com vista para o mar, café de qualidade e pratos autorais
+              Servido aos sábados e domingos, das 10h às 13h, com cafés especiais, pratos autorais e vista para o mar. Aos finais de semana não fazemos reservas.
             </motion.p>
           </div>
         </section>
@@ -166,7 +167,10 @@ export default function Brunch() {
               <h2 className="text-4xl md:text-5xl font-serif text-taipei-red text-center mb-2">
                 Brunch Especial Taipei
               </h2>
-              <p className="text-center text-taipei-brown mb-4">Sábado e Domingo — das 10h às 13h</p>
+              <p className="text-center text-taipei-brown mb-2">Sábado e Domingo — das 10h às 13h</p>
+              <p className="text-center text-sm font-medium text-taipei-red mb-4">
+                Aos finais de semana não fazemos reservas.
+              </p>
               <div className="w-24 h-1 bg-taipei-red mx-auto mb-14" />
             </AnimatedSection>
 
@@ -210,6 +214,15 @@ export default function Brunch() {
                   </motion.div>
                 ))}
               </div>
+              <p className="mt-6 text-sm text-taipei-brown/85 leading-relaxed">
+                Além do Brunch Taipei, nosso cardápio traz cafés especiais de microlotes (acima de 85 pontos SCAA),
+                matcha, croissants, bruschettas, omeletes, baos artesanais, guiozas, tortas e opções com pão sem glúten e
+                leite vegetal.{" "}
+                <Link href="/menu" className="text-taipei-red font-semibold underline underline-offset-2 hover:text-taipei-brown">
+                  Ver cardápio completo com preços
+                </Link>
+                .
+              </p>
             </motion.div>
           </div>
         </section>
@@ -229,19 +242,29 @@ export default function Brunch() {
                 viewport={{ once: true }}
                 className="bg-white/10 backdrop-blur-sm p-8 rounded-2xl flex flex-col"
               >
-                <h3 className="text-2xl font-serif mb-4">Ambiente Único</h3>
-                <p className="opacity-90 leading-relaxed mb-6">
-                  Desfrute do seu brunch em um ambiente sofisticado e acolhedor, com vista privilegiada 
-                  para o mar de Cacupé. O cenário perfeito para começar o dia com tranquilidade.
+                <h3 className="text-2xl font-serif mb-4">Ambiente Único e Atendimento no Fim de Semana</h3>
+                <p className="opacity-90 leading-relaxed mb-4">
+                  Desfrute do seu brunch em um ambiente sofisticado e acolhedor, com vista privilegiada
+                  para o mar de Cacupé, espaço kids para as crianças e área externa pet friendly.
                 </p>
-                <motion.a
-                  href="/sobre-o-taipei"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-block bg-white text-taipei-red px-8 py-3 rounded-full font-semibold hover:bg-taipei-cream transition-colors self-start mt-auto"
-                >
-                  Conheça o Espaço
-                </motion.a>
+                <p className="opacity-95 leading-relaxed mb-6 font-medium">
+                  Aos finais de semana não fazemos reservas. Durante a semana, recomendamos reserva para
+                  grupos acima de 6 pessoas pelo WhatsApp (48) 98500-8964.
+                </p>
+                <div className="flex flex-wrap gap-3 mt-auto">
+                  <Link
+                    href="/menu"
+                    className="inline-block bg-white text-taipei-red px-7 py-3 rounded-full font-semibold hover:bg-taipei-cream transition-colors"
+                  >
+                    Ver Cardápio Completo
+                  </Link>
+                  <Link
+                    href="/sobre-o-taipei"
+                    className="inline-block border-2 border-white text-white px-7 py-3 rounded-full font-semibold hover:bg-white/10 transition-colors"
+                  >
+                    Conheça o Espaço
+                  </Link>
+                </div>
               </motion.div>
             </div>
           </div>

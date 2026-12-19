@@ -7,6 +7,41 @@ import { SITE_URL, business } from "@/lib/site";
  * no próprio site é ignorada pelo Google).
  */
 const BUSINESS_ID = `${SITE_URL}/#negocio`;
+const ORG_ID = `${SITE_URL}/#organizacao`;
+
+/**
+ * Nó explícito de Organization com name, url, logo e sameAs no próprio item.
+ * Exigido por validadores de legibilidade por máquina (Ahrefs AI Discoverability:
+ * sameAs apenas em CafeOrCoffeeShop não conta para a checagem de Organization).
+ */
+export const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": ORG_ID,
+  name: business.name,
+  url: SITE_URL,
+  logo: business.logo,
+  image: business.image,
+  email: business.email,
+  telephone: business.telephone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: business.address.streetAddress,
+    addressLocality: business.address.addressLocality,
+    addressRegion: business.address.addressRegion,
+    postalCode: business.address.postalCode,
+    addressCountry: business.address.addressCountry,
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: business.telephone,
+    email: business.email,
+    contactType: "customer service",
+    areaServed: "BR",
+    availableLanguage: "Portuguese",
+  },
+  sameAs: business.sameAs,
+};
 
 export const businessSchema = {
   "@context": "https://schema.org",
@@ -39,6 +74,7 @@ export const businessSchema = {
     closes: h.closes,
   })),
   sameAs: business.sameAs,
+  parentOrganization: { "@id": ORG_ID },
 };
 
 export const websiteSchema = {
@@ -48,7 +84,7 @@ export const websiteSchema = {
   name: business.name,
   url: SITE_URL,
   inLanguage: "pt-BR",
-  publisher: { "@id": BUSINESS_ID },
+  publisher: { "@id": ORG_ID },
 };
 
 /** Trilha "Início › ... › página" para as páginas internas. */

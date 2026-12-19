@@ -235,9 +235,12 @@ export default function SobreOTaipei() {
                 target="_blank"
                 className="inline-block bg-white text-taipei-red px-10 py-4 rounded-full font-semibold hover:bg-taipei-cream transition-colors shadow-lg"
               >
-                Reservar Mesa no Taipei Coffee House
+                Reservar Mesa (Terça a Sexta)
               </TrackingLink>
             </motion.div>
+            <p className="mt-5 text-sm text-taipei-cream/90">
+              Durante a semana, recomendamos reserva para grupos acima de 6 pessoas. Aos finais de semana não fazemos reservas.
+            </p>
           </div>
         </section>
 

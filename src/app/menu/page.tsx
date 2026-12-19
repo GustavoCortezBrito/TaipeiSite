@@ -30,28 +30,28 @@ const menuData: MenuCategory[] = [
     id: "curadoria", label: "Curadoria da Casa", icon: Leaf,
     sections: [{
       title: "Curadoria Especial da Casa",
-      subtitle: "Sinta o equilibrio perfeito entre aroma, cor e sabor oriental no Taipei!",
+      subtitle: "Sinta o equilíbrio perfeito entre aroma, cor e sabor oriental no Taipei!",
       items: [
-        { name: "Salada de Tofu", description: "Mix de folhas com tofu, tempero artesanal feito na casa e tostado na chapa", price: "R$ 38" },
-        { name: "Jiaozi - Guiozas", description: "Cozido a vapor e grelhado", price: { "Suino (6 unidades)": "R$ 44", "Legumes": "R$ 44" } },
-        { name: "Guabao - Bao Taipei", description: "Receita afetiva e autoral da proprietaria, nascida em Taipei. Panceta cozida por mais de 10 horas com especiarias eshaoxing wine, finalizado com amendoim, acelga e coentro.", price: "R$ 34" },
+        { name: "Salada de Tofu", description: "Mix de folhas com tofu, tempero artesanal feito na casa e tostado na chapa.", price: "R$ 38" },
+        { name: "Jiaozi - Guiozas", description: "Cozido a vapor e grelhado.", price: { "Suíno (6 unidades)": "R$ 44", "Legumes": "R$ 44" } },
+        { name: "Guabao - Bao Taipei", description: "Receita afetiva e autoral da proprietária, nascida em Taipei. Panceta cozida por mais de 10 horas com especiarias e shaoxing wine, finalizada com amendoim, acelga e coentro.", price: "R$ 34" },
         { name: "Guabao - Bao de Carne", description: "Bao recheado com carne bovina desfiada, amendoim, coentro e acelga.", price: "R$ 34" },
         { name: "Guabao - Bao de Shitake", description: "Bao recheado com shitake marinado no tempero da casa, finalizado com azeite e coentro.", price: "R$ 36" },
-        { name: "Guabao - Mini Baos (3 unidades)", description: "Selecao de 3 mini baos da casa: pancetta, carne desfiada e shitake.", price: "R$ 48" },
+        { name: "Guabao - Mini Baos (3 unidades)", description: "Seleção de 3 mini baos da casa: pancetta, carne desfiada e shitake.", price: "R$ 48" },
       ],
     }],
   },
   {
-    id: "sanduiches", label: "Sanduiches", icon: Sandwich,
+    id: "sanduiches", label: "Sanduíches", icon: Sandwich,
     sections: [{
-      title: "Sanduiches",
-      subtitle: "Todos os paes sao artesanais e com fermentacao natural",
+      title: "Sanduíches",
+      subtitle: "Todos os pães são artesanais e com fermentação natural",
       items: [
-        { name: "Taipei", description: "Pao ciabatta, bife de file mignon suino empanado com panko, repolho finamente picado, maionese da casa.", price: "R$ 42" },
-        { name: "Parma e Rucula", description: "Presunto parma, rucula, tomate italiano assado, mussarela de bufala, com pao ciabatta selado na manteiga.", price: "R$ 42" },
-        { name: "Shitake com Berinjela Defumada", description: "Shitake salteado, pasta de berinjela (babaganoush), tomate, hortela e alface no pao baguette.", price: "R$ 42" },
-        { name: "De Carne", description: "Pao baguette, carne ao vinho desfiada, vinagrete agridoce, mussarela gratinada e maionese da casa.", price: "R$ 45" },
-        { name: "Peito de Peru", description: "Pao de forma sem bordas, peito de peru, ricota, alface e tomate. *acompanha mix de folhas.", price: "R$ 32" },
+        { name: "Taipei", description: "Pão ciabatta, bife de filé mignon suíno empanado com panko, repolho finamente picado, maionese da casa.", price: "R$ 42" },
+        { name: "Parma e Rúcula", description: "Presunto parma, rúcula, tomate italiano assado, mussarela de búfala, com pão ciabatta selado na manteiga.", price: "R$ 42" },
+        { name: "Shitake com Berinjela Defumada", description: "Shitake salteado, pasta de berinjela (babaganoush), tomate, hortelã e alface no pão baguette.", price: "R$ 42" },
+        { name: "De Carne", description: "Pão baguette, carne ao vinho desfiada, vinagrete agridoce, mussarela gratinada e maionese da casa.", price: "R$ 45" },
+        { name: "Peito de Peru", description: "Pão de forma sem bordas, peito de peru, ricota, alface e tomate. *Acompanha mix de folhas.", price: "R$ 32" },
       ],
     }],
   },
@@ -59,12 +59,12 @@ const menuData: MenuCategory[] = [
     id: "omeletes", label: "Omeletes", icon: UtensilsCrossed,
     sections: [{
       title: "Omeletes",
-      subtitle: "Uma opcao leve, saborosa e versatil para qualquer momento do dia.",
+      subtitle: "Uma opção leve, saborosa e versátil para qualquer momento do dia.",
       items: [
-        { name: "Mediterraneo", description: "Bacon em cubos, mussarela, azeitonas e tomate cereja.", price: "R$ 30" },
+        { name: "Mediterrâneo", description: "Bacon em cubos, mussarela, azeitonas e tomate cereja.", price: "R$ 30" },
         { name: "Mandarim Veggie", description: "Cenoura, abobrinha, shoyu e gergelim.", price: "R$ 28" },
-        { name: "Shitake Imperial", description: "Shitake, parmesao, finalizado com cebolinha.", price: "R$ 38" },
-        { name: "Cremoso com Bacon", description: "Parmesao, nata e cubos de bacon crocante.", price: "R$ 30" },
+        { name: "Shitake Imperial", description: "Shitake, parmesão, finalizado com cebolinha.", price: "R$ 38" },
+        { name: "Cremoso com Bacon", description: "Parmesão, nata e cubos de bacon crocante.", price: "R$ 30" },
       ],
     }],
   },
@@ -73,20 +73,20 @@ const menuData: MenuCategory[] = [
     sections: [
       {
         title: "Brunch Especial Taipei",
-        subtitle: "Sabado e Domingo - das 10h as 13h",
+        subtitle: "Sábado e Domingo — das 10h às 13h · Aos finais de semana não fazemos reservas",
         items: [
-          { name: "Brunch Taipei", description: "Mini croissants puros, mini pao de queijo, fatia de bolo, fatia de pao de campanha, maca, fatias de mussarela, fatias de presunto, ramekin de manteiga, ramekin de geleia (do nosso emporio), suco de laranja, cafe com leite ou chocolate quente." },
+          { name: "Brunch Taipei", description: "Mini croissants puros, mini pão de queijo, fatia de bolo, fatia de pão de campanha, maçã, fatias de mussarela, fatias de presunto, ramekin de manteiga, ramekin de geleia (do nosso empório), suco de laranja, café com leite ou chocolate quente." },
         ],
       },
       {
         title: "Adicionais Brunch",
         items: [
-          { name: "Porcao de Shitake na Manteiga", price: "R$ 12" },
+          { name: "Porção de Shitake na Manteiga", price: "R$ 12" },
           { name: "Iogurte Natural com Granola", price: "R$ 8" },
           { name: "Ovo Estalado", price: "R$ 7" },
-          { name: "Ovo Poche ou Cremoso c/ Nata", price: "R$ 7" },
+          { name: "Ovo Pochê ou Cremoso c/ Nata", price: "R$ 7" },
           { name: "Fatias de Bacon Crocante", price: "R$ 10" },
-          { name: "Pao sem Gluten", price: "R$ 5" },
+          { name: "Pão sem Glúten", price: "R$ 5" },
           { name: "Pesto de Beterraba", price: "R$ 5" },
         ],
       },
@@ -109,7 +109,7 @@ const menuData: MenuCategory[] = [
         title: "Adicionais no Croissant",
         items: [
           { name: "Ovo Estalado", price: "R$ 7" },
-          { name: "Ovo Poche ou Cremoso c/ Nata", price: "R$ 7" },
+          { name: "Ovo Pochê ou Cremoso c/ Nata", price: "R$ 7" },
           { name: "Fatias de Bacon Crocante", price: "R$ 10" },
         ],
       },
@@ -119,9 +119,9 @@ const menuData: MenuCategory[] = [
     id: "bruschettas", label: "Bruschettas", icon: Soup,
     sections: [{
       title: "Bruschettas",
-      subtitle: "Pao campanha selado na chapa com manteiga",
+      subtitle: "Pão campanha selado na chapa com manteiga",
       items: [
-        { name: "Caprese", description: "Mussarela de bufala, tomate confit, rucula e pesto de manjericao.", price: "R$ 39" },
+        { name: "Caprese", description: "Mussarela de búfala, tomate confit, rúcula e pesto de manjericão.", price: "R$ 39" },
         { name: "Ovo Mexido com Bacon", description: "Ovo cremoso com nata e queijo gouda, coberto com bacon crocante.", price: "R$ 36" },
         { name: "Shitake", description: "Shitake salteado com manteiga, tomate confit e lascas de queijo.", price: "R$ 39" },
         { name: "Parma e Figo", description: "Presunto parma, queijo gorgonzola, figos e mel, finalizado com brotos de beterraba.", price: "R$ 48" },
@@ -134,11 +134,11 @@ const menuData: MenuCategory[] = [
       title: "Toastes",
       subtitle: "Finalizados no forno",
       items: [
-        { name: "Presunto e Queijo", description: "Pao de forma, presunto, queijo mussarela e lascas de queijo gouda.", price: "R$ 28" },
-        { name: "Toast de Ovo", description: "Presunto, mussarela e ovo sobre pao de forma.", price: "R$ 34" },
-        { name: "Peito de Peru e Queijo", description: "Peito de peru e queijo gouda em pao de forma.", price: "R$ 30" },
+        { name: "Presunto e Queijo", description: "Pão de forma, presunto, queijo mussarela e lascas de queijo gouda.", price: "R$ 28" },
+        { name: "Toast de Ovo", description: "Presunto, mussarela e ovo sobre pão de forma.", price: "R$ 34" },
+        { name: "Peito de Peru e Queijo", description: "Peito de peru e queijo gouda em pão de forma.", price: "R$ 30" },
         { name: "Croque Monsieur", description: "Presunto, mostarda Dijon, bechamel e queijo gratinado.", price: "R$ 38" },
-        { name: "Trocas - Pao sem Gluten", price: "R$ 5" },
+        { name: "Trocas - Pão sem Glúten", price: "R$ 5" },
       ],
     }],
   },
@@ -146,16 +146,16 @@ const menuData: MenuCategory[] = [
     id: "petiscos", label: "Petiscos", icon: UtensilsCrossed,
     sections: [{
       title: "Petiscos",
-      subtitle: "Delicias para Beliscar",
+      subtitle: "Delícias para Beliscar",
       items: [
-        { name: "Tabua de Frios", description: "Salame, gorgonzola, mussarela, ovo de codorna, azeitona e peito de peru.", price: "R$ 74" },
-        { name: "Bolinho de Bacalhau", description: "Porcao com 4 unidades (200g), feito com bacalhau, batata e salsa.", price: "R$ 49" },
-        { name: "Bolinho de Aipim com Carne Seca", description: "Porcao com 4 unidades (200g).", price: "R$ 42" },
-        { name: "Pasteis - Carne na cerveja preta", price: "R$ 36" },
-        { name: "Pasteis - Queijo (50% mussarela e 50% gruyere)", price: "R$ 39" },
-        { name: "Cesta de Paes", description: "Cesta de paes servida com tomate confitados com pesto de manjericao e queijo mussarela de bufala (4 fatias de pao baguette).", price: "R$ 42" },
+        { name: "Tábua de Frios", description: "Salame, gorgonzola, mussarela, ovo de codorna, azeitona e peito de peru.", price: "R$ 74" },
+        { name: "Bolinho de Bacalhau", description: "Porção com 4 unidades (200g), feito com bacalhau, batata e salsa.", price: "R$ 49" },
+        { name: "Bolinho de Aipim com Carne Seca", description: "Porção com 4 unidades (200g).", price: "R$ 42" },
+        { name: "Pastéis - Carne na cerveja preta", price: "R$ 36" },
+        { name: "Pastéis - Queijo (50% mussarela e 50% gruyère)", price: "R$ 39" },
+        { name: "Cesta de Pães", description: "Cesta de pães servida com tomates confitados com pesto de manjericão e queijo mussarela de búfala (4 fatias de pão baguette).", price: "R$ 42" },
         { name: "Crocantes", description: "Batata frita ou polenta (250g), servidos com maionese da casa.", price: "R$ 26" },
-        { name: "Opcao Kids - Mini Hamburguer com Fritas", description: "Maionese da casa, hamburguer, alface e tomate.", price: "R$ 39" },
+        { name: "Opção Kids - Mini Hambúrguer com Fritas", description: "Maionese da casa, hambúrguer, alface e tomate.", price: "R$ 39" },
       ],
     }],
   },
@@ -163,12 +163,12 @@ const menuData: MenuCategory[] = [
     id: "salgados", label: "Salgados", icon: Cookie,
     sections: [{
       title: "Salgados",
-      subtitle: "Massa artesanal, recheios unicos",
+      subtitle: "Massa artesanal, recheios únicos",
       items: [
-        { name: "Quiche", description: "Opcoes: 4 queijos, alho-poro ou lorraine.", price: "R$ 19" },
-        { name: "Pao de Queijo", description: "Cesta com 5 unidades de pao de queijo artesanal (20g cada).", price: "R$ 18" },
+        { name: "Quiche", description: "Opções: 4 queijos, alho-poró ou lorraine.", price: "R$ 19" },
+        { name: "Pão de Queijo", description: "Cesta com 5 unidades de pão de queijo artesanal (20g cada).", price: "R$ 18" },
         { name: "Coxinha", description: "Coxinha de frango com massa leve e recheio cremoso.", price: "R$ 12" },
-        { name: "Empanados - Saltena / Frango / Linguica Blumenau / Caprese", price: "R$ 14 cada" },
+        { name: "Empanados - Saltenha / Frango / Linguiça Blumenau / Caprese", price: "R$ 14 cada" },
       ],
     }],
   },
@@ -177,21 +177,21 @@ const menuData: MenuCategory[] = [
     sections: [
       {
         title: "Saladas",
-        subtitle: "Ingredientes frescos, equilibrio ideal",
+        subtitle: "Ingredientes frescos, equilíbrio ideal",
         items: [
-          { name: "Salada de Frango", description: "Alface americana, frango grelhado, ovo e lascas de parmesao, servida com molho Caesar (sem anchova).", price: "R$ 38" },
-          { name: "Salada Rucula & Parma", description: "Rucula fresca com presunto parma e tempero especial.", price: "R$ 42" },
-          { name: "Salada Taipei", description: "Mix de folhas com file de mignon suino a moda Taipei.", price: "R$ 40" },
+          { name: "Salada de Frango", description: "Alface americana, frango grelhado, ovo e lascas de parmesão, servida com molho Caesar (sem anchova).", price: "R$ 38" },
+          { name: "Salada Rúcula & Parma", description: "Rúcula fresca com presunto parma e tempero especial.", price: "R$ 42" },
+          { name: "Salada Taipei", description: "Mix de folhas com filé mignon suíno à moda Taipei.", price: "R$ 40" },
           { name: "Mix de Folhas Verdes", price: "R$ 25" },
         ],
       },
       {
-        title: "Proteinas para acompanhar",
-        subtitle: "Escolha a sua proteina para acompanhar a sua salada!",
+        title: "Proteínas para acompanhar",
+        subtitle: "Escolha a sua proteína para acompanhar a sua salada!",
         items: [
           { name: "Frango", price: "R$ 15" },
-          { name: "File Mignon", price: "R$ 25" },
-          { name: "Salmao", price: "R$ 30" },
+          { name: "Filé Mignon", price: "R$ 25" },
+          { name: "Salmão", price: "R$ 30" },
         ],
       },
     ],
@@ -200,11 +200,11 @@ const menuData: MenuCategory[] = [
     id: "tortas", label: "Tortas & Doces", icon: Cookie,
     sections: [{
       title: "Tortas e Doces",
-      subtitle: "Docura na medida certa",
+      subtitle: "Doçura na medida certa",
       items: [
-        { name: "Tortas Tradicionais", description: "Pave de Nozes | Limao c/ Merengue Assado | Trufada de Cacau 50% | Prestigio | Ninho c/ Doce de Leite | Mousse de Limao c/ Ganache de Chocolate | Cheesecake de Frutas Vermelhas", price: "R$ 26" },
-        { name: "Snickers", description: "Chocolate 63%, castanha de caju, leite de coco, amendoim a base de farinha de arroz.", price: "R$ 28" },
-        { name: "Avela", description: "Castanha de caju, girassol, cacau 100%, avela a base de aveia (sem acucar).", price: "R$ 28" },
+        { name: "Tortas Tradicionais", description: "Pavê de Nozes | Limão c/ Merengue Assado | Trufada de Cacau 50% | Prestígio | Ninho c/ Doce de Leite | Mousse de Limão c/ Ganache de Chocolate | Cheesecake de Frutas Vermelhas", price: "R$ 26" },
+        { name: "Snickers", description: "Chocolate 63%, castanha de caju, leite de coco, amendoim à base de farinha de arroz.", price: "R$ 28" },
+        { name: "Avelã", description: "Castanha de caju, girassol, cacau 100%, avelã à base de aveia (sem açúcar).", price: "R$ 28" },
         { name: "Bolo do Dia", price: "R$ 16" },
         { name: "Cookie de Chocolate", price: "R$ 14" },
         { name: "Brigadeiro Tradicional", price: "R$ 6" },
@@ -212,21 +212,21 @@ const menuData: MenuCategory[] = [
     }],
   },
   {
-    id: "cafes", label: "Cafes", icon: Coffee,
+    id: "cafes", label: "Cafés", icon: Coffee,
     sections: [
       {
-        title: "Cafes",
-        subtitle: "Graos selecionados, aromas perfeitos",
+        title: "Cafés",
+        subtitle: "Grãos selecionados, aromas perfeitos",
         items: [
-          { name: "Espresso", description: "Classico cafe puro", price: { "P": "R$ 10", "M": "R$ 14" } },
-          { name: "Carioca", description: "Classico cafe puro", price: { "P": "R$ 10", "M": "R$ 14" } },
-          { name: "Cafe Latte", description: "Cafe com leite", price: { "P": "R$ 12", "M": "R$ 18" } },
+          { name: "Espresso", description: "Clássico café puro.", price: { "P": "R$ 10", "M": "R$ 14" } },
+          { name: "Carioca", description: "Clássico café puro.", price: { "P": "R$ 10", "M": "R$ 14" } },
+          { name: "Café Latte", description: "Café com leite.", price: { "P": "R$ 12", "M": "R$ 18" } },
           { name: "Descafeinado", price: { "Pequeno": "R$ 14", "Grande": "R$ 17" } },
           { name: "Capuccino Brasileiro", description: "Cremoso e reconfortante, com leite vaporizado, chocolate e canela.", price: { "P": "R$ 14", "G": "R$ 20" } },
           { name: "Capuccino Italiano", description: "Cremoso e reconfortante, com leite vaporizado e espuma.", price: { "P": "R$ 12", "G": "R$ 19" } },
           { name: "Chocolate Quente", price: { "P": "R$ 14", "G": "R$ 20" } },
-          { name: "Capuccino Avela", price: "R$ 24" },
-          { name: "Cafe Mocha", price: "R$ 24" },
+          { name: "Capuccino Avelã", price: "R$ 24" },
+          { name: "Café Mocha", price: "R$ 24" },
           { name: "Caramel Mocha", price: "R$ 24" },
           { name: "Nutella Coffee", price: "R$ 26" },
         ],
@@ -247,9 +247,9 @@ const menuData: MenuCategory[] = [
         ],
       },
       {
-        title: "Cafes Filtrados",
+        title: "Cafés Filtrados",
         items: [
-          { name: "Taipei Especial - 82-83 pt (SCAA)", description: "Cafe suave e equilibrado, com notas de baunilha, chocolate ao leite e malte.", price: "R$ 15" },
+          { name: "Taipei Especial - 82-83 pt (SCAA)", description: "Café suave e equilibrado, com notas de baunilha, chocolate ao leite e malte.", price: "R$ 15" },
           { name: "Microlotes - TAIPEI ESSENCE 85-86 pt", description: "Notas de caldo de cana e amendoado, com acidez leve e corpo suave.", price: "R$ 17" },
           { name: "Microlotes - TAIPEI AUDAZ 87+ pt", description: "Frutas amarelas e especiarias, com sabor marcante e corpo forte.", price: "R$ 19" },
         ],
@@ -257,32 +257,32 @@ const menuData: MenuCategory[] = [
     ],
   },
   {
-    id: "gelados", label: "Cafe Gelado & Matchas", icon: Droplets,
+    id: "gelados", label: "Café Gelado & Matchas", icon: Droplets,
     sections: [{
-      title: "Cafe Gelado, Frapes & Matchas",
+      title: "Café Gelado, Frapês & Matchas",
       items: [
-        { name: "Cafe Ice Chocolatto", description: "Cafe espresso batido com leite, gelo e calda de chocolate.", price: "R$ 22" },
-        { name: "Cafe Ice Cappuccino", description: "Cafe espresso batido com leite, gelo, canela e calda de chocolate.", price: "R$ 22" },
-        { name: "Cafe Ice Avela", description: "Cafe espresso com leite, xarope de avela e gelo.", price: "R$ 22" },
-        { name: "Cafe Ice Latte", description: "Cafe gelado com gelo e leite.", price: "R$ 20" },
-        { name: "Frape de Caramelo", description: "Cafe espresso batido com sorvete de creme, calda de caramelo e chantilly.", price: "R$ 28" },
+        { name: "Café Ice Chocolatto", description: "Café espresso batido com leite, gelo e calda de chocolate.", price: "R$ 22" },
+        { name: "Café Ice Cappuccino", description: "Café espresso batido com leite, gelo, canela e calda de chocolate.", price: "R$ 22" },
+        { name: "Café Ice Avelã", description: "Café espresso com leite, xarope de avelã e gelo.", price: "R$ 22" },
+        { name: "Café Ice Latte", description: "Café gelado com gelo e leite.", price: "R$ 20" },
+        { name: "Frapê de Caramelo", description: "Café espresso batido com sorvete de creme, calda de caramelo e chantilly.", price: "R$ 28" },
         { name: "Matcha Latte", description: "Matcha e leite vaporizado.", price: "R$ 17" },
         { name: "Ice Matcha Latte", description: "Matcha, gelo e leite.", price: "R$ 18" },
-        { name: "Expresso Tonica", description: "Cafe expresso, agua tonica, xarope de limao, cafe e gelo.", price: "R$ 24" },
-        { name: "Chas Diversos", price: "R$ 12" },
+        { name: "Expresso Tônica", description: "Café espresso, água tônica, xarope de limão, café e gelo.", price: "R$ 24" },
+        { name: "Chás Diversos", price: "R$ 12" },
       ],
     }],
   },
   {
-    id: "alcoolicos", label: "Cafes Alcoolicos", icon: Wine,
+    id: "alcoolicos", label: "Cafés Alcoólicos", icon: Wine,
     sections: [{
-      title: "Cafes Alcoolicos",
-      subtitle: "Classicos e autorais que unem cafe especial a destilados",
+      title: "Cafés Alcoólicos",
+      subtitle: "Clássicos e autorais que unem café especial a destilados",
       items: [
-        { name: "Espresso Martini", description: "Vodka, Licor de cafe, cafe espresso, xarope simples artesanal.", price: "R$ 38" },
-        { name: "Coffee Sour", description: "Licor de cafe, suco de limao, xarope simples artesanal, albumina.", price: "R$ 32" },
+        { name: "Espresso Martini", description: "Vodka, licor de café, café espresso, xarope simples artesanal.", price: "R$ 38" },
+        { name: "Coffee Sour", description: "Licor de café, suco de limão, xarope simples artesanal, albumina.", price: "R$ 32" },
         { name: "Taipei Capuccino", description: "Cappuccino cremoso com leite vaporizado, calda de caramelo e um toque marcante de rum ouro.", price: "R$ 36" },
-        { name: "Carajillo", description: "Licor 43 e cafe espresso.", price: "R$ 36" },
+        { name: "Carajillo", description: "Licor 43 e café espresso.", price: "R$ 36" },
       ],
     }],
   },
@@ -291,17 +291,17 @@ const menuData: MenuCategory[] = [
     sections: [{
       title: "Sucos e Bebidas",
       items: [
-        { name: "Sucos Naturais (polpa)", description: "Sabores: abacaxi, acerola, morango, maracuja.", price: "R$ 16" },
+        { name: "Sucos Naturais (polpa)", description: "Sabores: abacaxi, acerola, morango, maracujá.", price: "R$ 16" },
         { name: "Suco de Frutas Vermelhas", description: "Morango, framboesa e mirtilo juntos.", price: "R$ 20" },
-        { name: "Sucos Detox (Natural)", description: "100% natural feita de abacaxi, maca, couve, limao, hortela, gengibre, linhaca dourada e sem acucar.", price: "R$ 20" },
-        { name: "Soda Italiana", description: "Amora | Cranberry | Limao Siciliano | Maca Verde | Tangerina", price: "R$ 28" },
+        { name: "Sucos Detox (Natural)", description: "100% natural, feito de abacaxi, maçã, couve, limão, hortelã, gengibre, linhaça dourada e sem açúcar.", price: "R$ 20" },
+        { name: "Soda Italiana", description: "Amora | Cranberry | Limão Siciliano | Maçã Verde | Tangerina", price: "R$ 28" },
         { name: "Suco de Laranja (Macrovita)", price: "R$ 10" },
-        { name: "Agua com ou sem gas", price: "R$ 9" },
+        { name: "Água com ou sem gás", price: "R$ 9" },
         { name: "Coca-Cola lata / Coca Zero lata", price: "R$ 9 cada" },
-        { name: "Guarana / Fanta Laranja / Fanta Uva", price: "R$ 9 cada" },
-        { name: "Agua Tonica Schweppes", price: "R$ 12" },
+        { name: "Guaraná / Fanta Laranja / Fanta Uva", price: "R$ 9 cada" },
+        { name: "Água Tônica Schweppes", price: "R$ 12" },
         { name: "Citrus Schweppes", price: "R$ 12" },
-        { name: "Itubaina Long Neck", price: "R$ 12" },
+        { name: "Itubaína Long Neck", price: "R$ 12" },
         { name: "Kombucha", description: "Diversos sabores.", price: "R$ 12" },
       ],
     }],
@@ -314,25 +314,25 @@ const menuData: MenuCategory[] = [
         { name: "Chopp Heineken 300ml", price: "R$ 18" },
         { name: "Cerveja Heineken Long Neck", price: "R$ 20" },
         { name: "Cerveja Heineken Long Neck Zero", price: "R$ 20" },
-        { name: "Cerveja Amstel Ultra Long Neck Zero Gluten", price: "R$ 18" },
+        { name: "Cerveja Amstel Ultra Long Neck Zero Glúten", price: "R$ 18" },
         { name: "Cerveja Praya Lager Long Neck", price: "R$ 20" },
-        { name: "Classica Long Neck", price: "R$ 20" },
+        { name: "Clássica Long Neck", price: "R$ 20" },
         { name: "Cerveja Blue Moon Long Neck", price: "R$ 22" },
         { name: "Cerveja Lagunitas IPA Long Neck", price: "R$ 22" },
       ],
     }],
   },
   {
-    id: "emporio", label: "Emporio Taipei", icon: ShoppingBag,
+    id: "emporio", label: "Empório Taipei", icon: ShoppingBag,
     sections: [{
-      title: "Emporio Taipei",
-      subtitle: "Transforme sua casa em um espaco de sabores unicos com as delicias do nosso Emporio.",
+      title: "Empório Taipei",
+      subtitle: "Transforme sua casa em um espaço de sabores únicos com as delícias do nosso Empório.",
       items: [
-        { name: "Doces e compotas", description: "Geleias caseiras, mel puro, mel de bracatinga, goiabada cascao, compotas irresistiveis e doces de Minas." },
-        { name: "Queijos e Frios", description: "Queijos artesanais e uma selecao especial de frios e embutidos, como jamon, salame, copa e lombo." },
-        { name: "Paes e Gourmet", description: "Paes de fermentacao natural, molhos exclusivos, chocolates de Gramado, waffles, azeites aromaticos e leites premium." },
-        { name: "Saude e Bem-Estar", description: "Produtos artesanais para dietas restritas, como opcoes sem gluten, lactose e diet." },
-        { name: "Cafes e Vinhos", description: "Nossos cafes especiais e os vinhos do cardapio, prontos para enriquecer seus momentos em casa." },
+        { name: "Doces e compotas", description: "Geleias caseiras, mel puro, mel de bracatinga, goiabada cascão, compotas irresistíveis e doces de Minas." },
+        { name: "Queijos e Frios", description: "Queijos artesanais e uma seleção especial de frios e embutidos, como jamón, salame, copa e lombo." },
+        { name: "Pães e Gourmet", description: "Pães de fermentação natural, molhos exclusivos, chocolates de Gramado, waffles, azeites aromáticos e leites premium." },
+        { name: "Saúde e Bem-Estar", description: "Produtos artesanais para dietas restritas, como opções sem glúten, lactose e diet." },
+        { name: "Cafés e Vinhos", description: "Nossos cafés especiais e os vinhos do cardápio, prontos para enriquecer seus momentos em casa." },
       ],
     }],
   },
@@ -384,7 +384,6 @@ function MenuItemRow({ item }: { item: MenuItem }) {
 
 export default function Menu() {
   const [activeTab, setActiveTab] = useState(menuData[0].id);
-  const active = menuData.find((c) => c.id === activeTab)!;
   const tabsRef = useRef<HTMLDivElement>(null);
   const [showScrollIndicator, setShowScrollIndicator] = useState(true);
 
@@ -420,11 +419,11 @@ export default function Menu() {
             <div className="absolute inset-0 bg-gradient-to-br from-taipei-brown/80 via-taipei-red/60 to-taipei-brown/80" />
           </div>
           <div className="relative text-center px-4 z-10">
-            <motion.h1 className="text-5xl md:text-7xl font-serif text-white mb-3" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-              Menu
+            <motion.h1 className="text-4xl md:text-6xl font-serif text-white mb-3" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+              Cardápio Taipei Coffee House
             </motion.h1>
             <motion.p className="text-lg text-taipei-cream" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }}>
-              Servido das tercas aos domingos.
+              Servido de terça a domingo, com cafés especiais, brunch no fim de semana e culinária taiwanesa.
             </motion.p>
           </div>
         </section>
@@ -474,6 +473,8 @@ export default function Menu() {
               <div
                 ref={tabsRef}
                 onScroll={handleScroll}
+                role="tablist"
+                aria-label="Categorias do cardápio"
                 className="flex gap-3 overflow-x-auto scroll-smooth py-2 px-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 {menuData.map((cat) => {
@@ -482,6 +483,11 @@ export default function Menu() {
                   return (
                     <motion.button
                       key={cat.id}
+                      id={`tab-${cat.id}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-controls={`panel-${cat.id}`}
                       onClick={() => setActiveTab(cat.id)}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
@@ -508,34 +514,37 @@ export default function Menu() {
               </button>
             </div>
 
-            {/* Conteudo da categoria ativa */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.3 }}
-                className="space-y-8"
-              >
-                {active.sections.map((section, si) => (
-                  <div key={si} className="bg-white rounded-3xl p-6 md:p-10 shadow-lg border border-taipei-beige/30 relative overflow-hidden">
-                    <div className="mb-6 text-center md:text-left">
-                      <h2 className="text-2xl md:text-3xl font-serif text-taipei-red inline-block relative pb-2">
-                        {section.title}
-                        <span className="absolute bottom-0 left-0 md:left-0 right-0 md:right-auto w-16 h-0.5 bg-taipei-red mx-auto md:mx-0" />
-                      </h2>
-                      {section.subtitle && <p className="text-sm md:text-base text-taipei-brown/70 mt-2 italic">{section.subtitle}</p>}
-                    </div>
+            {/* Todas as categorias ficam presentes no HTML inicial (acessíveis por ARIA tabpanel) para buscadores e IAs */}
+            {menuData.map((cat) => {
+              const isActive = activeTab === cat.id;
+              return (
+                <div
+                  key={cat.id}
+                  id={`panel-${cat.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`tab-${cat.id}`}
+                  hidden={!isActive}
+                  className={isActive ? "space-y-8" : "hidden"}
+                >
+                  {cat.sections.map((section, si) => (
+                    <div key={si} className="bg-white rounded-3xl p-6 md:p-10 shadow-lg border border-taipei-beige/30 relative overflow-hidden">
+                      <div className="mb-6 text-center md:text-left">
+                        <h2 className="text-2xl md:text-3xl font-serif text-taipei-red inline-block relative pb-2">
+                          {section.title}
+                          <span className="absolute bottom-0 left-0 md:left-0 right-0 md:right-auto w-16 h-0.5 bg-taipei-red mx-auto md:mx-0" />
+                        </h2>
+                        {section.subtitle && <p className="text-sm md:text-base text-taipei-brown/70 mt-2 italic">{section.subtitle}</p>}
+                      </div>
 
-                    {/* Grid em duas colunas no desktop */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2">
-                      {section.items.map((item, ii) => <MenuItemRow key={ii} item={item} />)}
+                      {/* Grid em duas colunas no desktop */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2">
+                        {section.items.map((item, ii) => <MenuItemRow key={ii} item={item} />)}
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </motion.div>
-            </AnimatePresence>
+                  ))}
+                </div>
+              );
+            })}
           </div>
         </section>
 

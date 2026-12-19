@@ -10,28 +10,28 @@ import Image from "next/image";
 import Testimonials from "@/components/Testimonials";
 
 const spaceImages = [
-  { src: "/images/eventos/espaco-frente-eventos.jpg", alt: "Frente do espaco de eventos" },
-  { src: "/images/eventos/espaco-2andar.jpg", alt: "Espaco segundo andar" },
-  { src: "/images/ambiente/area-externa.jpg", alt: "Area externa do espaco de eventos" },
-  { src: "/images/ambiente/vista-mar.jpg", alt: "Vista para o mar de Cacupe" },
-  { src: "/images/eventos-edited.jpg", alt: "Espaco de eventos decorado" },
-  { src: "/images/ambiente/interior-1.jpg", alt: "Interior do espaco de eventos" },
+  { src: "/images/eventos/espaco-frente-eventos.jpg", alt: "Área externa com vista para o mar de Cacupé" },
+  { src: "/images/eventos/espaco-2andar.jpg", alt: "Salão do segundo andar para eventos corporativos" },
+  { src: "/images/hero/hero-vista.jpg", alt: "Fachada e deck externo do Taipei Coffee House ao entardecer" },
+  { src: "/images/sobre/historia.jpg", alt: "Salão térreo com vista panorâmica para a baía de Cacupé" },
+  { src: "/images/pessoas-evento.jpg", alt: "Encontro empresarial e networking no Taipei Coffee House" },
+  { src: "/images/eventos-edited.jpg", alt: "Brinde e confraternização de equipe no Taipei" },
 ];
 
 export default function EventosCorporativos() {
   const services = [
-    { icon: Presentation, title: "Workshops e Treinamentos", description: "Espaco equipado para apresentacoes e capacitacoes" },
-    { icon: Users, title: "Confraternizacoes", description: "Ambiente descontraido para integracao de equipes" },
-    { icon: Coffee, title: "Coffee Breaks", description: "Pausas estrategicas com cafes especiais e snacks" },
-    { icon: Briefcase, title: "Reunioes Executivas", description: "Ambiente profissional e inspirador" },
+    { icon: Presentation, title: "Workshops e Treinamentos", description: "Espaço equipado para apresentações e capacitações" },
+    { icon: Users, title: "Confraternização de Empresa", description: "Ambiente acolhedor para integração e celebração de equipes" },
+    { icon: Coffee, title: "Coffee Breaks", description: "Pausas estratégicas com cafés especiais e snacks" },
+    { icon: Briefcase, title: "Reuniões Executivas", description: "Ambiente profissional e inspirador à beira-mar" },
   ];
 
   const infrastructure = [
     { icon: Wifi, text: "Wi-Fi de alta velocidade" },
     { icon: Presentation, text: "Projetor e tela" },
     { icon: Coffee, text: "Coffee break incluso" },
-    { icon: Clock, text: "Flexibilidade de horarios" },
-    { icon: Users, text: "Ate 200 pessoas" },
+    { icon: Clock, text: "Flexibilidade de horários" },
+    { icon: Users, text: "Até 200 pessoas" },
     { icon: Briefcase, text: "Estacionamento" },
   ];
 
@@ -57,9 +57,11 @@ export default function EventosCorporativos() {
           <div className="relative text-center px-4 z-10 text-white">
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
               <Briefcase className="mx-auto mb-6" size={80} />
-              <h1 className="text-5xl md:text-7xl font-serif mb-6">Eventos Corporativos</h1>
+              <h1 className="text-4xl md:text-6xl font-serif mb-6 leading-tight">
+                Eventos Corporativos e Confraternizações
+              </h1>
               <p className="text-xl md:text-2xl max-w-3xl mx-auto opacity-90">
-                O ambiente perfeito para seus encontros empresariais em Florianopolis
+                O ambiente perfeito para reuniões, workshops e confraternização de empresa em Florianópolis
               </p>
             </motion.div>
           </div>
@@ -71,9 +73,9 @@ export default function EventosCorporativos() {
             <h2 className="text-4xl font-serif text-taipei-red mb-6">Inspire Sua Equipe</h2>
             <div className="w-24 h-1 bg-taipei-red mx-auto mb-8" />
             <p className="text-xl text-taipei-brown leading-relaxed">
-              Nosso espaco em Cacupe oferece o ambiente ideal para eventos corporativos que combinam
-              produtividade com bem-estar. Com vista para o mar e infraestrutura completa,
-              proporcionamos experiencias que vao alem do convencional.
+              Nosso espaço em Cacupé oferece o ambiente ideal para eventos corporativos e confraternização de empresa
+              que combinam produtividade com bem-estar. Com vista para o mar e infraestrutura completa,
+              proporcionamos experiências que vão além do convencional.
             </p>
           </div>
         </AnimatedSection>
@@ -82,7 +84,7 @@ export default function EventosCorporativos() {
         <section className="py-24 px-4 bg-gradient-to-b from-taipei-cream to-white">
           <div className="container mx-auto max-w-6xl">
             <AnimatedSection>
-              <h2 className="text-4xl font-serif text-taipei-red text-center mb-4">Nossos Servicos</h2>
+              <h2 className="text-4xl font-serif text-taipei-red text-center mb-4">Nossos Serviços</h2>
               <div className="w-24 h-1 bg-taipei-red mx-auto mb-16" />
             </AnimatedSection>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -111,7 +113,7 @@ export default function EventosCorporativos() {
         <section className="py-24 px-4 bg-white">
           <div className="container mx-auto max-w-6xl">
             <AnimatedSection>
-              <h2 className="text-4xl font-serif text-taipei-red text-center mb-4">Nosso Espaco</h2>
+              <h2 className="text-4xl font-serif text-taipei-red text-center mb-4">Nosso Espaço</h2>
               <div className="w-24 h-1 bg-taipei-red mx-auto mb-16" />
             </AnimatedSection>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -165,9 +167,9 @@ export default function EventosCorporativos() {
             <div className="w-24 h-1 bg-taipei-red mx-auto mb-16" />
             <div className="grid md:grid-cols-2 gap-8">
               {[
-                { title: "Localizacao Privilegiada", description: "Em Cacupe, com facil acesso e estacionamento, proporcionando comodidade para todos os participantes." },
+                { title: "Localização Privilegiada", description: "Em Cacupé, com fácil acesso e estacionamento, proporcionando comodidade para todos os participantes." },
                 { title: "Ambiente Inspirador", description: "Vista para o mar e design acolhedor que estimula criatividade e produtividade." },
-                { title: "Gastronomia de Qualidade", description: "Coffee breaks e refeicoes preparadas com ingredientes frescos e apresentacao impecavel." },
+                { title: "Gastronomia de Qualidade", description: "Coffee breaks e refeições preparadas com ingredientes frescos e apresentação impecável." },
                 { title: "Atendimento Personalizado", description: "Equipe dedicada para garantir que cada detalhe do seu evento seja perfeito." },
               ].map((benefit, index) => (
                 <motion.div
@@ -201,7 +203,7 @@ export default function EventosCorporativos() {
             <p className="text-xl mb-10 opacity-90">Entre em contato para receber uma proposta personalizada</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a href="https://wa.me/5548985008964" target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-white text-taipei-red px-10 py-4 rounded-full font-semibold hover:bg-taipei-cream transition-colors">
-                Solicitar Orcamento
+                Solicitar Orçamento
               </motion.a>
               <motion.a href="https://www.instagram.com/taipeicoffeehouse/" target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="border-2 border-white text-white px-10 py-4 rounded-full font-semibold hover:bg-white/10 transition-colors">
                 Ver no Instagram

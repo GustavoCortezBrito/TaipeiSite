@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Tracking from "@/components/Tracking";
 import JsonLd from "@/components/JsonLd";
-import { businessSchema, websiteSchema } from "@/lib/schema";
+import { organizationSchema, businessSchema, websiteSchema } from "@/lib/schema";
 
 // IDs do Google Analytics e do Meta Pixel: src/lib/site.ts (carregados em src/components/Tracking.tsx, com consentimento)
 
@@ -70,6 +70,7 @@ export default function RootLayout({
         <meta name="ICBM" content="-27.4817, -48.5208" />
       </head>
       <body className="antialiased">
+        <JsonLd data={organizationSchema} />
         <JsonLd data={businessSchema} />
         <JsonLd data={websiteSchema} />
         {children}

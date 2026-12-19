@@ -30,11 +30,72 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
-      // Endereços antigos que o Search Console mostrava como 404 (19/12/2026):
-      // o antigo do brunch e uma antiga versão em inglês
+      // Endereços antigos que o Search Console e o Bing mostravam como 404 (19/12/2026):
+      // rotas legadas do Wix, erros de digitação e antiga versão em inglês
       {
         source: '/brunch-florianopolis',
         destination: '/brunch',
+        permanent: true,
+      },
+      {
+        source: '/eventos-florianopolis',
+        destination: '/espaco-eventos-florianopolis',
+        permanent: true,
+      },
+      {
+        source: '/menus',
+        destination: '/menu',
+        permanent: true,
+      },
+      {
+        source: '/caferia-com-espaco-kids-florianopolis',
+        destination: '/cafeteria-com-espaco-kids-florianopolis',
+        permanent: true,
+      },
+      {
+        source: '/incio',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/reservations',
+        destination: '/#contato-form',
+        permanent: true,
+      },
+      {
+        source: '/online-ordering',
+        destination: '/menu',
+        permanent: true,
+      },
+      {
+        source: '/category/:path*',
+        destination: '/menu',
+        permanent: true,
+      },
+      // Rotas diretas de /en/ que apontavam para slugs antigos (evita cadeia de 2 redirecionamentos)
+      {
+        source: '/en/brunch-florianopolis',
+        destination: '/brunch',
+        permanent: true,
+      },
+      {
+        source: '/en/eventos-florianopolis',
+        destination: '/espaco-eventos-florianopolis',
+        permanent: true,
+      },
+      {
+        source: '/en/espa%C3%A7o-eventos-florianopolis',
+        destination: '/espaco-eventos-florianopolis',
+        permanent: true,
+      },
+      {
+        source: '/en/espaço-eventos-florianopolis',
+        destination: '/espaco-eventos-florianopolis',
+        permanent: true,
+      },
+      {
+        source: '/en/menus',
+        destination: '/menu',
         permanent: true,
       },
       {
@@ -47,10 +108,30 @@ const nextConfig = {
         destination: '/:path+',
         permanent: true,
       },
-      // Página de agendamento do Wix que ainda recebe links (Semrush, 19/12/2026)
+      // Páginas de agendamento do Wix que ainda aparecem no Semrush e no Bing IndexNow
       {
         source: '/book-online',
         destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/booking-calendar/eventos-corporativos-em-florian%C3%B3polis',
+        destination: '/service-page/eventos-corporativos-em-florianopolis',
+        permanent: true,
+      },
+      {
+        source: '/booking-calendar/eventos-corporativos-em-florianópolis',
+        destination: '/service-page/eventos-corporativos-em-florianopolis',
+        permanent: true,
+      },
+      {
+        source: '/booking-calendar/eventos-sociais',
+        destination: '/service-page/eventos-sociais',
+        permanent: true,
+      },
+      {
+        source: '/booking-calendar/:path*',
+        destination: '/espaco-eventos-florianopolis',
         permanent: true,
       },
       // Redireciona caminhos comuns em português para suas novas rotas

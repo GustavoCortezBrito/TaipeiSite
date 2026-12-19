@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
@@ -24,15 +24,15 @@ const faqData: FAQItem[] = [
   },
   {
     question: "O Taipei Coffee House serve brunch?",
-    answer: "Sim, servimos brunch especial aos finais de semana com opções autorais e influência asiática."
-  },
-  {
-    question: "O Taipei Coffee House é um café ou restaurante?",
-    answer: "Somos ambos! Oferecemos cafés especiais, brunch e almoço em um ambiente sofisticado."
+    answer: "Sim, servimos brunch especial aos sábados e domingos, das 10h às 13h, com pratos autorais, cafés especiais e vista para o mar. Aos finais de semana não fazemos reservas."
   },
   {
     question: "Precisa fazer reserva para visitar o Taipei Coffee House?",
     answer: "Durante a semana, recomendamos reserva para grupos acima de 6 pessoas, pelo WhatsApp (48) 98500-8964. Aos finais de semana não fazemos reservas."
+  },
+  {
+    question: "O Taipei Coffee House é um café ou restaurante?",
+    answer: "Somos ambos! Oferecemos cafés especiais, brunch e almoço em um ambiente sofisticado."
   },
   {
     question: "O Taipei Coffee House é um bom lugar para famílias?",
@@ -108,8 +108,8 @@ export default function FAQ() {
     setOpenIndex(openIndex === index ? null : index);
   };
 
-  const displayedFAQs = showAll ? faqData : faqData.slice(0, 5);
-  const hasMore = faqData.length > 5;
+  const initialCount = 6;
+  const hasMore = faqData.length > initialCount;
 
   return (
     <section className="py-24 px-4 bg-gradient-to-b from-white to-taipei-cream">
@@ -131,48 +131,42 @@ export default function FAQ() {
         </motion.div>
 
         <div className="space-y-4">
-          {displayedFAQs.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="bg-white rounded-xl shadow-md overflow-hidden border border-taipei-beige/30"
-            >
-              <button
-                onClick={() => toggleQuestion(index)}
-                className="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-taipei-cream/30 transition-colors"
+          {faqData.map((item, index) => {
+            const isExpanded = openIndex === index;
+            const isHiddenItem = !showAll && index >= initialCount;
+            return (
+              <div
+                key={index}
+                hidden={isHiddenItem}
+                className={isHiddenItem ? "hidden" : "bg-white rounded-xl shadow-md overflow-hidden border border-taipei-beige/30"}
               >
-                <span className="text-lg font-medium text-taipei-brown pr-4">
-                  {item.question}
-                </span>
-                <motion.div
-                  animate={{ rotate: openIndex === index ? 180 : 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex-shrink-0"
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  onClick={() => toggleQuestion(index)}
+                  className="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-taipei-cream/30 transition-colors"
                 >
-                  <ChevronDown className="text-taipei-red" size={24} />
-                </motion.div>
-              </button>
-
-              <AnimatePresence>
-                {openIndex === index && (
+                  <span className="text-lg font-medium text-taipei-brown pr-4">
+                    {item.question}
+                  </span>
                   <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
+                    animate={{ rotate: isExpanded ? 180 : 0 }}
                     transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
+                    className="flex-shrink-0"
                   >
-                    <div className="px-6 pb-5 text-taipei-brown leading-relaxed">
-                      {item.answer}
-                    </div>
+                    <ChevronDown className="text-taipei-red" size={24} />
                   </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
+                </button>
+
+                <div
+                  hidden={!isExpanded}
+                  className={isExpanded ? "px-6 pb-5 text-taipei-brown leading-relaxed" : "hidden"}
+                >
+                  {item.answer}
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {hasMore && !showAll && (

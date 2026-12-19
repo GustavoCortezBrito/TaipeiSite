@@ -4,13 +4,13 @@ import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Brunch em Florianópolis com Vista Mar | Taipei Coffee House",
-  description: "Brunch especial aos finais de semana em Florianópolis. Pratos autorais, cafés especiais e vista para o mar em Cacupé.",
+  description: "Brunch em Florianópolis aos sábados e domingos, das 10h às 13h, com vista para o mar em Cacupé. Sem reserva no fim de semana.",
   alternates: {
     canonical: "https://www.taipeicoffeehouse.com.br/brunch",
   },
   openGraph: {
-    title: "Brunch Taipei Coffee House | Brunch em Florianópolis",
-    description: "Brunch especial aos finais de semana com pratos autorais e vista para o mar.",
+    title: "Brunch em Florianópolis com Vista Mar | Taipei Coffee House",
+    description: "Brunch aos sábados e domingos, das 10h às 13h, com pratos autorais, cafés especiais e vista para o mar em Cacupé. Sem reserva no fim de semana.",
     url: "https://www.taipeicoffeehouse.com.br/brunch",
     type: "website",
     locale: "pt_BR",

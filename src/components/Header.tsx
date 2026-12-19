@@ -17,13 +17,13 @@ const eventosDropdown = [
     href: "/service-page/eventos-corporativos-em-florianopolis",
     label: "Eventos Corporativos",
     icon: Users,
-    desc: "Reunioes e confraternizacoes",
+    desc: "Reuniões e confraternizações",
   },
   {
     href: "/service-page/eventos-sociais",
     label: "Eventos Sociais",
     icon: Heart,
-    desc: "Aniversarios e celebracoes",
+    desc: "Aniversários e celebrações",
   },
 ];
 

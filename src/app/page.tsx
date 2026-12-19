@@ -164,8 +164,15 @@ export default function Home() {
                 </div>
 
                 <p className="pt-2">
-                  Seja para um café da manhã tranquilo, um brunch de fim de semana, um almoço executivo ou um evento especial,
-                  o Taipei Coffee House é o destino ideal para quem busca qualidade, acolhimento e uma experiência gastronômica
+                  Seja para um café da manhã tranquilo, um{" "}
+                  <Link href="/brunch" className="text-taipei-red font-medium underline underline-offset-2 hover:text-taipei-brown">
+                    brunch em Florianópolis
+                  </Link>{" "}
+                  no fim de semana, um almoço no nosso{" "}
+                  <Link href="/restaurante-em-cacupe" className="text-taipei-red font-medium underline underline-offset-2 hover:text-taipei-brown">
+                    restaurante em Cacupé
+                  </Link>{" "}
+                  ou um evento especial, o Taipei Coffee House é o destino ideal para quem busca qualidade, acolhimento e uma experiência gastronômica
                   diferenciada em Florianópolis. Venha descobrir por que somos referência em cafés especiais e gastronomia
                   autoral na região.
                 </p>
@@ -373,9 +380,9 @@ export default function Home() {
                   src: "/images/brunch/brunch-hero.png",
                   alt: "Brunch premium do Taipei Coffee House",
                   title: "Brunch à Beira-Mar",
-                  desc: "Mini croissants artesanais, geleias caseiras, frutas e cafés especiais servidos nos finais de semana.",
+                  desc: "Mini croissants artesanais, geleias caseiras, frutas e cafés especiais servidos sábados e domingos, das 10h às 13h (sem reserva no fim de semana).",
                   link: "/brunch",
-                  linkText: "Conhecer o Brunch",
+                  linkText: "Brunch em Florianópolis",
                   span: "lg:col-span-2",
                   delay: 0
                 },
@@ -589,6 +596,9 @@ export default function Home() {
                 </Link>
               </motion.div>
             </motion.div>
+            <p className="text-center text-sm text-taipei-cream/90 mt-6">
+              Reservas apenas durante a semana (grupos acima de 6 pessoas) e para eventos. Aos finais de semana não fazemos reservas.
+            </p>
           </div>
         </AnimatedSection>
 

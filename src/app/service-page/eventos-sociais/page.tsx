@@ -10,20 +10,20 @@ import Testimonials from "@/components/Testimonials";
 import Image from "next/image";
 
 const spaceImages = [
-  { src: "/images/eventos/espaco-frente-eventos.jpg", alt: "Frente do espaco de eventos" },
-  { src: "/images/eventos/bar-eventos.jpg", alt: "Bar para eventos" },
-  { src: "/images/eventos/espaco-2andar.jpg", alt: "Espaco segundo andar" },
-  { src: "/images/ambiente/area-externa.jpg", alt: "Area externa do espaco de eventos" },
-  { src: "/images/ambiente/vista-mar.jpg", alt: "Vista para o mar de Cacupe" },
-  { src: "/images/eventos-edited.jpg", alt: "Espaco de eventos" },
+  { src: "/images/eventos/espaco-frente-eventos.jpg", alt: "Área externa com vista para o mar de Cacupé" },
+  { src: "/images/eventos/bar-eventos.jpg", alt: "Bar de drinks para eventos sociais" },
+  { src: "/images/eventos/espaco-2andar.jpg", alt: "Salão do segundo andar para festas e celebrações" },
+  { src: "/images/hero/hero-vista.jpg", alt: "Deck externo iluminado com vista para o mar" },
+  { src: "/images/hero/hero-main.jpg", alt: "Celebração ao ar livre no gramado do Taipei Coffee House" },
+  { src: "/images/eventos-edited.jpg", alt: "Brinde de celebração no espaço de eventos do Taipei" },
 ];
 
 export default function EventosSociais() {
   const eventTypes = [
-    { icon: Cake, title: "Aniversarios", description: "Celebre com estilo e sofisticacao" },
-    { icon: Heart, title: "Casamentos", description: "O cenario perfeito para seu grande dia" },
+    { icon: Cake, title: "Aniversários", description: "Celebre com estilo e sofisticação" },
+    { icon: Heart, title: "Casamentos", description: "O cenário perfeito para seu grande dia" },
     { icon: PartyPopper, title: "Formaturas", description: "Comemore conquistas importantes" },
-    { icon: Sparkles, title: "Celebracoes", description: "Qualquer momento especial merece ser celebrado" },
+    { icon: Sparkles, title: "Celebrações", description: "Qualquer momento especial merece ser celebrado" },
   ];
 
   return (
@@ -48,9 +48,9 @@ export default function EventosSociais() {
           <div className="relative text-center px-4 z-10 text-white">
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
               <Heart className="mx-auto mb-6" size={80} />
-              <h1 className="text-5xl md:text-7xl font-serif mb-6">Eventos Sociais</h1>
+              <h1 className="text-4xl md:text-6xl font-serif mb-6 leading-tight">Eventos Sociais em Florianópolis</h1>
               <p className="text-xl md:text-2xl max-w-3xl mx-auto opacity-90">
-                Celebre momentos inesqueciveis com vista para o mar
+                Celebre momentos inesquecíveis com vista para o mar
               </p>
             </motion.div>
           </div>
@@ -62,9 +62,9 @@ export default function EventosSociais() {
             <h2 className="text-4xl font-serif text-taipei-red mb-6">Momentos Que Ficam Para Sempre</h2>
             <div className="w-24 h-1 bg-taipei-red mx-auto mb-8" />
             <p className="text-xl text-taipei-brown leading-relaxed">
-              No Taipei Coffee House, transformamos suas celebracoes em experiencias memoraveis.
-              Com vista privilegiada para o mar de Cacupe, ambiente sofisticado e atendimento personalizado,
-              cuidamos de cada detalhe para que voce e seus convidados vivam momentos unicos.
+              No Taipei Coffee House, transformamos suas celebrações em experiências memoráveis.
+              Com vista privilegiada para o mar de Cacupé, ambiente sofisticado e atendimento personalizado,
+              cuidamos de cada detalhe para que você e seus convidados vivam momentos únicos.
             </p>
           </div>
         </AnimatedSection>
@@ -73,7 +73,7 @@ export default function EventosSociais() {
         <section className="py-24 px-4 bg-gradient-to-b from-taipei-cream to-white">
           <div className="container mx-auto max-w-6xl">
             <AnimatedSection>
-              <h2 className="text-4xl font-serif text-taipei-red text-center mb-4">Tipos de Celebracoes</h2>
+              <h2 className="text-4xl font-serif text-taipei-red text-center mb-4">Tipos de Celebrações</h2>
               <div className="w-24 h-1 bg-taipei-red mx-auto mb-16" />
             </AnimatedSection>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -102,7 +102,7 @@ export default function EventosSociais() {
         <section className="py-24 px-4 bg-white">
           <div className="container mx-auto max-w-6xl">
             <AnimatedSection>
-              <h2 className="text-4xl font-serif text-taipei-red text-center mb-4">Nosso Espaco</h2>
+              <h2 className="text-4xl font-serif text-taipei-red text-center mb-4">Nosso Espaço</h2>
               <div className="w-24 h-1 bg-taipei-red mx-auto mb-16" />
             </AnimatedSection>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -133,12 +133,12 @@ export default function EventosSociais() {
             </AnimatedSection>
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { icon: Camera, title: "Cenario Perfeito", description: "Vista para o mar e ambiente instagramavel para fotos inesqueciveis" },
-                { icon: Cake, title: "Gastronomia Personalizada", description: "Menu customizado com opcoes doces e salgadas de alta qualidade" },
-                { icon: Music, title: "Ambiente Completo", description: "Som, iluminacao e decoracao inclusos no pacote" },
-                { icon: Sparkles, title: "Decoracao Exclusiva", description: "Ambientacao personalizada de acordo com o tema do seu evento" },
-                { icon: Heart, title: "Atendimento Dedicado", description: "Equipe atenciosa cuidando de cada detalhe da sua celebracao" },
-                { icon: PartyPopper, title: "Experiencia Unica", description: "Momentos especiais em um dos lugares mais bonitos de Florianopolis" },
+                { icon: Camera, title: "Cenário Perfeito", description: "Vista para o mar e ambiente instagramável para fotos inesquecíveis" },
+                { icon: Cake, title: "Gastronomia Personalizada", description: "Menu customizado com opções doces e salgadas de alta qualidade" },
+                { icon: Music, title: "Ambiente Completo", description: "Som, iluminação e decoração inclusos no pacote" },
+                { icon: Sparkles, title: "Decoração Exclusiva", description: "Ambientação personalizada de acordo com o tema do seu evento" },
+                { icon: Heart, title: "Atendimento Dedicado", description: "Equipe atenciosa cuidando de cada detalhe da sua celebração" },
+                { icon: PartyPopper, title: "Experiência Única", description: "Momentos especiais em um dos lugares mais bonitos de Florianópolis" },
               ].map((feature, index) => (
                 <motion.div
                   key={index}
@@ -171,10 +171,10 @@ export default function EventosSociais() {
           />
           <div className="container mx-auto max-w-4xl text-center relative z-10">
             <h2 className="text-4xl md:text-5xl font-serif mb-6">Vamos Celebrar Juntos?</h2>
-            <p className="text-xl mb-10 opacity-90">Entre em contato e vamos criar uma celebracao inesquecivel</p>
+            <p className="text-xl mb-10 opacity-90">Entre em contato e vamos criar uma celebração inesquecível</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a href="https://wa.me/5548985008964" target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-white text-taipei-red px-10 py-4 rounded-full font-semibold hover:bg-taipei-cream transition-colors">
-                Solicitar Orcamento
+                Solicitar Orçamento
               </motion.a>
               <motion.a href="https://www.instagram.com/taipeicoffeehouse/" target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="border-2 border-white text-white px-10 py-4 rounded-full font-semibold hover:bg-white/10 transition-colors">
                 Ver no Instagram

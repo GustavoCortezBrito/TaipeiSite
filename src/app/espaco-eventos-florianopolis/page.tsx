@@ -94,8 +94,8 @@ export default function EspacoEventos() {
               transition={{ duration: 0.8 }}
             >
               <Calendar className="mx-auto mb-6" size={80} />
-              <h1 className="text-5xl md:text-7xl font-serif mb-6">
-                Espaço para Eventos
+              <h1 className="text-4xl md:text-6xl font-serif mb-6 leading-tight">
+                Espaço para Eventos em Florianópolis
               </h1>
             </motion.div>
             <motion.p 
@@ -111,9 +111,12 @@ export default function EspacoEventos() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
             >
-              <button className="bg-white text-taipei-red px-10 py-4 rounded-full hover:bg-taipei-cream transition-all hover:scale-105 font-semibold">
+              <a
+                href="#contato-eventos"
+                className="inline-block bg-white text-taipei-red px-10 py-4 rounded-full hover:bg-taipei-cream transition-all hover:scale-105 font-semibold"
+              >
                 Solicitar Orçamento
-              </button>
+              </a>
             </motion.div>
           </div>
         </section>

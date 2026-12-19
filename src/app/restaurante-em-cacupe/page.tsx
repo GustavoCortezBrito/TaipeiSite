@@ -8,6 +8,7 @@ import FAQ from "@/components/FAQ";
 import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function RestauranteEmCacupe() {
   return (
@@ -37,10 +38,10 @@ export default function RestauranteEmCacupe() {
             >
               <MapPin className="mx-auto mb-6 text-taipei-cream animate-pulse" size={60} />
               <h1 className="text-4xl md:text-6xl font-serif text-white mb-6 leading-tight">
-                Restaurante em Cacupé
+                Restaurante em Cacupé com Vista para o Mar
               </h1>
               <p className="text-xl md:text-2xl text-taipei-cream max-w-3xl mx-auto font-light leading-relaxed">
-                Vista privilegiada para o mar em Florianópolis
+                Gastronomia contemporânea com influência taiwanesa à beira-mar em Florianópolis
               </p>
             </motion.div>
           </div>
@@ -125,9 +126,14 @@ export default function RestauranteEmCacupe() {
                   privilegiada de fácil acesso.
                 </p>
                 <p className="text-lg text-taipei-brown leading-relaxed font-light">
-                  Nossa cozinha combina pratos clássicos com um toque de influência asiática, como o nosso famoso Bão artesanal e pratos autorais 
+                  Nossa cozinha combina pratos clássicos com um toque de influência asiática, como o nosso famoso Bao artesanal e pratos autorais 
                   que misturam a leveza do mar com o aroma marcante das especiarias orientais. Seja para um almoço executivo durante a semana, 
                   um café especial no meio da tarde ou um encontro romântico ao pôr do sol, o Taipei oferece a atmosfera perfeita para qualquer momento.
+                  Confira todos os pratos e preços no nosso{" "}
+                  <Link href="/menu" className="text-taipei-red font-medium underline underline-offset-2 hover:text-taipei-brown">
+                    cardápio completo
+                  </Link>
+                  .
                 </p>
                 <p className="text-lg text-taipei-brown leading-relaxed font-light">
                   A nossa proximidade com o mar permite que nossos clientes desfrutem de um ambiente fresco e arejado, ideal para relaxar enquanto 
@@ -155,7 +161,11 @@ export default function RestauranteEmCacupe() {
                 </h2>
                 <div className="w-20 h-1 bg-taipei-red" />
                 <p className="text-lg text-taipei-brown leading-relaxed font-light">
-                  Nosso brunch em Cacupé é servido de forma especial, combinando pães artesanais de fermentação natural, ovos perfeitamente preparados, 
+                  Nosso{" "}
+                  <Link href="/brunch" className="text-taipei-red font-medium underline underline-offset-2 hover:text-taipei-brown">
+                    brunch em Florianópolis
+                  </Link>{" "}
+                  é servido aos sábados e domingos, das 10h às 13h (sem reserva no fim de semana), combinando pães artesanais de fermentação natural, ovos perfeitamente preparados, 
                   geleias caseiras, frutas da estação e, claro, nossos premiados cafés especiais. Cada elemento do brunch é planejado para trazer equilíbrio 
                   entre sabores doces e salgados com um toque oriental marcante.
                 </p>
@@ -220,13 +230,19 @@ export default function RestauranteEmCacupe() {
                 contato direto com a brisa suave do oceano e o visual inesquecível da orla marítima.
               </p>
               <p>
-                Pensando no conforto de toda a família, o Taipei Coffee House conta com um **Espaço Kids totalmente equipado e seguro**, 
-                permitindo que os pais relaxem e aproveitem a refeição enquanto os filhos se divertem no playground. Além disso, somos orgulhosamente 
-                **Pet Friendly**, o que significa que seu animal de estimação é super bem-vindo em nosso deck externo para compartilhar esses momentos felizes com você.
+                Pensando no conforto de toda a família, o Taipei Coffee House conta com um{" "}
+                <Link href="/cafeteria-com-espaco-kids-florianopolis" className="font-semibold text-taipei-red underline underline-offset-2 hover:text-taipei-brown">
+                  Espaço Kids
+                </Link>{" "}
+                totalmente equipado e seguro, permitindo que os pais relaxem e aproveitem a refeição enquanto os filhos se divertem no playground. Além disso, somos orgulhosamente{" "}
+                <strong className="font-semibold text-taipei-brown">Pet Friendly</strong>, o que significa que seu animal de estimação é super bem-vindo em nosso deck externo para compartilhar esses momentos felizes com você.
               </p>
               <p>
-                Seja para celebrar aniversários, formaturas, mini-weddings ou para organizar encontros corporativos sofisticados em Florianópolis, 
-                nossa equipe de eventos está pronta para desenhar cardápios personalizados e garantir uma comemoração memorável. Venha nos visitar 
+                Seja para celebrar aniversários, formaturas, mini-weddings ou para organizar{" "}
+                <Link href="/espaco-eventos-florianopolis" className="text-taipei-red font-medium underline underline-offset-2 hover:text-taipei-brown">
+                  eventos em Florianópolis
+                </Link>
+                , nossa equipe está pronta para desenhar cardápios personalizados e garantir uma comemoração memorável. Venha nos visitar 
                 e vivencie o estilo de vida tranquilo e saboroso de Cacupé.
               </p>
             </div>
