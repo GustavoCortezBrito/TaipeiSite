@@ -63,6 +63,7 @@ Período: 11 a 19/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 |---|---|
 | Perfil da Empresa no Google: atualizar URL do site para `https://www.taipeicoffeehouse.com.br/`, ajustar categoria principal ("Cafeteria" ou "Restaurante de brunch") + secundárias, retomar postagens semanais e responder avaliações citando brunch e kids | Taipei |
 | Confirmar se o trecho "jantar com atmosfera intimista" em `/sobre-o-taipei` permanece ou muda para "fins de tarde ao pôr do sol" | Taipei |
+| Confirmar a pontuação dos cafés: `/sobre-o-taipei` diz "exclusivamente" grãos acima de 85 pontos, mas o `/menu` tem o Taipei Especial de 82–83 pontos | Taipei |
 | Acesso à conta de anúncios do Meta (como parceiro) e verba/período do remarketing | Taipei |
 | Vercel: redirecionamento do domínio sem www de 307 para 308 (consolida 249 domínios apontando para sem-www) | Taipei / Gustavo |
 | Vercel: variável `INSTAGRAM_ACCESS_TOKEN` (sem ela, o feed do Instagram usa fotos locais) | Taipei / Gustavo |

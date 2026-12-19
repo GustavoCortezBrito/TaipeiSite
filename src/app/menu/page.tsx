@@ -168,7 +168,7 @@ const menuData: MenuCategory[] = [
         { name: "Quiche", description: "Opções: 4 queijos, alho-poró ou lorraine.", price: "R$ 19" },
         { name: "Pão de Queijo", description: "Cesta com 5 unidades de pão de queijo artesanal (20g cada).", price: "R$ 18" },
         { name: "Coxinha", description: "Coxinha de frango com massa leve e recheio cremoso.", price: "R$ 12" },
-        { name: "Empanados - Saltenha / Frango / Linguiça Blumenau / Caprese", price: "R$ 14 cada" },
+        { name: "Empanados - Salteña / Frango / Linguiça Blumenau / Caprese", price: "R$ 14 cada" },
       ],
     }],
   },
