@@ -103,9 +103,12 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
+      // Na Vercel este coringa passava na frente das regras /en/ acima (20/12/2026), gerando
+      // cadeia /en/menus -> /menus -> /menu. O lookahead exclui os caminhos que têm regra própria.
       {
-        source: '/en/:path+',
-        destination: '/:path+',
+        source:
+          '/en/:path((?!menus$|brunch-florianopolis$|eventos-florianopolis$|espa%C3%A7o-eventos-florianopolis$|espaço-eventos-florianopolis$).+)',
+        destination: '/:path',
         permanent: true,
       },
       // Páginas de agendamento do Wix que ainda aparecem no Semrush e no Bing IndexNow
