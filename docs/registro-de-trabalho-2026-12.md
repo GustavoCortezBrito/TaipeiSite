@@ -67,6 +67,7 @@ Período: 11 a 20/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 - **IndexNow:** `npm run seo:indexnow` enviou as 10 URLs do sitemap (resposta HTTP 200).
 - **Search Console:** reindexação solicitada para `/`, `/brunch` e `/menu`; "Validar correção" iniciada para os 6 endereços em 404, todos agora redirecionando para páginas válidas; sitemap reenviado (10 páginas descobertas, antes 9).
 - **Indexação:** 9 de 10 páginas indexadas, todas aceitas como canônicas. Falta `/politica-de-privacidade`, que o Google ainda não tinha descoberto (o sitemap tinha sido lido pela última vez em 13/12). Os 2 endereços em "Página com redirecionamento" são versões antigas com acento das páginas de eventos e estão corretos.
+- **Eventos:** rastreio ligado nos botões de WhatsApp e Instagram do bloco final das 3 páginas de eventos (antes sem medição) e `click_menu` ligado no item "Menu" do cabeçalho e nos links para o cardápio. O Pixel passou a enviar `ViewContent` em toda visita ao `/menu` (antes dependia de um clique que nunca era disparado). Testado localmente com os domínios do Google e do Meta bloqueados.
 - **Vercel:** domínio sem www alterado de 307 (temporário) para 308 (permanente). O endereço `http://taipeicoffeehouse.com.br/`, usado na ficha do Maps, ainda passa por 2 redirecionamentos permanentes até o site.
 
 ## Pendências
@@ -81,7 +82,8 @@ Período: 11 a 20/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 | Atualizar TripAdvisor (fonte #1 das IAs); cadastro no Bing Places e no Apple Business Connect; telefone no Facebook | Taipei |
 | Fotos dos baos e das guiozas | Taipei |
 | Decisão sobre consentimento do Pixel (manter como está ou pedir aceite antes) | Taipei |
-| GA4 e Google Ads: marcar WhatsApp, ligação, "como chegar", reserva e formulário de eventos como eventos principais e importar como conversões no Google Ads | Gustavo |
+| GA4: marcar `form_submit_eventos` e `form_submit_reserva` como eventos principais e desmarcar `purchase`, que nunca recebe dados (exige permissão de Editor na propriedade; WhatsApp, reserva, "como chegar" e Instagram já são principais) | Taipei |
+| Google Ads: importar os eventos principais do GA4 como conversões | Gustavo |
 | Pós-deploy: disparar novo crawl no Ahrefs e no Semrush; conferir em alguns dias se `/politica-de-privacidade` foi indexada (senão, solicitar indexação) e o resultado da validação dos 404 | Gustavo |
 | Pedir cadastro/atualização nos guias listados na seção 5 | Gustavo |
 | Colar as diretrizes no criador de agentes do ChatGPT quando for liberado | Gustavo |

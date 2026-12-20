@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { Clock, UtensilsCrossed, Coffee, Sparkles, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { trackMenuClick } from "@/lib/analytics";
 
 const brunchMain = {
   name: "Brunch Taipei",
@@ -218,7 +219,11 @@ export default function Brunch() {
                 Além do Brunch Taipei, nosso cardápio traz cafés especiais de microlotes (acima de 85 pontos SCAA),
                 matcha, croissants, bruschettas, omeletes, baos artesanais, guiozas, tortas e opções com pão sem glúten e
                 leite vegetal.{" "}
-                <Link href="/menu" className="text-taipei-red font-semibold underline underline-offset-2 hover:text-taipei-brown">
+                <Link
+                  href="/menu"
+                  onClick={() => trackMenuClick({ cta_name: "menu_texto_brunch", click_location: "Brunch - Texto", link_text: "Ver cardápio completo com preços", link_url: "/menu" })}
+                  className="text-taipei-red font-semibold underline underline-offset-2 hover:text-taipei-brown"
+                >
                   Ver cardápio completo com preços
                 </Link>
                 .
@@ -254,6 +259,7 @@ export default function Brunch() {
                 <div className="flex flex-wrap gap-3 mt-auto">
                   <Link
                     href="/menu"
+                    onClick={() => trackMenuClick({ cta_name: "menu_cta_brunch", click_location: "Brunch - CTA", link_text: "Ver Cardápio Completo", link_url: "/menu" })}
                     className="inline-block bg-white text-taipei-red px-7 py-3 rounded-full font-semibold hover:bg-taipei-cream transition-colors"
                   >
                     Ver Cardápio Completo

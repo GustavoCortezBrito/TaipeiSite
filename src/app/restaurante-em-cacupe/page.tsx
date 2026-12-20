@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { trackMenuClick } from "@/lib/analytics";
 
 export default function RestauranteEmCacupe() {
   return (
@@ -130,7 +131,11 @@ export default function RestauranteEmCacupe() {
                   que misturam a leveza do mar com o aroma marcante das especiarias orientais. Seja para um almoço executivo durante a semana, 
                   um café especial no meio da tarde ou um encontro romântico ao pôr do sol, o Taipei oferece a atmosfera perfeita para qualquer momento.
                   Confira todos os pratos e preços no nosso{" "}
-                  <Link href="/menu" className="text-taipei-red font-medium underline underline-offset-2 hover:text-taipei-brown">
+                  <Link
+                    href="/menu"
+                    onClick={() => trackMenuClick({ cta_name: "menu_texto_restaurante", click_location: "Restaurante - Texto", link_text: "cardápio completo", link_url: "/menu" })}
+                    className="text-taipei-red font-medium underline underline-offset-2 hover:text-taipei-brown"
+                  >
                     cardápio completo
                   </Link>
                   .

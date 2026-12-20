@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import AnimatedSection from "@/components/AnimatedSection";
 import EventosContactSection from "@/components/EventosContactSection";
 import { motion } from "framer-motion";
+import { trackInstagramClick, trackWhatsAppClick } from "@/lib/analytics";
 import { Briefcase, Users, Coffee, Presentation, Wifi, Clock } from "lucide-react";
 import Image from "next/image";
 import Testimonials from "@/components/Testimonials";
@@ -202,10 +203,10 @@ export default function EventosCorporativos() {
             <h2 className="text-4xl md:text-5xl font-serif mb-6">Vamos Planejar Seu Evento?</h2>
             <p className="text-xl mb-10 opacity-90">Entre em contato para receber uma proposta personalizada</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.a href="https://wa.me/5548985008964" target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-white text-taipei-red px-10 py-4 rounded-full font-semibold hover:bg-taipei-cream transition-colors">
+              <motion.a href="https://wa.me/5548985008964" onClick={() => trackWhatsAppClick({ cta_name: "whatsapp_cta_final_eventos_corporativos", click_location: "Eventos Corporativos - CTA final", link_text: "Solicitar Orçamento" })} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-white text-taipei-red px-10 py-4 rounded-full font-semibold hover:bg-taipei-cream transition-colors">
                 Solicitar Orçamento
               </motion.a>
-              <motion.a href="https://www.instagram.com/taipeicoffeehouse/" target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="border-2 border-white text-white px-10 py-4 rounded-full font-semibold hover:bg-white/10 transition-colors">
+              <motion.a href="https://www.instagram.com/taipeicoffeehouse/" onClick={() => trackInstagramClick({ cta_name: "instagram_cta_final_eventos_corporativos", click_location: "Eventos Corporativos - CTA final", link_text: "Ver no Instagram" })} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="border-2 border-white text-white px-10 py-4 rounded-full font-semibold hover:bg-white/10 transition-colors">
                 Ver no Instagram
               </motion.a>
             </div>

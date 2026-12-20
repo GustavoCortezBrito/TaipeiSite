@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, Calendar, Users, Heart } from "lucide-react";
 import TrackingLink from "@/components/TrackingLink";
+import { trackMenuClick } from "@/lib/analytics";
 
 const eventosDropdown = [
   {
@@ -85,6 +86,11 @@ export default function Header() {
               <motion.li key={item.href} whileHover={{ y: -2 }} whileTap={{ y: 0 }}>
                 <Link
                   href={item.href}
+                  onClick={
+                    item.href === "/menu"
+                      ? () => trackMenuClick({ cta_name: "menu_header", click_location: "Header", link_text: item.label, link_url: item.href })
+                      : undefined
+                  }
                   className="text-taipei-ink hover:text-taipei-red transition-colors relative group font-medium"
                 >
                   {item.label}
@@ -188,7 +194,12 @@ export default function Header() {
                   <motion.li key={item.href} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.1 }}>
                     <Link
                       href={item.href}
-                      onClick={() => setIsOpen(false)}
+                      onClick={() => {
+                        if (item.href === "/menu") {
+                          trackMenuClick({ cta_name: "menu_header_mobile", click_location: "Header Mobile", link_text: item.label, link_url: item.href });
+                        }
+                        setIsOpen(false);
+                      }}
                       className="block text-taipei-ink hover:text-taipei-red transition-colors py-2"
                     >
                       {item.label}

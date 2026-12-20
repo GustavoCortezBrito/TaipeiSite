@@ -9,6 +9,7 @@ import InstagramFeed from "@/components/InstagramFeed";
 import ContactSection from "@/components/ContactSection";
 import Testimonials from "@/components/Testimonials";
 import TrackingLink from "@/components/TrackingLink";
+import { trackMenuClick } from "@/lib/analytics";
 import { motion } from "framer-motion";
 import { Coffee, UtensilsCrossed, Calendar, Sparkles, ArrowRight, Star, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
@@ -89,6 +90,7 @@ export default function Home() {
             >
               <Link
                 href="/menu"
+                onClick={() => trackMenuClick({ cta_name: "menu_hero_home", click_location: "Home - Hero", link_text: "Conhecer Nosso Cardápio", link_url: "/menu" })}
                 className="group bg-taipei-red text-white px-8 py-4 rounded-full hover:bg-taipei-brown transition-all hover:shadow-2xl inline-flex items-center justify-center gap-2 relative overflow-hidden"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />

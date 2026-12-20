@@ -55,7 +55,7 @@ const PIXEL_EVENT: Partial<Record<EventName, string>> = {
   form_submit_reserva: 'Schedule',
   form_submit_eventos: 'Lead',
   click_como_chegar: 'FindLocation',
-  click_menu: 'ViewContent',
+  // click_menu não vai ao Pixel: o ViewContent sai de toda visita ao /menu (src/components/Tracking.tsx)
 };
 
 /**

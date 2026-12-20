@@ -39,6 +39,7 @@ const PIXEL_SETUP = `
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '${META_PIXEL_ID}');
   fbq('track', 'PageView');
+  if (location.pathname === '/menu') fbq('track', 'ViewContent', { content_name: 'Cardápio', content_category: 'Menu' });
 `;
 
 /** Apaga os cookies de publicidade (Meta e Google Ads) deste domínio e dos domínios acima. O _ga fica. */
@@ -112,6 +113,10 @@ export default function Tracking() {
     if (lastPixelPath.current === pathname) return;
     lastPixelPath.current = pathname;
     window.fbq?.("track", "PageView");
+    // Quem abre o cardápio entra no público de remarketing "viu o cardápio"
+    if (pathname === "/menu") {
+      window.fbq?.("track", "ViewContent", { content_name: "Cardápio", content_category: "Menu" });
+    }
   }, [pathname, pixelOn]);
 
   // Quando o visitante reabre o aviso pelo rodapé, o foco vai até ele.

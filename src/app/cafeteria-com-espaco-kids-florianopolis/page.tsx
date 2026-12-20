@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import { Baby, Dog, Trees, Coffee, Users, Sun, Sparkles, Smile } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { trackMenuClick } from "@/lib/analytics";
 
 const features = [
   { icon: Baby, title: "Espaço Kids Seguro", description: "Área dedicada onde as crianças podem circular com liberdade e tranquilidade." },
@@ -124,7 +125,11 @@ export default function CafeteriaComEspacoKids() {
                 </ul>
                 <p className="text-taipei-brown leading-relaxed mt-4">
                   Enquanto os pequenos se divertem, os adultos podem aproveitar o café com calma e conferir nossas opções infantis no{" "}
-                  <Link href="/menu" className="text-taipei-red font-medium underline underline-offset-2 hover:text-taipei-brown">
+                  <Link
+                    href="/menu"
+                    onClick={() => trackMenuClick({ cta_name: "menu_texto_kids", click_location: "Kids - Texto", link_text: "cardápio completo", link_url: "/menu" })}
+                    className="text-taipei-red font-medium underline underline-offset-2 hover:text-taipei-brown"
+                  >
                     cardápio completo
                   </Link>
                   .

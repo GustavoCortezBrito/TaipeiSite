@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import AnimatedSection from "@/components/AnimatedSection";
 import EventosContactSection from "@/components/EventosContactSection";
 import { motion } from "framer-motion";
+import { trackInstagramClick, trackWhatsAppClick } from "@/lib/analytics";
 import { Calendar, Users, Sparkles, Heart, Briefcase, PartyPopper, Camera, Music, UtensilsCrossed } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -263,6 +264,7 @@ export default function EspacoEventos() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a
                 href="https://wa.me/5548985008964"
+                onClick={() => trackWhatsAppClick({ cta_name: "whatsapp_cta_final_eventos", click_location: "Eventos - CTA final", link_text: "WhatsApp" })}
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
@@ -273,6 +275,7 @@ export default function EspacoEventos() {
               </motion.a>
               <motion.a
                 href="https://www.instagram.com/taipeicoffeehouse/"
+                onClick={() => trackInstagramClick({ cta_name: "instagram_cta_final_eventos", click_location: "Eventos - CTA final", link_text: "Instagram" })}
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
