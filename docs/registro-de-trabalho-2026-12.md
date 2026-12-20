@@ -1,6 +1,6 @@
 # Registro de trabalho — SEO, medição, remarketing e IA (dezembro/2026)
 
-Período: 11 a 19/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 14, deploy automático na Vercel a cada push no `main`).
+Período: 11 a 20/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 14, deploy automático na Vercel a cada push no `main`).
 
 ## Commits
 
@@ -12,6 +12,10 @@ Período: 11 a 19/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 | `4c9d2a6` | 19/12 | Ajustes guiados pelo Semrush: títulos e descrições, redirecionamentos, sitemap, `llms.txt`, culinária taiwanesa no JSON-LD |
 | `bbaabdb` | 19/12 | Registro do trabalho de SEO, medição e IA em `docs/registro-de-trabalho-2026-12.md` |
 | `ab09c18` | 19/12 | Schema `Organization` explícito com `sameAs`, IndexNow, 16 novos redirecionamentos 308, cardápio e FAQ completos no HTML inicial (SSR), aviso de fim de semana sem reserva, H1s/títulos/descrições, correção de acentos e galerias de eventos |
+| `1a68be5` | 19/12 | Atualização deste registro com o diagnóstico e as melhorias de SEO/IA (parte 2) |
+| `331bced` | 19/12 | Nome da salteña no cardápio e pontuação dos cafés no `llms.txt` |
+| `9dca3cb` | 20/12 | Correção da contagem de redirecionamentos neste registro (16) |
+| `99fea33` | 20/12 | Redirecionamentos `/en/` específicos sem cadeia: na Vercel o coringa `/en/:path+` respondia antes deles (`/en/menus` → `/menus` → `/menu`) |
 
 ## 1. SEO técnico
 
@@ -57,6 +61,14 @@ Período: 11 a 19/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 - **Ahrefs e Bing:** Ahrefs Site Audit com saúde 100 e AI Discoverability 93 (legibilidade por máquina estava em 0 por falta do nó `Organization` com `sameAs` e 10 páginas sem IndexNow — ambos corrigidos no código). Bing Webmaster Tools com 10 citações no Copilot em 6 meses e IndexNow inativo desde maio/2026 (Wix); 8 URLs antigas em 404 mapeadas e redirecionadas com 308.
 - **Links:** 98% dos domínios de referência são spam automático (os concorrentes recebem o mesmo). Sem disavow. Sites reais que citam concorrentes e não o Taipei: Wanderlog, Bom Gourmet, meupetpodeir.com.br, melhoreslugares.com.br, todosnegocios.com, menudigital.app.br, skip.menu, portaldocasamento.com.br, jornalnd.com.br, floripa.sc, guia2x.com, diariodefloripa.com.br.
 
+## 6. Publicação e indexação (20/12/2026)
+
+- **Deploy:** commits de 19 e 20/12 publicados. No ar, o `/brunch` passou a ter o aviso "não fazemos reservas" no HTML (antes, 0 ocorrências), os 16 redirecionamentos novos respondem 308 com um único salto e a auditoria `npm run seo:auditar` deu 10 páginas, 0 erros e 0 avisos.
+- **IndexNow:** `npm run seo:indexnow` enviou as 10 URLs do sitemap (resposta HTTP 200).
+- **Search Console:** reindexação solicitada para `/`, `/brunch` e `/menu`; "Validar correção" iniciada para os 6 endereços em 404, todos agora redirecionando para páginas válidas; sitemap reenviado (10 páginas descobertas, antes 9).
+- **Indexação:** 9 de 10 páginas indexadas, todas aceitas como canônicas. Falta `/politica-de-privacidade`, que o Google ainda não tinha descoberto (o sitemap tinha sido lido pela última vez em 13/12). Os 2 endereços em "Página com redirecionamento" são versões antigas com acento das páginas de eventos e estão corretos.
+- **Vercel:** domínio sem www alterado de 307 (temporário) para 308 (permanente). O endereço `http://taipeicoffeehouse.com.br/`, usado na ficha do Maps, ainda passa por 2 redirecionamentos permanentes até o site.
+
 ## Pendências
 
 | Item | Quem |
@@ -65,12 +77,11 @@ Período: 11 a 19/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 | Confirmar se o trecho "jantar com atmosfera intimista" em `/sobre-o-taipei` permanece ou muda para "fins de tarde ao pôr do sol" | Taipei |
 | Confirmar a pontuação dos cafés: `/sobre-o-taipei` diz "exclusivamente" grãos acima de 85 pontos, mas o `/menu` tem o Taipei Especial de 82–83 pontos | Taipei |
 | Acesso à conta de anúncios do Meta (como parceiro) e verba/período do remarketing | Taipei |
-| Vercel: redirecionamento do domínio sem www de 307 para 308 (consolida 249 domínios apontando para sem-www) | Taipei / Gustavo |
 | Vercel: variável `INSTAGRAM_ACCESS_TOKEN` (sem ela, o feed do Instagram usa fotos locais) | Taipei / Gustavo |
 | Atualizar TripAdvisor (fonte #1 das IAs); cadastro no Bing Places e no Apple Business Connect; telefone no Facebook | Taipei |
 | Fotos dos baos e das guiozas | Taipei |
 | Decisão sobre consentimento do Pixel (manter como está ou pedir aceite antes) | Taipei |
 | GA4 e Google Ads: marcar WhatsApp, ligação, "como chegar", reserva e formulário de eventos como eventos principais e importar como conversões no Google Ads | Gustavo |
-| Pós-deploy: rodar `npm run seo:indexnow`, clicar em "Validar correção" dos 404 no Search Console e disparar novo crawl no Ahrefs e no Semrush | Gustavo |
+| Pós-deploy: disparar novo crawl no Ahrefs e no Semrush; conferir em alguns dias se `/politica-de-privacidade` foi indexada (senão, solicitar indexação) e o resultado da validação dos 404 | Gustavo |
 | Pedir cadastro/atualização nos guias listados na seção 5 | Gustavo |
 | Colar as diretrizes no criador de agentes do ChatGPT quando for liberado | Gustavo |
