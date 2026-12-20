@@ -11,7 +11,7 @@ Período: 11 a 19/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 | `bb0ee1c` | 17/12 | Meta tag de verificação do perfil de empresa no ChatGPT |
 | `4c9d2a6` | 19/12 | Ajustes guiados pelo Semrush: títulos e descrições, redirecionamentos, sitemap, `llms.txt`, culinária taiwanesa no JSON-LD |
 | `bbaabdb` | 19/12 | Registro do trabalho de SEO, medição e IA em `docs/registro-de-trabalho-2026-12.md` |
-| `ab09c18` | 19/12 | Schema `Organization` explícito com `sameAs`, IndexNow, 17 novos redirecionamentos 308, cardápio e FAQ completos no HTML inicial (SSR), aviso de fim de semana sem reserva, H1s/títulos/descrições, correção de acentos e galerias de eventos |
+| `ab09c18` | 19/12 | Schema `Organization` explícito com `sameAs`, IndexNow, 16 novos redirecionamentos 308, cardápio e FAQ completos no HTML inicial (SSR), aviso de fim de semana sem reserva, H1s/títulos/descrições, correção de acentos e galerias de eventos |
 
 ## 1. SEO técnico
 
