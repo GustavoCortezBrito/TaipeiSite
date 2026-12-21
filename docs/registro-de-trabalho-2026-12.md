@@ -19,6 +19,8 @@ Período: 11 a 21/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 | `00b2bf3` | 20/12 | Registro da publicação, da indexação e do redirecionamento 308 |
 | `845cdba` | 20/12 | Rastreio dos botões finais das páginas de eventos, `click_menu` e `ViewContent` do Pixel em toda visita ao `/menu` |
 | `c878979` | 21/12 | Identidade visual (fontes, logo, fotos de topo, contraste), aviso de cookies genérico, Microsoft Clarity pronto e correções no WhatsApp flutuante e no bloco do Instagram |
+| `316af26` | 21/12 | Atualização do registro com visual, cookies, medição e commits de 20/12 |
+| `dc6d32b` | 21/12 | Feed Instagram 3:4 com 8 posts reais, avatares da marca, otimização de imagens (`sharp`, 43 MB → 3,2 MB), formulários/Resend (DNS no Registro.br + remetente próprio + escape HTML), mapa real de Cacupé, fim da rolagem lateral no celular, aviso de fim de ano e animação Ken Burns na hero |
 
 ## 1. SEO técnico
 
@@ -85,10 +87,21 @@ Período: 11 a 21/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 - **Instagram da home:** botão na cor da marca, `click_instagram` no botão, no @ e nas fotos, e `/api/instagram` sem token responde 200 (fim do erro de console).
 - **Verificação:** Lighthouse local no celular com acessibilidade 100 em 8 das 10 páginas. Brunch e "Sobre" ficam em 96 por um falso positivo do verificador no texto sobre a foto do topo, igual no site antigo. CLS 0 em todas, boas práticas e SEO 100. Testes automatizados de eventos e do aviso de cookies com Google, Meta e Clarity bloqueados.
 
+## 8. Instagram, imagens, formulários/e-mail e fim de ano (21/12/2026)
+
+- **Instagram e avatares:** grade 3:4 com os 8 posts originais mais recentes (até 1080 px, capa sem ícone de play embutido e marcador de reel/carrossel) em `public/images/instagram/`; avatares recortados da lanterna da marca para o Instagram e a bolha do WhatsApp (`public/brand/`).
+- **Performance de imagens:** `sharp` instalado como dependência, 13 imagens grandes/PNG convertidas e otimizadas (de ~43 MB para 3,2 MB no total) e `next.config.mjs` servindo WebP localmente e AVIF+WebP na Vercel (primeira visita local caiu de >45 s para 1,3–2,4 s).
+- **Formulários, mapa e mobile:** WhatsApp aberto direto no clique (evita bloqueio no Safari/iOS), tela "Quase lá!" com botão para reabrir o WhatsApp, mapa apontando para o marcador real do Taipei em Cacupé com altura ampliada no celular (`min-h-64`), atalhos de contato em lista no mobile e `overflow-x: clip` no `body` zerando a rolagem horizontal nas 10 páginas.
+- **E-mail do formulário (Resend + DNS):** domínio `taipeicoffeehouse.com.br` cadastrado no Resend (região São Paulo, `sa-east-1`), 4 registros DNS (`TXT resend._domainkey`, `TXT _dmarc`, `CNAME send`, `CNAME rsend`) publicados no Registro.br e propagados globalmente; `src/app/api/send-email/route.ts` atualizado com remetente padrão `Taipei Coffee House <contato@taipeicoffeehouse.com.br>` e escape de HTML nos campos.
+- **Horários oficiais e fim de ano:** horários conferidos com o story oficial; datas de fechamento (24/12, 25/12, 31/12 e 01/01) incluídas em `src/lib/site.ts`, JSON-LD (`specialOpeningHoursSpecification`), `public/llms.txt` e componente `AvisoFeriados` na home (some automaticamente após 01/01/2027).
+- **Animação na hero:** movimento cinematográfico sutil (Ken Burns em CSS puro, `.hero-ken-burns`) sobre a foto real da home, respeitando `prefers-reduced-motion` e sem adicionar peso de vídeo.
+- **Verificação:** `npx tsc --noEmit`, `npm run lint`, `npm run build`, `npm run seo:auditar` (10 páginas, 0 erro, 0 aviso) e 38 testes automatizados no Chrome (eventos, cookies, WhatsApp, formulários) aprovados.
+
 ## Pendências
 
 | Item | Quem |
 |---|---|
+| Resend e Vercel: clicar em "I've added the records" / "Verify" no domínio `taipeicoffeehouse.com.br` no Resend e cadastrar a `RESEND_API_KEY` nas variáveis de ambiente da Vercel (Production) | Gustavo |
 | Perfil da Empresa no Google: atualizar URL do site para `https://www.taipeicoffeehouse.com.br/`, ajustar categoria principal ("Cafeteria" ou "Restaurante de brunch") + secundárias, retomar postagens semanais e responder avaliações citando brunch e kids | Taipei |
 | Confirmar se o trecho "jantar com atmosfera intimista" em `/sobre-o-taipei` permanece ou muda para "fins de tarde ao pôr do sol" | Taipei |
 | Confirmar a pontuação dos cafés: `/sobre-o-taipei` diz "exclusivamente" grãos acima de 85 pontos, mas o `/menu` tem o Taipei Especial de 82–83 pontos | Taipei |
