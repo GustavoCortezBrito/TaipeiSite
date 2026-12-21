@@ -181,7 +181,7 @@ export default function CafeteriaComEspacoKids() {
                 className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl"
               >
                 <Image
-                  src="/images/pet-friendly-cacupe.png"
+                  src="/images/pet-friendly-cacupe.jpg"
                   alt="Pet friendly no Taipei Coffee House"
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"

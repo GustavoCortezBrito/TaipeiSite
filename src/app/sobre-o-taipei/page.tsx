@@ -152,8 +152,8 @@ export default function SobreOTaipei() {
             <div className="grid grid-cols-3 gap-4 md:gap-6">
               {[
                 { src: "/images/sobre/fundadora.jpg", alt: "Daiane Shuai — fundadora do Taipei Coffee House" },
-                { src: "/images/sobre/daiane-jornal.png", alt: "Daiane Shuai com o jornal do Taipei" },
-                { src: "/images/sobre/daiane-familia.png", alt: "Daiane na infância com a família em Taiwan" },
+                { src: "/images/sobre/daiane-jornal.jpg", alt: "Daiane Shuai com o jornal do Taipei" },
+                { src: "/images/sobre/daiane-familia.jpg", alt: "Daiane na infância com a família em Taiwan" },
               ].map((img, i) => (
                 <motion.div
                   key={i}

@@ -9,6 +9,7 @@ import InstagramFeed from "@/components/InstagramFeed";
 import ContactSection from "@/components/ContactSection";
 import Testimonials from "@/components/Testimonials";
 import TrackingLink from "@/components/TrackingLink";
+import AvisoFeriados from "@/components/AvisoFeriados";
 import { trackMenuClick } from "@/lib/analytics";
 import { motion } from "framer-motion";
 import { Coffee, UtensilsCrossed, Calendar, Sparkles, ArrowRight, Star, MapPin, Phone } from "lucide-react";
@@ -30,7 +31,7 @@ export default function Home() {
               alt="Lounge de eventos do Taipei"
               fill
               sizes="100vw"
-              className="object-cover object-center md:object-[center_35%]"
+              className="object-cover object-center md:object-[center_35%] hero-ken-burns"
               priority
               quality={75}
             />
@@ -219,7 +220,7 @@ export default function Home() {
                     className="absolute -bottom-6 -right-4 w-[55%] aspect-[4/5] rounded-xl overflow-hidden shadow-2xl border-4 border-white z-10"
                   >
                     <Image
-                      src="/images/sobre/daiane-jornal.png"
+                      src="/images/sobre/daiane-jornal.jpg"
                       alt="Daiane Shuai em reportagem sobre o Taipei Coffee House"
                       fill
                       sizes="(min-width: 768px) 210px, 190px"
@@ -252,7 +253,7 @@ export default function Home() {
                     className="relative w-[85%] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-4 border-white"
                   >
                     <Image
-                      src="/images/sobre/taiwan-scenic.png"
+                      src="/images/sobre/taiwan-scenic.jpg"
                       alt="Paisagem da Ilha de Taiwan"
                       fill
                       sizes="(min-width: 768px) 330px, 290px"
@@ -271,7 +272,7 @@ export default function Home() {
                     className="absolute -bottom-6 -right-4 w-[55%] aspect-[4/5] rounded-xl overflow-hidden shadow-2xl border-4 border-white z-10"
                   >
                     <Image
-                      src="/images/sobre/cacupe-front-sea.png"
+                      src="/images/sobre/cacupe-front-sea.jpg"
                       alt="Taipei Coffee House frente-mar em Cacupé"
                       fill
                       sizes="(min-width: 768px) 210px, 190px"
@@ -378,7 +379,7 @@ export default function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {[
                 {
-                  src: "/images/brunch/brunch-hero.png",
+                  src: "/images/brunch/brunch-hero.jpg",
                   alt: "Brunch premium do Taipei Coffee House",
                   title: "Brunch à Beira-Mar",
                   desc: "Mini croissants artesanais, geleias caseiras, frutas e cafés especiais servidos sábados e domingos, das 10h às 13h (sem reserva no fim de semana).",
@@ -388,7 +389,7 @@ export default function Home() {
                   delay: 0
                 },
                 {
-                  src: "/images/menu/cafe-graos.png",
+                  src: "/images/menu/cafe-graos.jpg",
                   alt: "Grãos especiais e microlotes de café no Taipei",
                   title: "Grãos Especiais",
                   desc: "Cafés autorais e microlotes selecionados acima de 85 pontos SCAA para paladares refinados.",
@@ -534,9 +535,7 @@ export default function Home() {
                       <p className="text-xs opacity-75">
                         Segunda-feira: Fechado
                       </p>
-                      <p className="text-[11px] opacity-70 pt-1 italic">
-                        * Em feriados, consulte horários no Google
-                      </p>
+                      <AvisoFeriados />
                     </div>
                   ),
                   link: "https://maps.google.com/?q=Taipei+Coffee+House+Cacupe",

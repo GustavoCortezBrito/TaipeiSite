@@ -1,6 +1,15 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(request: Request) {
   try {
     const apiKey = process.env.RESEND_API_KEY;
@@ -22,15 +31,21 @@ export async function POST(request: Request) {
     }
 
     const emailTo = process.env.EMAIL_TO || "contato@taipeicoffeehouse.com.br";
-    // Nota: O remetente no Resend deve ser de um domínio verificado.
-    // Enquanto estiver em teste, o Resend só permite enviar a partir de 'onboarding@resend.dev' para o próprio e-mail da conta cadastrada.
-    const emailFrom = process.env.EMAIL_FROM || "onboarding@resend.dev";
+    // Remetente padrão usando o domínio próprio taipeicoffeehouse.com.br verificado no Resend
+    // (DNS configurado no Registro.br em 21/12/2026). Pode ser sobrescrito via EMAIL_FROM.
+    const emailFrom =
+      process.env.EMAIL_FROM || "Taipei Coffee House <contato@taipeicoffeehouse.com.br>";
+
+    const safeName = escapeHtml(String(name).trim());
+    const safeEmail = escapeHtml(String(email).trim());
+    const safePhone = phone ? escapeHtml(String(phone).trim()) : "";
+    const safeMessage = escapeHtml(String(message).trim());
 
     const { data, error } = await resend.emails.send({
       from: emailFrom,
       to: emailTo,
-      subject: `☕ Novo contato no site: ${name}`,
-      replyTo: email,
+      subject: `☕ Novo contato no site: ${String(name).trim().replace(/[\r\n]+/g, " ")}`,
+      replyTo: String(email).trim(),
       html: `
         <!DOCTYPE html>
         <html>
@@ -159,21 +174,21 @@ export async function POST(request: Request) {
                 <div class="info-grid">
                   <div class="info-row">
                     <span class="info-label">Nome</span>
-                    <span class="info-value"><strong>${name}</strong></span>
+                    <span class="info-value"><strong>${safeName}</strong></span>
                   </div>
                   <div class="info-row">
                     <span class="info-label">E-mail</span>
-                    <span class="info-value"><a href="mailto:${email}">${email}</a></span>
+                    <span class="info-value"><a href="mailto:${safeEmail}">${safeEmail}</a></span>
                   </div>
                   <div class="info-row">
                     <span class="info-label">Telefone</span>
-                    <span class="info-value">${phone ? `<a href="tel:${phone}">${phone}</a>` : "Não informado"}</span>
+                    <span class="info-value">${safePhone ? `<a href="tel:${safePhone}">${safePhone}</a>` : "Não informado"}</span>
                   </div>
                 </div>
                 
                 <div class="section-title">Mensagem Enviada</div>
                 <div class="message-box">
-                  <p class="message-text">${message}</p>
+                  <p class="message-text">${safeMessage}</p>
                 </div>
               </div>
               

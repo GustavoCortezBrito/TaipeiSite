@@ -73,6 +73,14 @@ export const businessSchema = {
     opens: h.opens,
     closes: h.closes,
   })),
+  // Dias fechados (fim de ano etc.): no padrão do Google, abertura e fechamento "00:00" = fechado
+  specialOpeningHoursSpecification: business.closedDates.map((d) => ({
+    "@type": "OpeningHoursSpecification",
+    validFrom: d,
+    validThrough: d,
+    opens: "00:00",
+    closes: "00:00",
+  })),
   sameAs: business.sameAs,
   parentOrganization: { "@id": ORG_ID },
 };

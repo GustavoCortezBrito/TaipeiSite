@@ -39,4 +39,8 @@ export const business = {
     { days: ["Saturday"], opens: "10:00", closes: "20:00" },
     { days: ["Sunday"], opens: "10:00", closes: "19:00" },
   ],
+  // Dias fechados fora do horário normal, do post do Instagram de 08/12/2026 ("Agenda de dezembro":
+  // aberto o mês todo, fechado em 24 e 25/12 e em 31/12 e 01/01). Entram nos dados estruturados como
+  // horário especial e aparecem no cartão de horários da home até a última data (AAAA-MM-DD).
+  closedDates: ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"],
 } as const;

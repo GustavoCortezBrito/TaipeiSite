@@ -47,6 +47,8 @@ export async function GET() {
         // Se for vídeo, priorizamos a thumbnail_url. Caso contrário, usamos a media_url.
         image: post.media_type === "VIDEO" && post.thumbnail_url ? post.thumbnail_url : post.media_url,
         alt: post.caption ? post.caption.slice(0, 100) : "Taipei Coffee House Instagram Post",
+        // Primeira linha da legenda, mostrada ao passar o mouse (src/components/InstagramFeed.tsx)
+        caption: post.caption ? post.caption.split("\n")[0].slice(0, 140) : undefined,
         link: post.permalink,
         timestamp: post.timestamp,
         mediaType: post.media_type,

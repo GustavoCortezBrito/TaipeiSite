@@ -17,7 +17,7 @@ interface EventosContactSectionProps {
 function EventosContactForm({ formType = 'eventos', formTitle = "Solicite um Orçamento", pageName = "Eventos" }: { formType?: 'eventos' | 'reserva', formTitle?: string, pageName?: string }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   // Hook de tracking para o formulário de eventos
   const { onFormStart, onFormSubmit } = useFormTracking({
@@ -29,33 +29,27 @@ function EventosContactForm({ formType = 'eventos', formTitle = "Solicite um Or�
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-
-    // Enviar o e-mail via API route com Resend
-    try {
-      await fetch("/api/send-email", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(form),
-      });
-    } catch (error) {
-      console.error("Erro ao enviar e-mail de eventos:", error);
-    }
 
     const msg = `Olá! Me chamo *${form.name}*.\n📧 E-mail: ${form.email}${form.phone ? `\n📱 Telefone: ${form.phone}` : ""}\n\n*Solicitação de Orçamento - ${pageName}*\n\n${form.message}`;
     const url = `https://wa.me/5548985008964?text=${encodeURIComponent(msg)}`;
-    
-    setLoading(false);
+
+    // Abre o WhatsApp já no clique. Aberto depois de esperar o e-mail (como era antes), alguns
+    // navegadores, como o Safari do iPhone, bloqueavam a janela e o contato se perdia.
+    window.open(url, "_blank", "noopener");
+    setWhatsappUrl(url);
     setSubmitted(true);
-    
-    // Rastreia o envio bem-sucedido
     onFormSubmit();
-    
-    setTimeout(() => window.open(url, "_blank"), 800);
+
+    // Cópia por e-mail em segundo plano (Resend). O contato não depende dela: só funciona com
+    // RESEND_API_KEY configurada na Vercel.
+    fetch("/api/send-email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+      keepalive: true,
+    }).catch((error) => console.error("Erro ao enviar e-mail de eventos:", error));
   };
 
   if (submitted) {
@@ -66,8 +60,20 @@ function EventosContactForm({ formType = 'eventos', formTitle = "Solicite um Or�
         className="flex flex-col items-center justify-center py-16 gap-4 text-center"
       >
         <CheckCircle className="text-taipei-red" size={56} />
-        <p className="text-2xl font-serif text-taipei-red">Solicitação enviada!</p>
-        <p className="text-taipei-ink">Você será redirecionado para o WhatsApp em instantes.</p>
+        <p className="text-2xl font-serif text-taipei-red">Quase lá!</p>
+        <p className="max-w-sm text-taipei-ink">
+          Abrimos o WhatsApp com a sua mensagem pronta. É só tocar em enviar para falar com a gente.
+        </p>
+        <TrackingLink
+          href={whatsappUrl}
+          trackingType="whatsapp"
+          ctaName="whatsapp_form_eventos_reabrir"
+          target="_blank"
+          className="mt-2 inline-flex items-center gap-2 rounded-xl bg-taipei-red px-6 py-3 font-semibold text-white transition-colors hover:bg-taipei-espresso"
+        >
+          <Send size={18} />
+          Abrir o WhatsApp de novo
+        </TrackingLink>
       </motion.div>
     );
   }
@@ -86,7 +92,7 @@ function EventosContactForm({ formType = 'eventos', formTitle = "Solicite um Or�
           value={form.name}
           onChange={handleChange}
           placeholder="Seu nome"
-          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-ink placeholder-taipei-beige/70 focus:outline-none focus:border-taipei-red transition-colors bg-white"
+          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-ink placeholder:text-taipei-ink/50 focus:outline-none focus:border-taipei-red focus:ring-2 focus:ring-taipei-red/15 transition-colors bg-white"
         />
       </div>
 
@@ -102,7 +108,7 @@ function EventosContactForm({ formType = 'eventos', formTitle = "Solicite um Or�
           value={form.email}
           onChange={handleChange}
           placeholder="seu@email.com"
-          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-ink placeholder-taipei-beige/70 focus:outline-none focus:border-taipei-red transition-colors bg-white"
+          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-ink placeholder:text-taipei-ink/50 focus:outline-none focus:border-taipei-red focus:ring-2 focus:ring-taipei-red/15 transition-colors bg-white"
         />
       </div>
 
@@ -117,7 +123,7 @@ function EventosContactForm({ formType = 'eventos', formTitle = "Solicite um Or�
           value={form.phone}
           onChange={handleChange}
           placeholder="(48) 99999-9999"
-          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-ink placeholder-taipei-beige/70 focus:outline-none focus:border-taipei-red transition-colors bg-white"
+          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-ink placeholder:text-taipei-ink/50 focus:outline-none focus:border-taipei-red focus:ring-2 focus:ring-taipei-red/15 transition-colors bg-white"
         />
       </div>
 
@@ -133,20 +139,19 @@ function EventosContactForm({ formType = 'eventos', formTitle = "Solicite um Or�
           value={form.message}
           onChange={handleChange}
           placeholder="Conte-nos sobre seu evento: data, número de pessoas, tipo de celebração..."
-          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-ink placeholder-taipei-beige/70 focus:outline-none focus:border-taipei-red transition-colors bg-white resize-none"
+          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-ink placeholder:text-taipei-ink/50 focus:outline-none focus:border-taipei-red focus:ring-2 focus:ring-taipei-red/15 transition-colors bg-white resize-none"
         />
       </div>
 
       <div className="sm:col-span-2">
         <motion.button
           type="submit"
-          disabled={loading}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
           className="w-full inline-flex items-center justify-center gap-2 bg-taipei-red text-white px-8 py-4 rounded-xl hover:bg-taipei-brown transition-all hover:shadow-lg font-semibold disabled:opacity-60"
         >
           <Send size={18} />
-          {loading ? "Enviando..." : "Solicitar Orçamento"}
+          Solicitar Orçamento pelo WhatsApp
         </motion.button>
       </div>
     </form>
@@ -172,35 +177,42 @@ function LocationCard() {
         </div>
 
         {/* Info row */}
-        <div className="mt-5 grid grid-cols-3 gap-3 text-xs text-taipei-ink">
+        {/* No celular, lista (ícone ao lado do texto); a partir de tablets, 3 colunas */}
+        <div className="mt-5 grid grid-cols-1 gap-2 text-sm text-taipei-ink sm:grid-cols-3 sm:gap-3">
           <TrackingLink
             href="tel:+5548985008964"
             trackingType="ligar"
             ctaName="telefone_eventos_section"
             clickLocation="Eventos Section"
-            className="flex flex-col items-center gap-1 bg-taipei-cream hover:bg-taipei-beige/40 rounded-lg p-3 transition-colors"
+            className="flex items-center gap-3 rounded-lg bg-taipei-cream px-4 py-3 sm:flex-col sm:justify-center sm:gap-1 sm:p-3 sm:text-center transition-colors hover:bg-taipei-beige/40"
           >
-            <Phone size={14} className="text-taipei-red" />
-            <span className="text-center">(48) 98500-8964</span>
+            <Phone size={18} className="shrink-0 text-taipei-red" />
+            <span className="whitespace-nowrap font-medium">(48) 98500-8964</span>
           </TrackingLink>
-          <div className="flex flex-col items-center gap-1 bg-taipei-cream rounded-lg p-3">
-            <Clock size={14} className="text-taipei-red" />
-            <span className="text-center">Ter–Dom</span>
+          <div className="flex items-center gap-3 rounded-lg bg-taipei-cream px-4 py-3 sm:flex-col sm:justify-center sm:gap-1 sm:p-3 sm:text-center">
+            <Clock size={18} className="shrink-0 text-taipei-red" />
+            <span className="flex flex-col leading-tight sm:items-center">
+              <span className="font-medium">Ter. a dom.</span>
+              <span className="text-xs">Seg. fechado</span>
+            </span>
           </div>
           <a
             href="mailto:contato@taipeicoffeehouse.com.br"
-            className="flex flex-col items-center gap-1 bg-taipei-cream hover:bg-taipei-beige/40 rounded-lg p-3 transition-colors"
+            className="flex items-center gap-3 rounded-lg bg-taipei-cream px-4 py-3 sm:flex-col sm:justify-center sm:gap-1 sm:p-3 sm:text-center transition-colors hover:bg-taipei-beige/40"
           >
-            <Mail size={14} className="text-taipei-red" />
-            <span className="text-center">E-mail</span>
+            <Mail size={18} className="shrink-0 text-taipei-red" />
+            <span className="flex flex-col leading-tight sm:items-center">
+              <span className="font-medium">E-mail</span>
+              <span className="text-xs">Escreva pra gente</span>
+            </span>
           </a>
         </div>
       </div>
 
       {/* Map embed */}
-      <div className="flex-1 min-h-48">
+      <div className="flex-1 min-h-64 lg:min-h-48">
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3535.2!2d-48.5197!3d-27.5069!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x952737f4b4b4b4b5%3A0x0!2sEstrada+Haroldo+Soares+Glavan%2C+3010+-+Cacu%C3%A9%2C+Florian%C3%B3polis+-+SC!5e0!3m2!1spt-BR!2sbr!4v1"
+          src="https://www.google.com/maps?q=Taipei+Coffee+House,+Estrada+Haroldo+Soares+Glavan,+3010,+Cacup%C3%A9,+Florian%C3%B3polis&z=15&output=embed"
           width="100%"
           height="100%"
           style={{ border: 0, display: "block" }}

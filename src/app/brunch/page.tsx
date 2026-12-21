@@ -58,7 +58,7 @@ export default function Brunch() {
         <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
             <Image
-              src="/images/brunch/brunch-hero.png"
+              src="/images/brunch/brunch-hero.jpg"
               alt="Brunch do Taipei Coffee House em Cacupé"
               fill
               sizes="100vw"
@@ -121,9 +121,9 @@ export default function Brunch() {
             {/* Brunch Images */}
             <div className="grid md:grid-cols-3 gap-6 mb-12">
               {[
-                { src: "/images/brunch/brunch-2.png", alt: "Brunch especial" },
+                { src: "/images/brunch/brunch-2.jpg", alt: "Brunch especial" },
                 { src: "/images/brunch/brunch-mesa.jpg", alt: "Mesa de brunch" },
-                { src: "/images/brunch/brunch-hero.png", alt: "Brunch completo" },
+                { src: "/images/brunch/brunch-hero.jpg", alt: "Brunch completo" },
               ].map((img, index) => (
                 <motion.div
                   key={index}

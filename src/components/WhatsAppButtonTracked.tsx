@@ -46,7 +46,7 @@ export default function WhatsAppButtonTracked() {
     <FloatingWhatsApp
       phoneNumber="5548985008964"
       accountName="Taipei Coffee House"
-      avatar="/taipei.avif"
+      avatar="/brand/avatar-whatsapp.png" // lanterna do logo, legível no círculo pequeno do widget
       statusMessage="Responde em até 2 horas"
       chatMessage="Olá! 👋 Bem-vindo ao Taipei Coffee House. Como podemos te ajudar?"
       placeholder="Digite sua mensagem..."

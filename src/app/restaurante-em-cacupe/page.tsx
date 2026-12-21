@@ -90,7 +90,7 @@ export default function RestauranteEmCacupe() {
                 className="relative h-[400px] md:h-[500px] rounded-3xl overflow-hidden shadow-2xl group"
               >
                 <Image
-                  src="/images/ambiente/almoco-pessoas.png"
+                  src="/images/ambiente/almoco-pessoas.jpg"
                   alt="Clientes aproveitando o almoço no restaurante em Cacupé"
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
@@ -210,7 +210,7 @@ export default function RestauranteEmCacupe() {
                 className="relative h-[400px] md:h-[500px] rounded-3xl overflow-hidden shadow-2xl order-1 md:order-2 group"
               >
                 <Image
-                  src="/images/ambiente/almoco-pratos.png"
+                  src="/images/ambiente/almoco-pratos.jpg"
                   alt="Pratos gourmet servidos no almoço do Taipei Coffee House"
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"

@@ -15,6 +15,12 @@
     overflow-y: scroll;
   }
 
+  /* Enfeites que passam da borda (como a colagem de fotos da home) criavam rolagem lateral no
+     celular. "clip" corta sem criar área de rolagem, então o cabeçalho fixo (sticky) segue funcionando. */
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-secondary text-gray-900 antialiased;
   }
@@ -37,5 +43,26 @@
     background:
       linear-gradient(180deg, rgb(74 56 50 / 0.55) 0%, rgb(74 56 50 / 0.5) 50%, rgb(74 56 50 / 0.8) 100%),
       linear-gradient(135deg, rgb(168 69 68 / 0.3) 0%, rgb(168 69 68 / 0) 55%);
+  }
+
+  /* Movimento cinematográfico sutil (Ken Burns) na foto real da hero: zero peso de vídeo,
+     respeita a preferência do sistema por movimento reduzido. */
+  @keyframes hero-ken-burns {
+    0% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    100% {
+      transform: scale(1.07) translate3d(0, -1.2%, 0);
+    }
+  }
+
+  .hero-ken-burns {
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-ken-burns {
+      animation: hero-ken-burns 24s ease-in-out infinite alternate;
+    }
   }
 }
