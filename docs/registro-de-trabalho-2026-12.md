@@ -1,6 +1,6 @@
 # Registro de trabalho — SEO, medição, remarketing e IA (dezembro/2026)
 
-Período: 11 a 20/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 14, deploy automático na Vercel a cada push no `main`).
+Período: 11 a 21/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 14, deploy automático na Vercel a cada push no `main`).
 
 ## Commits
 
@@ -16,6 +16,9 @@ Período: 11 a 20/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 | `331bced` | 19/12 | Nome da salteña no cardápio e pontuação dos cafés no `llms.txt` |
 | `9dca3cb` | 20/12 | Correção da contagem de redirecionamentos neste registro (16) |
 | `99fea33` | 20/12 | Redirecionamentos `/en/` específicos sem cadeia: na Vercel o coringa `/en/:path+` respondia antes deles (`/en/menus` → `/menus` → `/menu`) |
+| `00b2bf3` | 20/12 | Registro da publicação, da indexação e do redirecionamento 308 |
+| `845cdba` | 20/12 | Rastreio dos botões finais das páginas de eventos, `click_menu` e `ViewContent` do Pixel em toda visita ao `/menu` |
+| `c878979` | 21/12 | Identidade visual (fontes, logo, fotos de topo, contraste), aviso de cookies genérico, Microsoft Clarity pronto e correções no WhatsApp flutuante e no bloco do Instagram |
 
 ## 1. SEO técnico
 
@@ -70,6 +73,18 @@ Período: 11 a 20/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 - **Eventos:** rastreio ligado nos botões de WhatsApp e Instagram do bloco final das 3 páginas de eventos (antes sem medição) e `click_menu` ligado no item "Menu" do cabeçalho e nos links para o cardápio. O Pixel passou a enviar `ViewContent` em toda visita ao `/menu` (antes dependia de um clique que nunca era disparado). Testado localmente com os domínios do Google e do Meta bloqueados.
 - **Vercel:** domínio sem www alterado de 307 (temporário) para 308 (permanente). O endereço `http://taipeicoffeehouse.com.br/`, usado na ficha do Maps, ainda passa por 2 redirecionamentos permanentes até o site.
 
+## 7. Visual, cookies e medição (21/12/2026)
+
+- **Fontes:** nenhuma fonte era carregada e o site inteiro aparecia em Times New Roman. Agora os títulos usam Marcellus e os textos usam Jost, as duas próximas às letras do logo, hospedadas no próprio site pelo `next/font`.
+- **Logo:** cabeçalho e rodapé com a lanterna recortada do logo oficial (`public/brand/`) e "Taipei / Coffee House" em texto (`src/components/BrandLogo.tsx`).
+- **Fotos de topo:** os filtros rosados de cada página viraram um filtro único em marrom-café da marca (`.hero-overlay` em `src/app/globals.css`), com as fotos nas cores reais.
+- **Contraste:** parágrafos no marrom de texto da marca (`taipei-ink`, 5,3:1; antes 3,9:1), rodapé em `taipei-espresso` (texto 5,7:1; antes 2,2:1), aviso de cookies, botão "Explorar Nossos Eventos" e etiqueta "Ver mais" do cardápio. Peso leve só nos subtítulos grandes sobre as fotos.
+- **Aviso de cookies:** texto genérico ("Usamos cookies para melhorar sua experiência, medir as visitas e personalizar anúncios"), botão "Recusar opcionais" e aviso acima da bolha do WhatsApp, que no celular cobria o "Aceitar". Política de privacidade atualizada.
+- **Microsoft Clarity:** código pronto e desligado até ter o ID do projeto (`CLARITY_PROJECT_ID` em `src/lib/site.ts`). Segue a regra do Pixel e mascara os formulários. A política só cita o Clarity quando ele está ligado.
+- **WhatsApp flutuante:** `open_whatsapp_chat` ao abrir a caixinha e `click_whatsapp` só ao enviar (antes contava a abertura). Montado só no navegador, o que zera o deslocamento de layout (CLS de 0,06 para 0). A caixinha fechada fica inerte e a aberta fica acessível a leitores de tela.
+- **Instagram da home:** botão na cor da marca, `click_instagram` no botão, no @ e nas fotos, e `/api/instagram` sem token responde 200 (fim do erro de console).
+- **Verificação:** Lighthouse local no celular com acessibilidade 100 em 8 das 10 páginas. Brunch e "Sobre" ficam em 96 por um falso positivo do verificador no texto sobre a foto do topo, igual no site antigo. CLS 0 em todas, boas práticas e SEO 100. Testes automatizados de eventos e do aviso de cookies com Google, Meta e Clarity bloqueados.
+
 ## Pendências
 
 | Item | Quem |
@@ -78,7 +93,8 @@ Período: 11 a 20/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 | Confirmar se o trecho "jantar com atmosfera intimista" em `/sobre-o-taipei` permanece ou muda para "fins de tarde ao pôr do sol" | Taipei |
 | Confirmar a pontuação dos cafés: `/sobre-o-taipei` diz "exclusivamente" grãos acima de 85 pontos, mas o `/menu` tem o Taipei Especial de 82–83 pontos | Taipei |
 | Acesso à conta de anúncios do Meta (como parceiro) e verba/período do remarketing | Taipei |
-| Vercel: variável `INSTAGRAM_ACCESS_TOKEN` (sem ela, o feed do Instagram usa fotos locais) | Taipei / Gustavo |
+| Vercel: variável `INSTAGRAM_ACCESS_TOKEN` (sem ela, o feed do Instagram usa fotos locais; depois de criar, fazer um novo deploy) | Taipei / Gustavo |
+| Microsoft Clarity: criar o projeto em clarity.microsoft.com e colocar o ID em `src/lib/site.ts` | Gustavo |
 | Atualizar TripAdvisor (fonte #1 das IAs); cadastro no Bing Places e no Apple Business Connect; telefone no Facebook | Taipei |
 | Fotos dos baos e das guiozas | Taipei |
 | Decisão sobre consentimento do Pixel (manter como está ou pedir aceite antes) | Taipei |
