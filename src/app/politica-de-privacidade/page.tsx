@@ -4,16 +4,18 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookiePreferencesButton from "@/components/CookiePreferencesButton";
-import { business } from "@/lib/site";
+import { business, CLARITY_PROJECT_ID } from "@/lib/site";
 
-const UPDATED_AT = "14 de dezembro de 2026";
+const UPDATED_AT = "21 de dezembro de 2026";
 const a = business.address;
+// Os trechos do Microsoft Clarity só aparecem quando ele está ligado (ID em src/lib/site.ts).
+const clarity = Boolean(CLARITY_PROJECT_ID);
 
 function Section({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="mt-10 scroll-mt-28">
-      <h2 className="font-serif text-2xl text-taipei-brown mb-3">{title}</h2>
-      <div className="space-y-3 text-taipei-brown/85 leading-relaxed">{children}</div>
+      <h2 className="font-serif text-2xl text-taipei-ink mb-3">{title}</h2>
+      <div className="space-y-3 text-taipei-ink leading-relaxed">{children}</div>
     </section>
   );
 }
@@ -24,9 +26,9 @@ export default function PoliticaDePrivacidadePage() {
       <Header />
       <main className="min-h-screen bg-white">
         <article className="container mx-auto max-w-3xl px-4 py-16">
-          <h1 className="font-serif text-4xl md:text-5xl text-taipei-brown">Política de Privacidade</h1>
-          <p className="mt-3 text-sm text-taipei-brown/70">Atualizada em {UPDATED_AT}</p>
-          <p className="mt-6 text-lg text-taipei-brown/85 leading-relaxed">
+          <h1 className="font-serif text-4xl md:text-5xl text-taipei-ink">Política de Privacidade</h1>
+          <p className="mt-3 text-sm text-taipei-ink">Atualizada em {UPDATED_AT}</p>
+          <p className="mt-6 text-lg text-taipei-ink leading-relaxed">
             Esta política explica quais dados pessoais o {business.name} coleta por meio deste site, para quê, com
             quem os compartilha e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº
             13.709/2018, LGPD).
@@ -57,12 +59,24 @@ export default function PoliticaDePrivacidadePage() {
               &ldquo;como chegar&rdquo;), tipo de aparelho e navegador, cidade aproximada e a origem da visita. Esses
               dados são usados em estatísticas do site. Veja a seção de cookies.
             </p>
+            {clarity && (
+              <p>
+                <strong>Uso das páginas:</strong> como as pessoas rolam, clicam e se movem pelas páginas, em mapas de
+                calor e gravações anônimas da navegação. Textos digitados nos formulários não são gravados.
+              </p>
+            )}
           </Section>
 
           <Section title="3. Para que usamos os dados">
             <ul className="list-disc pl-6 space-y-2">
               <li>Responder ao seu contato e organizar reservas e eventos.</li>
               <li>Entender como o site é usado e melhorá-lo, com estatísticas (Google Analytics).</li>
+              {clarity && (
+                <li>
+                  Ver quais partes das páginas são lidas e clicadas, para melhorar o site (Microsoft Clarity),
+                  enquanto você não recusar.
+                </li>
+              )}
               <li>
                 Mostrar anúncios do {business.name} a quem já visitou o site (remarketing): no Instagram e no
                 Facebook, enquanto você não recusar; no Google, só se você aceitar.
@@ -73,11 +87,12 @@ export default function PoliticaDePrivacidadePage() {
           <Section title="4. Base legal">
             <p>
               Para responder ao seu contato, usamos os dados para atender ao seu pedido (procedimentos preliminares a
-              um contrato, art. 7º, V, da LGPD). Para as estatísticas do site e para a publicidade no Instagram e no
+              um contrato, art. 7º, V, da LGPD). Para as estatísticas do site
+              {clarity ? ", para os mapas de calor (Microsoft Clarity)" : ""} e para a publicidade no Instagram e no
               Facebook (Meta Pixel), usamos o nosso legítimo interesse em saber como o site é usado e em divulgar o café
               a quem já o visitou (art. 7º, IX); você pode se opor a qualquer momento (art. 18, § 2º), em
-              &ldquo;Recusar anúncios&rdquo; (para a publicidade) ou pelo e-mail da seção 10. Para os anúncios no Google,
-              usamos o seu consentimento (art. 7º, I), que pode ser retirado a qualquer momento.
+              &ldquo;Recusar opcionais&rdquo; no aviso de cookies ou pelo e-mail da seção 10. Para os anúncios no
+              Google, usamos o seu consentimento (art. 7º, I), que pode ser retirado a qualquer momento.
             </p>
           </Section>
 
@@ -91,6 +106,12 @@ export default function PoliticaDePrivacidadePage() {
                 <strong>Meta</strong> (Meta Pixel, Instagram, Facebook e WhatsApp): páginas visitadas e cliques em
                 botões, para anúncios, enquanto você não recusar; e as conversas que você iniciar pelo WhatsApp.
               </li>
+              {clarity && (
+                <li>
+                  <strong>Microsoft</strong> (Microsoft Clarity): mapas de calor e gravações anônimas da navegação,
+                  enquanto você não recusar.
+                </li>
+              )}
               <li>
                 <strong>Resend</strong>: serviço que entrega ao nosso e-mail as mensagens enviadas pelos formulários.
               </li>
@@ -115,10 +136,12 @@ export default function PoliticaDePrivacidadePage() {
 
           <Section id="cookies" title="8. Cookies">
             <p>
-              O site usa o Google Analytics para estatísticas e o Meta Pixel para publicidade, ativos desde a sua
-              entrada no site. Os cookies de anúncios do Google só são ativados depois que você clica em
-              &ldquo;Aceitar&rdquo; no aviso de cookies. Se clicar em &ldquo;Recusar anúncios&rdquo;, o Pixel do Meta é
-              desligado, os cookies de anúncio são apagados e o site funciona normalmente.
+              O site usa o Google Analytics para estatísticas
+              {clarity ? ", o Microsoft Clarity para mapas de calor" : ""} e o Meta Pixel para publicidade, ativos desde
+              a sua entrada no site. Os cookies de anúncios do Google só são ativados depois que você clica em
+              &ldquo;Aceitar&rdquo; no aviso de cookies. Se clicar em &ldquo;Recusar opcionais&rdquo;, o Pixel do Meta
+              {clarity ? " e o Clarity são desligados" : " é desligado"}, os cookies opcionais são apagados e o site
+              funciona normalmente. O Google Analytics continua medindo as visitas.
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
@@ -132,6 +155,12 @@ export default function PoliticaDePrivacidadePage() {
                 <strong>Anúncios do Google</strong> (cookies <code>_gcl_*</code>): a mesma finalidade, só com o seu
                 aceite.
               </li>
+              {clarity && (
+                <li>
+                  <strong>Microsoft Clarity</strong> (cookies <code>_clck</code>, <code>_clsk</code>): mapas de calor e
+                  gravações anônimas da navegação, com os textos dos formulários mascarados; ativo até você recusar.
+                </li>
+              )}
               <li>
                 <strong>Armazenamento local</strong> (<code>taipei-consent</code>): guarda a sua escolha no aviso de
                 cookies, para não perguntar de novo.

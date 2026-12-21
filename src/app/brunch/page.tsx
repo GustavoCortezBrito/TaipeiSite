@@ -66,7 +66,7 @@ export default function Brunch() {
               priority
               quality={75}
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-taipei-brown/80 via-taipei-red/60 to-taipei-brown/80" />
+            <div className="absolute inset-0 hero-overlay" />
           </div>
 
           <motion.div
@@ -153,8 +153,8 @@ export default function Brunch() {
                   <div className="bg-white w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto shadow-md">
                     <item.icon className="text-taipei-red" size={32} />
                   </div>
-                  <h3 className="font-serif text-lg text-taipei-red mb-2">{item.title}</h3>
-                  <p className="text-sm text-taipei-brown">{item.description}</p>
+                  <p className="font-serif text-lg text-taipei-red mb-2">{item.title}</p>
+                  <p className="text-sm text-taipei-ink">{item.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -168,7 +168,7 @@ export default function Brunch() {
               <h2 className="text-4xl md:text-5xl font-serif text-taipei-red text-center mb-2">
                 Brunch Especial Taipei
               </h2>
-              <p className="text-center text-taipei-brown mb-2">Sábado e Domingo — das 10h às 13h</p>
+              <p className="text-center text-taipei-ink mb-2">Sábado e Domingo — das 10h às 13h</p>
               <p className="text-center text-sm font-medium text-taipei-red mb-4">
                 Aos finais de semana não fazemos reservas.
               </p>
@@ -186,7 +186,7 @@ export default function Brunch() {
               <div className="flex items-start justify-between gap-4 mb-4">
                 <h3 className="text-2xl font-serif text-taipei-red">{brunchMain.name}</h3>
               </div>
-              <p className="text-taipei-brown/80 leading-relaxed">{brunchMain.description}</p>
+              <p className="text-taipei-ink leading-relaxed">{brunchMain.description}</p>
             </motion.div>
 
             {/* Adicionais */}
@@ -211,11 +211,11 @@ export default function Brunch() {
                     transition={{ delay: index * 0.06 }}
                     className="flex items-center py-3 px-4 rounded-xl bg-taipei-cream hover:bg-taipei-beige/40 transition-colors"
                   >
-                    <span className="text-taipei-brown font-medium">{item.name}</span>
+                    <span className="text-taipei-ink font-medium">{item.name}</span>
                   </motion.div>
                 ))}
               </div>
-              <p className="mt-6 text-sm text-taipei-brown/85 leading-relaxed">
+              <p className="mt-6 text-sm text-taipei-ink leading-relaxed">
                 Além do Brunch Taipei, nosso cardápio traz cafés especiais de microlotes (acima de 85 pontos SCAA),
                 matcha, croissants, bruschettas, omeletes, baos artesanais, guiozas, tortas e opções com pão sem glúten e
                 leite vegetal.{" "}

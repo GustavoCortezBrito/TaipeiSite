@@ -137,7 +137,7 @@ export default function InstagramFeedAPI() {
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xl text-taipei-brown hover:text-taipei-red transition-colors inline-flex items-center gap-2"
+            className="text-xl text-taipei-ink hover:text-taipei-red transition-colors inline-flex items-center gap-2"
           >
             @taipeicoffeehouse
           </a>
@@ -179,7 +179,7 @@ export default function InstagramFeedAPI() {
           viewport={{ once: true }}
           className="text-center"
         >
-          <p className="text-lg text-taipei-brown mb-6">
+          <p className="text-lg text-taipei-ink mb-6">
             Descubra nosso menu com brunch, almoço, cafés especiais e pratos autorais com influência asiática em Florianópolis
           </p>
           <motion.a

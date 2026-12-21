@@ -5,7 +5,13 @@ import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { CONSENT_STORAGE_KEY, setConsent, useConsent, useConsentPanel } from "@/lib/consent";
-import { GA_TRACKING_ID, META_PIXEL_ID } from "@/lib/site";
+import { CLARITY_PROJECT_ID, GA_TRACKING_ID, META_PIXEL_ID } from "@/lib/site";
+
+declare global {
+  interface Window {
+    clarity?: (...args: unknown[]) => void;
+  }
+}
 
 // Google Analytics 4 mede todas as visitas (estatística do site). O Consent Mode deixa a
 // parte de publicidade (anúncios e remarketing) negada até o "Aceitar". Quem já aceitou
@@ -42,13 +48,27 @@ const PIXEL_SETUP = `
   if (location.pathname === '/menu') fbq('track', 'ViewContent', { content_name: 'Cardápio', content_category: 'Menu' });
 `;
 
-/** Apaga os cookies de publicidade (Meta e Google Ads) deste domínio e dos domínios acima. O _ga fica. */
+// Código oficial do Microsoft Clarity (mapas de calor e gravações anônimas das visitas). Segue a
+// mesma regra do Pixel: carrega para todos, menos para quem recusou os opcionais. Só entra se
+// houver ID do projeto em src/lib/site.ts.
+const CLARITY_SETUP = `
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "${CLARITY_PROJECT_ID}");
+`;
+
+/**
+ * Apaga os cookies opcionais (Meta, Google Ads e Clarity) deste domínio e dos domínios acima.
+ * O _ga (Google Analytics) fica.
+ */
 function clearAdCookies() {
   const parts = window.location.hostname.split(".");
   const domains = ["", ...parts.map((_, i) => `.${parts.slice(i).join(".")}`)];
   for (const cookie of document.cookie.split(";")) {
     const name = cookie.split("=")[0].trim();
-    if (!/^(_fbp|_fbc|_gcl_)/.test(name)) continue;
+    if (!/^(_fbp|_fbc|_gcl_|_clck|_clsk)/.test(name)) continue;
     for (const domain of domains) {
       document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ""}`;
     }
@@ -56,13 +76,15 @@ function clearAdCookies() {
 }
 
 const choiceButton =
-  "flex-1 px-5 py-3 rounded-full border-2 border-taipei-brown text-taipei-brown font-semibold text-sm hover:bg-taipei-brown hover:text-white transition-colors";
+  "flex-1 px-5 py-3 rounded-full border-2 border-taipei-ink text-taipei-ink font-semibold text-sm hover:bg-taipei-ink hover:text-white transition-colors";
 
 /**
- * Google Analytics sempre ligado, para a medição não perder visitas. Meta Pixel ligado por
- * padrão e desligado para quem clica em "Recusar anúncios" (decisão do Gustavo em 14/12/2026).
- * Os sinais de publicidade do Google só depois do "Aceitar". Recusar tem o mesmo destaque que
- * aceitar, e a escolha pode ser revista pelo rodapé ("Preferências de cookies").
+ * Google Analytics sempre ligado, para a medição não perder visitas. Meta Pixel e Clarity ligados
+ * por padrão e desligados para quem clica em "Recusar opcionais" (decisão do Gustavo em 14/12/2026,
+ * estendida ao Clarity em 20/12/2026). Os sinais de publicidade do Google só depois do "Aceitar".
+ * Recusar tem o mesmo destaque que aceitar, e a escolha pode ser revista pelo rodapé
+ * ("Preferências de cookies"). O texto do aviso é genérico de propósito (pedido do Gustavo em
+ * 20/12/2026); o detalhe de cada ferramenta fica na Política de Privacidade.
  */
 export default function Tracking() {
   const pathname = usePathname();
@@ -84,8 +106,8 @@ export default function Tracking() {
     });
   }, [consent]);
 
-  // Recusou (aqui ou em outra aba): se o Pixel já está na página,
-  // desliga a publicidade, apaga os cookies de anúncio e recarrega sem ele.
+  // Recusou (aqui ou em outra aba): se o Pixel ou o Clarity já estão na página,
+  // desliga a publicidade, apaga os cookies opcionais e recarrega sem eles.
   useEffect(() => {
     if (consent !== "denied") return;
     window.gtag?.("consent", "update", {
@@ -93,8 +115,8 @@ export default function Tracking() {
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
-    if (window.fbq) {
-      window.fbq("consent", "revoke");
+    if (window.fbq || window.clarity) {
+      window.fbq?.("consent", "revoke");
       clearAdCookies();
       window.location.reload();
     } else {
@@ -141,28 +163,33 @@ export default function Tracking() {
           {PIXEL_SETUP}
         </Script>
       )}
+      {pixelOn && CLARITY_PROJECT_ID && (
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {CLARITY_SETUP}
+        </Script>
+      )}
 
       {show && (
         <section
           ref={panel}
           tabIndex={-1}
           aria-labelledby="cookies-titulo"
-          className="fixed inset-x-0 bottom-0 z-[70] bg-taipei-cream border-t-4 border-taipei-red p-5 shadow-2xl sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-md sm:rounded-2xl sm:border-t-0 sm:border-l-4 sm:p-6"
+          // z-[10000]: acima da bolha do WhatsApp (z 9998), que no celular cobria o botão "Aceitar"
+          className="fixed inset-x-0 bottom-0 z-[10000] bg-taipei-cream border-t-4 border-taipei-red p-5 shadow-2xl sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-md sm:rounded-2xl sm:border-t-0 sm:border-l-4 sm:p-6"
         >
-          <h2 id="cookies-titulo" className="font-serif text-lg font-bold text-taipei-brown">
+          <h2 id="cookies-titulo" className="font-serif text-xl text-taipei-red">
             Cookies
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-taipei-brown/90">
-            Usamos o Google Analytics para medir as visitas e o Meta Pixel para mostrar anúncios do
-            Taipei no Instagram e no Facebook a quem já visitou o site. Ao aceitar, os anúncios no Google
-            também ficam liberados. Você pode recusar os anúncios.{" "}
+          <p className="mt-2 text-sm leading-relaxed text-taipei-ink">
+            Usamos cookies para melhorar sua experiência, medir as visitas e personalizar anúncios. Você
+            pode recusar os opcionais.{" "}
             <Link href="/politica-de-privacidade#cookies" className="underline underline-offset-2 text-taipei-red">
               Política de Privacidade
             </Link>
           </p>
           <div className="mt-4 flex gap-3">
             <button type="button" onClick={() => setConsent("denied")} className={choiceButton}>
-              Recusar anúncios
+              Recusar opcionais
             </button>
             <button type="button" onClick={() => setConsent("granted")} className={choiceButton}>
               Aceitar

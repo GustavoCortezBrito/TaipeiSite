@@ -53,7 +53,7 @@ export default function EventosCorporativos() {
               priority
               quality={75}
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-taipei-brown/70 via-taipei-sage/50 to-taipei-brown/70" />
+            <div className="absolute inset-0 hero-overlay" />
           </div>
           <div className="relative text-center px-4 z-10 text-white">
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
@@ -73,7 +73,7 @@ export default function EventosCorporativos() {
           <div className="container mx-auto max-w-4xl text-center">
             <h2 className="text-4xl font-serif text-taipei-red mb-6">Inspire Sua Equipe</h2>
             <div className="w-24 h-1 bg-taipei-red mx-auto mb-8" />
-            <p className="text-xl text-taipei-brown leading-relaxed">
+            <p className="text-xl text-taipei-ink leading-relaxed">
               Nosso espaço em Cacupé oferece o ambiente ideal para eventos corporativos e confraternização de empresa
               que combinam produtividade com bem-estar. Com vista para o mar e infraestrutura completa,
               proporcionamos experiências que vão além do convencional.
@@ -103,7 +103,7 @@ export default function EventosCorporativos() {
                     <s.icon className="text-white" size={36} />
                   </div>
                   <h3 className="text-xl font-serif text-taipei-red mb-3">{s.title}</h3>
-                  <p className="text-taipei-brown">{s.description}</p>
+                  <p className="text-taipei-ink">{s.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -154,7 +154,7 @@ export default function EventosCorporativos() {
                   className="bg-white p-6 rounded-xl text-center border border-taipei-beige/30 shadow-sm"
                 >
                   <item.icon className="text-taipei-red mx-auto mb-3" size={32} />
-                  <p className="text-taipei-brown font-medium">{item.text}</p>
+                  <p className="text-taipei-ink font-medium">{item.text}</p>
                 </motion.div>
               ))}
             </div>
@@ -182,7 +182,7 @@ export default function EventosCorporativos() {
                   className="bg-taipei-cream p-8 rounded-2xl border-l-4 border-taipei-red"
                 >
                   <h3 className="text-2xl font-serif text-taipei-red mb-4">{benefit.title}</h3>
-                  <p className="text-taipei-brown leading-relaxed">{benefit.description}</p>
+                  <p className="text-taipei-ink leading-relaxed">{benefit.description}</p>
                 </motion.div>
               ))}
             </div>

@@ -16,6 +16,7 @@ const config: Config = {
           sage: "#9AAB9E", // PANTONE 4184 C - Verde sálvia
           brown: "#8F7368", // PANTONE 4090 C - Marrom
           ink: "#7A5F54", // marrom da marca escurecido só para texto (contraste 5,3:1 sobre o creme)
+          espresso: "#4A3832", // marrom da marca bem escuro, para fundos com texto claro (bege 5,7:1, branco 11:1)
           beige: "#CDB5A7", // PANTONE 4745 C - Bege
         },
         primary: {

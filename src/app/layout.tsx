@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
+import { Jost, Marcellus } from "next/font/google";
 import "./globals.css";
 import Tracking from "@/components/Tracking";
 import JsonLd from "@/components/JsonLd";
 import { organizationSchema, businessSchema, websiteSchema } from "@/lib/schema";
 
 // IDs do Google Analytics e do Meta Pixel: src/lib/site.ts (carregados em src/components/Tracking.tsx, com consentimento)
+
+// Fontes próximas às do logo: serifa de acabamento abaulado em "TAIPEI" (Marcellus, títulos) e
+// sem serifa geométrica em "COFFEE HOUSE" (Jost, textos). Antes nenhuma fonte era carregada e o
+// site inteiro aparecia em Times New Roman. O next/font hospeda os arquivos no próprio site.
+const fontSans = Jost({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const fontSerif = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Taipei Coffee House | Café e Brunch em Cacupé - Florianópolis",
@@ -58,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${fontSans.variable} ${fontSerif.variable}`}>
       <head>
         {/* Comprova que o site é do Taipei, no cadastro do perfil de empresa no ChatGPT */}
         <meta name="business-profile-verification" content="pTbhXQHri7h2XaS-B_Gmn7kLvz9nXZSG81bKW9Rl0ko" />

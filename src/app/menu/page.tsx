@@ -350,9 +350,9 @@ function MenuItemRow({ item }: { item: MenuItem }) {
     >
       <div className="flex flex-col gap-1.5">
         <div className="flex items-baseline justify-between gap-2">
-          <h4 className="font-serif text-lg font-bold text-taipei-brown group-hover:text-taipei-red transition-colors duration-300">
+          <h3 className="font-serif text-lg font-bold text-taipei-ink group-hover:text-taipei-red transition-colors duration-300">
             {item.name}
-          </h4>
+          </h3>
           {!hasMultiPrice && item.price && (
             <span className="flex-grow border-b border-dotted border-taipei-brown/20 mx-2 self-end mb-1" />
           )}
@@ -363,15 +363,15 @@ function MenuItemRow({ item }: { item: MenuItem }) {
           )}
         </div>
         {item.description && (
-          <p className="text-sm text-taipei-brown/75 leading-relaxed italic pr-4">
+          <p className="text-sm text-taipei-ink leading-relaxed italic pr-4">
             {item.description}
           </p>
         )}
         {hasMultiPrice && (
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5">
             {Object.entries(item.price as { [key: string]: string }).map(([k, v]) => (
-              <span key={k} className="text-xs text-taipei-brown/80 bg-taipei-cream px-2 py-0.5 rounded-lg border border-taipei-beige/30">
-                <span className="font-medium text-taipei-brown/70">{k}:</span>{" "}
+              <span key={k} className="text-xs text-taipei-ink bg-taipei-cream px-2 py-0.5 rounded-lg border border-taipei-beige/30">
+                <span className="font-medium text-taipei-ink">{k}:</span>{" "}
                 <span className="text-taipei-red font-semibold">{v}</span>
               </span>
             ))}
@@ -416,7 +416,7 @@ export default function Menu() {
         <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
             <Image src="/images/menu/cafe-especial.jpg" alt="Menu Taipei Coffee House" fill sizes="100vw" className="object-cover object-[center_45%]" priority quality={75} />
-            <div className="absolute inset-0 bg-gradient-to-br from-taipei-brown/80 via-taipei-red/60 to-taipei-brown/80" />
+            <div className="absolute inset-0 hero-overlay" />
           </div>
           <div className="relative text-center px-4 z-10">
             <motion.h1 className="text-4xl md:text-6xl font-serif text-white mb-3" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
@@ -452,7 +452,7 @@ export default function Menu() {
                       repeat: Infinity,
                       ease: "easeInOut"
                     }}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 z-20 md:hidden bg-taipei-red/90 text-white px-2.5 py-1.5 rounded-full shadow-lg pointer-events-none flex items-center gap-1 border border-white/20"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-20 md:hidden bg-taipei-red text-white px-2.5 py-1.5 rounded-full shadow-lg pointer-events-none flex items-center gap-1 border border-white/20"
                   >
                     <span className="text-[10px] font-bold uppercase tracking-wider pl-1">Ver mais</span>
                     <ChevronRight size={14} className="mr-0.5" />
@@ -494,7 +494,7 @@ export default function Menu() {
                       className={`flex flex-col items-center gap-2 p-3 min-w-[110px] sm:min-w-[115px] md:min-w-[125px] rounded-2xl text-center transition-all flex-shrink-0 ${
                         isActive
                           ? "bg-taipei-red text-white shadow-lg"
-                          : "bg-white text-taipei-brown hover:bg-taipei-beige/40 border border-taipei-beige/50 shadow-sm"
+                          : "bg-white text-taipei-ink hover:bg-taipei-beige/40 border border-taipei-beige/50 shadow-sm"
                       }`}
                     >
                       <Icon size={22} className={isActive ? "text-white" : "text-taipei-red"} />
@@ -533,7 +533,7 @@ export default function Menu() {
                           {section.title}
                           <span className="absolute bottom-0 left-0 md:left-0 right-0 md:right-auto w-16 h-0.5 bg-taipei-red mx-auto md:mx-0" />
                         </h2>
-                        {section.subtitle && <p className="text-sm md:text-base text-taipei-brown/70 mt-2 italic">{section.subtitle}</p>}
+                        {section.subtitle && <p className="text-sm md:text-base text-taipei-ink mt-2 italic">{section.subtitle}</p>}
                       </div>
 
                       {/* Grid em duas colunas no desktop */}

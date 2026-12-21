@@ -1,46 +1,46 @@
 "use client";
 
 import { FloatingWhatsApp } from "react-floating-whatsapp";
-import { trackWhatsAppClick } from "@/lib/analytics";
-import { useEffect, useRef } from "react";
+import { trackEvent, trackWhatsAppClick } from "@/lib/analytics";
+import { useEffect, useRef, useState } from "react";
 
+/**
+ * Botão flutuante do WhatsApp (home e cardápio). Usa os eventos da própria biblioteca:
+ * - abrir a caixinha de conversa = open_whatsapp_chat (só GA4, uma vez por página);
+ * - enviar a mensagem, que abre o WhatsApp = click_whatsapp (e Contact no Pixel).
+ * Antes o rastreio procurava elementos por seletores genéricos e contava click_whatsapp já ao abrir
+ * a caixinha, misturando quem só abriu com quem foi de fato ao WhatsApp (corrigido em 21/12/2026).
+ *
+ * Só aparece depois que a página carrega: a biblioteca injeta o próprio CSS pelo JavaScript, e o
+ * HTML do servidor mostrava o botão sem estilo por um instante, ocupando 55 px acima do conteúdo e
+ * empurrando a página (CLS de 0,06 no Lighthouse).
+ */
 export default function WhatsAppButtonTracked() {
-  const hasTracked = useRef(false);
+  const opened = useRef(false);
+  const [mounted, setMounted] = useState(false);
 
+  useEffect(() => setMounted(true), []);
+
+  // A biblioteca deixa a caixinha com aria-hidden="true" sempre, aberta ou fechada: fechada, o campo e
+  // o botão de enviar continuavam recebendo foco pelo teclado (falha apontada pelo PageSpeed); aberta,
+  // ficava invisível para leitores de tela. O estado real está na classe (_open__ / _close__):
+  // fechada = inerte e escondida; aberta = acessível.
   useEffect(() => {
-    // Tenta encontrar o botão do WhatsApp por diferentes seletores
-    const addTracking = () => {
-      const selectors = [
-        'div[class*="floating-whatsapp"]',
-        'button[class*="whatsapp"]',
-        'div[style*="position: fixed"]',
-        '[aria-label*="WhatsApp"]',
-      ];
-
-      for (const selector of selectors) {
-        const elements = document.querySelectorAll(selector);
-        elements.forEach((element) => {
-          element.addEventListener('click', () => {
-            if (!hasTracked.current) {
-              console.log('🎯 Tracking WhatsApp Float Button Click');
-              trackWhatsAppClick({
-                cta_name: 'floating_whatsapp_button',
-                click_location: 'Floating Button',
-                link_text: 'WhatsApp Flutuante',
-              });
-              hasTracked.current = true;
-            }
-          });
-        });
-      }
+    if (!mounted) return;
+    const box = document.querySelector<HTMLElement>('[class*="whatsappChatBox"]');
+    if (!box) return;
+    const sync = () => {
+      const aberta = [...box.classList].some((c) => c.includes("_open__"));
+      box.toggleAttribute("inert", !aberta);
+      box.setAttribute("aria-hidden", aberta ? "false" : "true");
     };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(box, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, [mounted]);
 
-    // Tenta adicionar tracking múltiplas vezes
-    const intervals = [100, 500, 1000, 2000];
-    intervals.forEach(delay => {
-      setTimeout(addTracking, delay);
-    });
-  }, []);
+  if (!mounted) return null;
 
   return (
     <FloatingWhatsApp
@@ -64,6 +64,21 @@ export default function WhatsAppButtonTracked() {
         bottom: "90px",
         right: "24px",
       }}
+      onClick={() => {
+        if (opened.current) return;
+        opened.current = true;
+        trackEvent("open_whatsapp_chat", {
+          cta_name: "floating_whatsapp_bubble",
+          click_location: "Floating Button",
+        });
+      }}
+      onSubmit={() =>
+        trackWhatsAppClick({
+          cta_name: "floating_whatsapp_button",
+          click_location: "Floating Button",
+          link_text: "WhatsApp Flutuante",
+        })
+      }
     />
   );
 }

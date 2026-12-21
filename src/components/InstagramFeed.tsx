@@ -4,8 +4,13 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Instagram, Heart, MessageCircle, ExternalLink, Film, Images, Loader2 } from "lucide-react";
 import Image from "next/image";
+import { trackInstagramClick } from "@/lib/analytics";
 
 const INSTAGRAM_URL = "https://www.instagram.com/taipeicoffeehouse/";
+
+// Cliques que levam ao Instagram entram no GA4 como click_instagram (igual ao rodapé e às páginas de eventos)
+const trackFeedClick = (cta_name: string, link_text: string) =>
+  trackInstagramClick({ cta_name, click_location: "Home - Instagram", link_text });
 
 // Fallback com fotos locais — usado enquanto não há token da API configurado
 const FALLBACK_POSTS: Post[] = [
@@ -41,6 +46,7 @@ function PostCard({ post, index }: { post: Post; index: number }) {
       href={post.link}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackFeedClick(`instagram_post_${index + 1}`, "Post do Instagram")}
       initial={{ opacity: 0, scale: 0.92, y: 16 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.45, delay: index * 0.07, ease: "easeOut" }}
@@ -128,7 +134,8 @@ export default function InstagramFeed() {
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xl text-taipei-brown hover:text-taipei-red transition-colors inline-flex items-center gap-2"
+            onClick={() => trackFeedClick("instagram_handle_home", "@taipeicoffeehouse")}
+            className="text-xl text-taipei-ink hover:text-taipei-red transition-colors inline-flex items-center gap-2"
           >
             @taipeicoffeehouse
           </a>
@@ -161,16 +168,17 @@ export default function InstagramFeed() {
           viewport={{ once: true }}
           className="text-center"
         >
-          <p className="text-lg text-taipei-brown mb-6">
+          <p className="text-lg text-taipei-ink mb-6">
             Descubra nosso menu com brunch, almoço, cafés especiais e pratos autorais com influência asiática em Florianópolis
           </p>
           <motion.a
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackFeedClick("instagram_cta_home", "Seguir no Instagram")}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg hover:shadow-xl font-semibold"
+            className="inline-flex items-center gap-2 bg-taipei-red text-white px-8 py-4 rounded-full hover:bg-taipei-espresso transition-colors shadow-lg hover:shadow-xl font-semibold"
           >
             <Instagram size={24} />
             Seguir no Instagram

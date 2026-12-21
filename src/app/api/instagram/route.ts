@@ -3,11 +3,10 @@ import { NextResponse } from "next/server";
 export async function GET() {
   const token = process.env.INSTAGRAM_ACCESS_TOKEN;
 
+  // Sem token o site mostra as fotos locais (src/components/InstagramFeed.tsx). Responde 200 com a
+  // lista vazia: o 400 de antes aparecia como erro no console e baixava a nota do PageSpeed.
   if (!token) {
-    return NextResponse.json(
-      { error: "Instagram Access Token is not configured in environment variables." },
-      { status: 400 }
-    );
+    return NextResponse.json({ posts: [], source: "fallback" });
   }
 
   try {

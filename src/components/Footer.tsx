@@ -3,12 +3,14 @@ import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin } from "lucide-react";
 import TrackingLink from "@/components/TrackingLink";
 import CookiePreferencesButton from "@/components/CookiePreferencesButton";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-to-br from-taipei-brown via-taipei-brown to-taipei-sage text-taipei-cream relative overflow-hidden">
+    // Fundo marrom-café: com o marrom claro de antes, o texto bege ficava com contraste 2,2:1 (agora 5,7:1)
+    <footer className="bg-taipei-espresso text-taipei-cream relative overflow-hidden border-t-4 border-taipei-red">
       {/* Decorative Elements */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-10 right-20 w-40 h-40 border border-white rounded-full" />
@@ -24,8 +26,8 @@ export default function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <Link href="/" className="font-serif text-2xl mb-4 text-white font-bold hover:text-taipei-cream transition-colors block">
-              Taipei Coffee House
+            <Link href="/" className="mb-5 inline-block hover:opacity-85 transition-opacity">
+              <BrandLogo variant="light" />
             </Link>
             <p className="text-sm text-taipei-beige leading-relaxed mb-4">
               Café cosmopolita em Cacupé, Florianópolis, com vista para o mar.

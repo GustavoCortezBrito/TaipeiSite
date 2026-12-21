@@ -28,7 +28,7 @@ export default function RestauranteEmCacupe() {
               priority
               quality={75}
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-taipei-brown/85 via-taipei-red/40 to-taipei-brown/85" />
+            <div className="absolute inset-0 hero-overlay" />
           </div>
 
           <div className="relative text-center px-4 z-20 text-white max-w-4xl">
@@ -55,7 +55,7 @@ export default function RestauranteEmCacupe() {
               Restaurante em Cacupé com Vista para o Mar
             </h2>
             <div className="w-24 h-1 bg-taipei-red mx-auto mb-10" />
-            <div className="space-y-6 text-lg md:text-xl text-taipei-brown leading-relaxed max-w-3xl mx-auto font-light">
+            <div className="space-y-6 text-lg md:text-xl text-taipei-ink leading-relaxed max-w-3xl mx-auto">
               <p>
                 Se você procura um autêntico restaurante em Cacupé, localizado no norte da ilha de Florianópolis, o Taipei Coffee
                 House é o cenário ideal para uma experiência gastronômica inesquecível à beira-mar. Nós unimos um brunch
@@ -120,13 +120,13 @@ export default function RestauranteEmCacupe() {
                   Onde Comer em Cacupé, Florianópolis
                 </h2>
                 <div className="w-20 h-1 bg-taipei-red" />
-                <p className="text-lg text-taipei-brown leading-relaxed font-light">
+                <p className="text-lg text-taipei-ink leading-relaxed">
                   O bairro de Cacupé é amplamente conhecido por sua tranquilidade bucólica, natureza preservada e uma vista deslumbrante 
                   para a Baía Norte de Florianópolis. Para quem busca onde comer em Cacupé com alta qualidade, sofisticação e atendimento acolhedor, 
                   o Taipei Coffee House se destaca como um restaurante contemporâneo que une técnicas modernas, sabores criativos e uma localização 
                   privilegiada de fácil acesso.
                 </p>
-                <p className="text-lg text-taipei-brown leading-relaxed font-light">
+                <p className="text-lg text-taipei-ink leading-relaxed">
                   Nossa cozinha combina pratos clássicos com um toque de influência asiática, como o nosso famoso Bao artesanal e pratos autorais 
                   que misturam a leveza do mar com o aroma marcante das especiarias orientais. Seja para um almoço executivo durante a semana, 
                   um café especial no meio da tarde ou um encontro romântico ao pôr do sol, o Taipei oferece a atmosfera perfeita para qualquer momento.
@@ -140,7 +140,7 @@ export default function RestauranteEmCacupe() {
                   </Link>
                   .
                 </p>
-                <p className="text-lg text-taipei-brown leading-relaxed font-light">
+                <p className="text-lg text-taipei-ink leading-relaxed">
                   A nossa proximidade com o mar permite que nossos clientes desfrutem de um ambiente fresco e arejado, ideal para relaxar enquanto 
                   saboreiam uma boa refeição acompanhada de nossa carta de bebidas, chás especiais e vinhos selecionados para harmonização.
                 </p>
@@ -165,7 +165,7 @@ export default function RestauranteEmCacupe() {
                   Brunch e Almoço em Cacupé
                 </h2>
                 <div className="w-20 h-1 bg-taipei-red" />
-                <p className="text-lg text-taipei-brown leading-relaxed font-light">
+                <p className="text-lg text-taipei-ink leading-relaxed">
                   Nosso{" "}
                   <Link href="/brunch" className="text-taipei-red font-medium underline underline-offset-2 hover:text-taipei-brown">
                     brunch em Florianópolis
@@ -174,14 +174,14 @@ export default function RestauranteEmCacupe() {
                   geleias caseiras, frutas da estação e, claro, nossos premiados cafés especiais. Cada elemento do brunch é planejado para trazer equilíbrio 
                   entre sabores doces e salgados com um toque oriental marcante.
                 </p>
-                <p className="text-lg text-taipei-brown leading-relaxed font-light">
+                <p className="text-lg text-taipei-ink leading-relaxed">
                   No almoço, o cardápio do Taipei se expande com opções de pratos principais individuais que valorizam peixes frescos da região, 
                   carnes grelhadas com molhos autorais e saladas refrescantes. Nossa proposta é oferecer uma alimentação equilibrada, leve e extremamente saborosa, 
                   perfeita para quem busca comer bem sem pressa durante a semana ou aos sábados e domingos.
                 </p>
 
                 <div className="space-y-4 pt-2">
-                  <p className="text-xl font-serif text-taipei-brown font-semibold">
+                  <p className="text-xl font-serif text-taipei-ink font-semibold">
                     O Taipei é ideal para quem procura:
                   </p>
                   <ul className="grid grid-cols-1 gap-3">
@@ -192,7 +192,7 @@ export default function RestauranteEmCacupe() {
                       "Espaço acolhedor e seguro para crianças e famílias",
                       "Ambiente externo pet friendly para curtir com seu pet"
                     ].map((item, index) => (
-                      <li key={index} className="flex items-center gap-3 text-taipei-brown text-lg font-light">
+                      <li key={index} className="flex items-center gap-3 text-taipei-ink text-lg">
                         <span className="text-taipei-red font-bold text-xl">✓</span>
                         {item}
                       </li>
@@ -228,7 +228,7 @@ export default function RestauranteEmCacupe() {
               Restaurante em Cacupé para Momentos Especiais
             </h2>
             <div className="w-24 h-1 bg-taipei-red mx-auto mb-10" />
-            <div className="space-y-6 text-lg md:text-xl text-taipei-brown leading-relaxed max-w-3xl mx-auto font-light">
+            <div className="space-y-6 text-lg md:text-xl text-taipei-ink leading-relaxed max-w-3xl mx-auto">
               <p>
                 Um dos maiores atrativos do nosso restaurante em Cacupé é o design arquitetônico que valoriza a integração com a natureza local. 
                 Os amplos janelões de vidro permitem que a luz natural inunde o salão interno, enquanto o deck de madeira externo coloca você em 
@@ -240,7 +240,7 @@ export default function RestauranteEmCacupe() {
                   Espaço Kids
                 </Link>{" "}
                 totalmente equipado e seguro, permitindo que os pais relaxem e aproveitem a refeição enquanto os filhos se divertem no playground. Além disso, somos orgulhosamente{" "}
-                <strong className="font-semibold text-taipei-brown">Pet Friendly</strong>, o que significa que seu animal de estimação é super bem-vindo em nosso deck externo para compartilhar esses momentos felizes com você.
+                <strong className="font-semibold text-taipei-ink">Pet Friendly</strong>, o que significa que seu animal de estimação é super bem-vindo em nosso deck externo para compartilhar esses momentos felizes com você.
               </p>
               <p>
                 Seja para celebrar aniversários, formaturas, mini-weddings ou para organizar{" "}

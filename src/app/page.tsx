@@ -34,7 +34,7 @@ export default function Home() {
               priority
               quality={75}
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-taipei-brown/80 via-taipei-red/60 to-taipei-brown/80" />
+            <div className="absolute inset-0 hero-overlay" />
           </div>
 
           {/* Animated Background Elements */}
@@ -100,9 +100,8 @@ export default function Home() {
               </Link>
               <Link
                 href="/espaco-eventos-florianopolis"
-                className="group border-2 border-white text-white hover:text-taipei-red px-8 py-4 rounded-full transition-all hover:shadow-2xl inline-flex items-center justify-center gap-2 relative overflow-hidden"
+                className="group border-2 border-white bg-taipei-espresso/70 text-white hover:bg-white hover:text-taipei-red px-8 py-4 rounded-full transition-colors duration-300 hover:shadow-2xl inline-flex items-center justify-center gap-2"
               >
-                <span className="absolute inset-0 bg-white translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 -z-10" />
                 <Calendar size={20} />
                 Explorar Nossos Eventos
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -128,7 +127,7 @@ export default function Home() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               {/* Text content - left side */}
-              <div className="lg:col-span-7 space-y-6 text-lg md:text-xl text-taipei-brown leading-relaxed">
+              <div className="lg:col-span-7 space-y-6 text-lg md:text-xl text-taipei-ink leading-relaxed">
                 <p>
                   Localizado em Cacupé, um dos bairros mais charmosos de Florianópolis, o Taipei Coffee House é muito mais
                   que um simples café ou restaurante. Somos um espaço de experiências, onde cada visita se transforma em
@@ -350,7 +349,7 @@ export default function Home() {
                     <item.icon className="text-taipei-red" size={32} />
                   </div>
                   <p className="text-2xl font-serif text-taipei-red mb-4 text-center font-bold">{item.title}</p>
-                  <p className="text-taipei-brown text-center leading-relaxed">
+                  <p className="text-taipei-ink text-center leading-relaxed">
                     {item.description}
                   </p>
                 </motion.div>
@@ -371,7 +370,7 @@ export default function Home() {
             >
               <h2 className="text-4xl md:text-5xl font-serif text-taipei-red mb-4">Viva a Experiência Taipei</h2>
               <div className="w-24 h-1 bg-taipei-red mx-auto mb-6" />
-              <p className="text-lg md:text-xl text-taipei-brown max-w-2xl mx-auto font-light leading-relaxed">
+              <p className="text-lg md:text-xl text-taipei-ink max-w-2xl mx-auto leading-relaxed">
                 Cada canto da nossa casa e cada detalhe do nosso menu foram planejados para proporcionar momentos memoráveis de contemplação e sabor.
               </p>
             </motion.div>
@@ -440,7 +439,7 @@ export default function Home() {
                     <p className="text-2xl md:text-3xl font-serif text-white mb-2 leading-tight font-bold">
                       {item.title}
                     </p>
-                    <p className="text-taipei-cream text-sm md:text-base mb-6 font-light max-w-xl opacity-90 leading-relaxed">
+                    <p className="text-taipei-cream text-sm md:text-base mb-6 max-w-xl opacity-90 leading-relaxed">
                       {item.desc}
                     </p>
 
@@ -590,9 +589,8 @@ export default function Home() {
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Link
                   href="/sobre-o-taipei"
-                  className="group border-2 border-white text-white px-10 py-4 rounded-full hover:bg-white hover:text-taipei-red transition-all hover:shadow-2xl inline-flex items-center gap-2 font-semibold relative overflow-hidden"
+                  className="group border-2 border-white text-white px-10 py-4 rounded-full hover:bg-white hover:text-taipei-red transition-all hover:shadow-2xl inline-flex items-center gap-2 font-semibold"
                 >
-                  <span className="absolute inset-0 bg-white translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 -z-10" />
                   Conhecer Nossa História Completa
                   <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                 </Link>

@@ -39,7 +39,7 @@ export default function SocialShare({
 
   return (
     <div className="flex items-center gap-3">
-      <span className="text-base text-taipei-brown font-semibold">Compartilhar:</span>
+      <span className="text-base text-taipei-ink font-semibold">Compartilhar:</span>
       <div className="flex gap-2">
         <motion.a
           href={shareLinks.facebook}

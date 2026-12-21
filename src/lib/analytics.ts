@@ -8,6 +8,7 @@
 // Tipos de eventos customizados
 export type EventName =
   | 'click_whatsapp'
+  | 'open_whatsapp_chat'
   | 'click_reserva'
   | 'click_como_chegar'
   | 'click_ligar'

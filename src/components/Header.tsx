@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, Calendar, Users, Heart } from "lucide-react";
 import TrackingLink from "@/components/TrackingLink";
+import BrandLogo from "@/components/BrandLogo";
 import { trackMenuClick } from "@/lib/analytics";
 
 const eventosDropdown = [
@@ -66,17 +67,11 @@ export default function Header() {
         <div className="flex items-center justify-between">
           <Link href="/" className="group">
             <motion.div
-              className="text-2xl font-serif text-taipei-red font-bold hover:opacity-80 transition-opacity"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              className="hover:opacity-85 transition-opacity"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
-              Taipei Coffee House
-              <motion.div
-                className="h-0.5 bg-taipei-red mt-1"
-                initial={{ width: 0 }}
-                whileHover={{ width: "100%" }}
-                transition={{ duration: 0.3 }}
-              />
+              <BrandLogo />
             </motion.div>
           </Link>
 

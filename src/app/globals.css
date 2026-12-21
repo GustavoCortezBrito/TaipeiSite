@@ -22,4 +22,20 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif;
   }
+
+  /* A Marcellus (títulos) só tem um peso: sem isto o navegador cria um negrito falso, que deforma as letras */
+  h1, h2, h3, h4, h5, h6, .font-serif {
+    font-synthesis-weight: none;
+  }
+
+}
+
+@layer components {
+  /* Filtro das fotos de topo: marrom-café da marca, mais escuro embaixo, com um toque do vermelho no canto.
+     Substitui os filtros rosados de cada página, que lavavam as fotos. */
+  .hero-overlay {
+    background:
+      linear-gradient(180deg, rgb(74 56 50 / 0.55) 0%, rgb(74 56 50 / 0.5) 50%, rgb(74 56 50 / 0.8) 100%),
+      linear-gradient(135deg, rgb(168 69 68 / 0.3) 0%, rgb(168 69 68 / 0) 55%);
+  }
 }

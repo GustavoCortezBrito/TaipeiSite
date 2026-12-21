@@ -42,7 +42,7 @@ export default function CafeteriaComEspacoKids() {
               priority
               quality={75}
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-taipei-red/55 via-taipei-brown/40 to-taipei-brown/60" />
+            <div className="absolute inset-0 hero-overlay" />
           </div>
           <div className="relative text-center px-4 z-10 text-white">
             <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
@@ -64,15 +64,15 @@ export default function CafeteriaComEspacoKids() {
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
               <h2 className="text-4xl md:text-5xl font-serif text-taipei-red mb-6">Um Lugar para Toda a Família</h2>
               <div className="w-24 h-1 bg-taipei-red mx-auto mb-8" />
-              <p className="text-xl text-taipei-brown leading-relaxed mb-4">
+              <p className="text-xl text-taipei-ink leading-relaxed mb-4">
                 No Taipei Coffee House, acreditamos que bons momentos à mesa devem poder ser vividos por todos
                 — inclusive por quem chega acompanhado de crianças.
               </p>
-              <p className="text-xl text-taipei-brown leading-relaxed mb-4">
+              <p className="text-xl text-taipei-ink leading-relaxed mb-4">
                 Por isso criamos um espaço acolhedor em Cacupé, Florianópolis, onde café especial, gastronomia
                 e natureza convivem em harmonia.
               </p>
-              <p className="text-xl text-taipei-brown leading-relaxed">
+              <p className="text-xl text-taipei-ink leading-relaxed">
                 Aqui, pais podem relaxar enquanto as crianças exploram o ambiente com liberdade e segurança.
                 Mais do que uma cafeteria, o Taipei é um espaço gastronômico pensado para encontros, pausas
                 e experiências memoráveis.
@@ -109,13 +109,13 @@ export default function CafeteriaComEspacoKids() {
               >
                 <h2 className="text-3xl md:text-4xl font-serif text-taipei-red mb-6">Um lugar pensado para famílias</h2>
                 <div className="w-16 h-1 bg-taipei-red mb-6" />
-                <p className="text-taipei-brown leading-relaxed mb-4">
+                <p className="text-taipei-ink leading-relaxed mb-4">
                   Encontrar um café ou restaurante com espaço kids em Florianópolis nem sempre é fácil.
                   Muitos lugares são pensados apenas para adultos. No Taipei, acreditamos que momentos
                   em família merecem um ambiente onde todos se sintam bem-vindos.
                 </p>
-                <p className="text-taipei-brown font-medium mb-3">Nosso espaço oferece:</p>
-                <ul className="space-y-2 text-taipei-brown">
+                <p className="text-taipei-ink font-medium mb-3">Nosso espaço oferece:</p>
+                <ul className="space-y-2 text-taipei-ink">
                   {["Ambiente amplo e confortável", "Área externa integrada à natureza", "Espaço onde crianças podem circular com tranquilidade", "Mesas ideais para famílias e grupos", "Atmosfera tranquila para aproveitar sem pressa"].map((item, i) => (
                     <li key={i} className="flex items-center gap-2">
                       <span className="w-2 h-2 bg-taipei-red rounded-full flex-shrink-0" />
@@ -123,7 +123,7 @@ export default function CafeteriaComEspacoKids() {
                     </li>
                   ))}
                 </ul>
-                <p className="text-taipei-brown leading-relaxed mt-4">
+                <p className="text-taipei-ink leading-relaxed mt-4">
                   Enquanto os pequenos se divertem, os adultos podem aproveitar o café com calma e conferir nossas opções infantis no{" "}
                   <Link
                     href="/menu"
@@ -154,14 +154,14 @@ export default function CafeteriaComEspacoKids() {
                   <h2 className="text-3xl md:text-4xl font-serif text-taipei-red">Café Pet Friendly em Florianópolis</h2>
                 </div>
                 <div className="w-16 h-1 bg-taipei-red mb-6" />
-                <p className="text-taipei-brown leading-relaxed mb-4">
+                <p className="text-taipei-ink leading-relaxed mb-4">
                   Sabemos que muitos momentos especiais incluem também os companheiros de quatro patas.
                 </p>
-                <p className="text-taipei-brown leading-relaxed mb-4">
+                <p className="text-taipei-ink leading-relaxed mb-4">
                   Por isso, o Taipei Coffee House é pet friendly em suas áreas externas.
                   Assim, é possível aproveitar o espaço com:
                 </p>
-                <ul className="space-y-2 text-taipei-brown mb-4">
+                <ul className="space-y-2 text-taipei-ink mb-4">
                   {["Crianças", "Amigos", "Família", "E também com seu pet"].map((item, i) => (
                     <li key={i} className="flex items-center gap-2">
                       <span className="w-2 h-2 bg-taipei-red rounded-full flex-shrink-0" />
@@ -169,7 +169,7 @@ export default function CafeteriaComEspacoKids() {
                     </li>
                   ))}
                 </ul>
-                <p className="text-taipei-brown leading-relaxed">
+                <p className="text-taipei-ink leading-relaxed">
                   O resultado é um ambiente vivo, acolhedor e cheio de encontros.
                 </p>
               </motion.div>
@@ -214,7 +214,7 @@ export default function CafeteriaComEspacoKids() {
                     <f.icon className="text-white" size={28} />
                   </div>
                   <h3 className="font-serif text-taipei-red text-lg mb-2">{f.title}</h3>
-                  <p className="text-taipei-brown text-sm">{f.description}</p>
+                  <p className="text-taipei-ink text-sm">{f.description}</p>
                 </motion.div>
               ))}
             </div>

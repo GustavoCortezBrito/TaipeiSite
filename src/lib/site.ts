@@ -6,6 +6,9 @@
 export const SITE_URL = "https://www.taipeicoffeehouse.com.br";
 export const GA_TRACKING_ID = "G-6CJ4J83H41";
 export const META_PIXEL_ID = "1004217395784376";
+// Microsoft Clarity (mapas de calor e gravações anônimas). Vazio = desligado. Quando o projeto for
+// criado em clarity.microsoft.com, cole aqui o ID do projeto (não é segredo, aparece no próprio script).
+export const CLARITY_PROJECT_ID = "";
 
 export const business = {
   name: "Taipei Coffee House",

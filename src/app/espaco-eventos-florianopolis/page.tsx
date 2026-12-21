@@ -77,7 +77,7 @@ export default function EspacoEventos() {
               priority
               quality={75}
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-taipei-red/80 via-taipei-brown/70 to-taipei-red/80" />
+            <div className="absolute inset-0 hero-overlay" />
           </div>
 
           <motion.div
@@ -212,7 +212,7 @@ export default function EspacoEventos() {
                     <feature.icon className="text-taipei-red" size={36} />
                   </div>
                   <h3 className="text-xl font-serif text-taipei-red mb-3">{feature.title}</h3>
-                  <p className="text-taipei-brown">{feature.description}</p>
+                  <p className="text-taipei-ink">{feature.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -246,7 +246,7 @@ export default function EspacoEventos() {
                   </div>
                   <div>
                     <h3 className="text-2xl font-serif text-taipei-red mb-2">{item.title}</h3>
-                    <p className="text-taipei-brown text-lg">{item.description}</p>
+                    <p className="text-taipei-ink text-lg">{item.description}</p>
                   </div>
                 </motion.div>
               ))}

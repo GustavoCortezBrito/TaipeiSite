@@ -68,7 +68,7 @@ export default function SobreOTaipei() {
               priority
               quality={75}
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-taipei-brown/80 via-taipei-red/60 to-taipei-brown/80" />
+            <div className="absolute inset-0 hero-overlay" />
           </div>
 
           {/* Animated blobs */}
@@ -125,19 +125,19 @@ export default function SobreOTaipei() {
                 A História do Taipei Coffee House
               </h2>
               <div className="w-24 h-1 bg-taipei-red mx-auto mb-8" />
-              <p className="text-lg md:text-xl text-taipei-brown leading-relaxed mb-4 font-light">
+              <p className="text-lg md:text-xl text-taipei-ink leading-relaxed mb-4">
                 O Taipei Coffee House é um restaurante com vista para o mar localizado no bairro de Cacupé, no norte
                 da ilha de Florianópolis. Mais do que um espaço gastronômico convencional, o Taipei nasceu do encontro
                 entre duas culturas distantes geograficamente, mas muito próximas no afeto: a profunda tradição taiwanesa e 
                 a calorosa hospitalidade brasileira. É um refúgio acolhedor onde a pressa é deixada do lado de fora.
               </p>
-              <p className="text-lg md:text-xl text-taipei-brown leading-relaxed mb-4 font-light">
+              <p className="text-lg md:text-xl text-taipei-ink leading-relaxed mb-4">
                 Fundado por Daiane Shuai, nascida em Taipei, Taiwan, o restaurante carrega em sua essência
                 o cuidado oriental com a harmonia, o respeito aos ciclos da natureza e o desejo de transformar cada refeição
                 em um momento memorável de conexão. A fundadora trouxe consigo as receitas e as memórias da sua família taiwanesa, 
                 dando vida a um cardápio autoral de fusão único em Santa Catarina.
               </p>
-              <p className="text-lg md:text-xl text-taipei-brown leading-relaxed font-light">
+              <p className="text-lg md:text-xl text-taipei-ink leading-relaxed">
                 Nossa casa foi desenhada para integrar a deslumbrante vista para a baía de Cacupé com um design minimalista, 
                 aconchegante e repleto de luz natural. Aqui, você pode desfrutar de um brunch completo aos finais de semana, 
                 um almoço com pratos sofisticados durante o dia, ou planejar celebrações inesquecíveis no nosso espaço para eventos.
@@ -188,7 +188,7 @@ export default function SobreOTaipei() {
                 <h3 className="text-2xl md:text-3xl font-serif text-taipei-red mb-5 pl-4">{s.title}</h3>
                 <div className="space-y-3 pl-4">
                   {s.paragraphs.map((p, j) => (
-                    <p key={j} className="text-taipei-brown leading-relaxed text-lg font-light">{p}</p>
+                    <p key={j} className="text-taipei-ink leading-relaxed text-lg">{p}</p>
                   ))}
                 </div>
               </motion.div>

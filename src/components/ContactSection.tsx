@@ -59,15 +59,15 @@ function ContactForm() {
       >
         <CheckCircle className="text-taipei-red" size={56} />
         <p className="text-2xl font-serif text-taipei-red">Mensagem enviada!</p>
-        <p className="text-taipei-brown">Você será redirecionado para o WhatsApp em instantes.</p>
+        <p className="text-taipei-ink">Você será redirecionado para o WhatsApp em instantes.</p>
       </motion.div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} onFocus={onFormStart} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <form onSubmit={handleSubmit} onFocus={onFormStart} data-clarity-mask="True" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div className="flex flex-col gap-1">
-        <label htmlFor="cs-name" className="text-sm font-medium text-taipei-brown">
+        <label htmlFor="cs-name" className="text-sm font-medium text-taipei-ink">
           Nome <span className="text-taipei-red">*</span>
         </label>
         <input
@@ -78,12 +78,12 @@ function ContactForm() {
           value={form.name}
           onChange={handleChange}
           placeholder="Seu nome"
-          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-brown placeholder-taipei-beige/70 focus:outline-none focus:border-taipei-red transition-colors bg-white"
+          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-ink placeholder-taipei-beige/70 focus:outline-none focus:border-taipei-red transition-colors bg-white"
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="cs-email" className="text-sm font-medium text-taipei-brown">
+        <label htmlFor="cs-email" className="text-sm font-medium text-taipei-ink">
           E-mail <span className="text-taipei-red">*</span>
         </label>
         <input
@@ -94,12 +94,12 @@ function ContactForm() {
           value={form.email}
           onChange={handleChange}
           placeholder="seu@email.com"
-          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-brown placeholder-taipei-beige/70 focus:outline-none focus:border-taipei-red transition-colors bg-white"
+          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-ink placeholder-taipei-beige/70 focus:outline-none focus:border-taipei-red transition-colors bg-white"
         />
       </div>
 
       <div className="flex flex-col gap-1 sm:col-span-2">
-        <label htmlFor="cs-phone" className="text-sm font-medium text-taipei-brown">
+        <label htmlFor="cs-phone" className="text-sm font-medium text-taipei-ink">
           Telefone / WhatsApp
         </label>
         <input
@@ -109,12 +109,12 @@ function ContactForm() {
           value={form.phone}
           onChange={handleChange}
           placeholder="(48) 99999-9999"
-          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-brown placeholder-taipei-beige/70 focus:outline-none focus:border-taipei-red transition-colors bg-white"
+          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-ink placeholder-taipei-beige/70 focus:outline-none focus:border-taipei-red transition-colors bg-white"
         />
       </div>
 
       <div className="flex flex-col gap-1 sm:col-span-2">
-        <label htmlFor="cs-message" className="text-sm font-medium text-taipei-brown">
+        <label htmlFor="cs-message" className="text-sm font-medium text-taipei-ink">
           Mensagem <span className="text-taipei-red">*</span>
         </label>
         <textarea
@@ -125,7 +125,7 @@ function ContactForm() {
           value={form.message}
           onChange={handleChange}
           placeholder="Escreva sua dúvida, reserva ou mensagem..."
-          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-brown placeholder-taipei-beige/70 focus:outline-none focus:border-taipei-red transition-colors bg-white resize-none"
+          className="border border-taipei-beige rounded-xl px-4 py-3 text-taipei-ink placeholder-taipei-beige/70 focus:outline-none focus:border-taipei-red transition-colors bg-white resize-none"
         />
       </div>
 
@@ -157,14 +157,14 @@ function LocationCard() {
           <MapPin size={20} className="text-taipei-red" />
           <p className="text-taipei-red font-serif text-xl font-semibold">Localização</p>
         </div>
-        <div className="text-taipei-brown text-sm space-y-1 leading-relaxed">
+        <div className="text-taipei-ink text-sm space-y-1 leading-relaxed">
           <p>Estrada Haroldo Soares Glavan, 3010</p>
           <p>Cacupé, Florianópolis - SC</p>
           <p>CEP 88050-005</p>
         </div>
 
         {/* Info row */}
-        <div className="mt-5 grid grid-cols-3 gap-3 text-xs text-taipei-brown">
+        <div className="mt-5 grid grid-cols-3 gap-3 text-xs text-taipei-ink">
           <TrackingLink
             href="tel:+5548985008964"
             trackingType="ligar"
@@ -222,7 +222,7 @@ function LocationCard() {
           ctaName="directions_contact_section"
           clickLocation="Contact Section"
           target="_blank"
-          className="flex items-center justify-center gap-2 bg-taipei-cream hover:bg-taipei-beige/50 text-taipei-brown font-semibold py-3 rounded-xl transition-colors border border-taipei-beige"
+          className="flex items-center justify-center gap-2 bg-taipei-cream hover:bg-taipei-beige/50 text-taipei-ink font-semibold py-3 rounded-xl transition-colors border border-taipei-beige"
         >
           <Navigation size={18} />
           Rotas de Como Chegar
@@ -248,7 +248,7 @@ export default function ContactSection() {
             Fale Conosco
           </h2>
           <div className="w-24 h-1 bg-taipei-red mx-auto mb-4" />
-          <p className="text-taipei-brown text-lg">
+          <p className="text-taipei-ink text-lg">
             Reservas durante a semana (grupos acima de 6 pessoas), eventos ou dúvidas — estamos aqui para ajudar.
           </p>
           <p className="text-taipei-red text-sm font-medium mt-2">

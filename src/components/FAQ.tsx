@@ -125,7 +125,7 @@ export default function FAQ() {
             Perguntas Frequentes
           </h2>
           <div className="w-24 h-1 bg-taipei-red mx-auto mb-6" />
-          <p className="text-lg text-taipei-brown">
+          <p className="text-lg text-taipei-ink">
             Tire suas dúvidas sobre o Taipei Coffee House
           </p>
         </motion.div>
@@ -146,7 +146,7 @@ export default function FAQ() {
                   onClick={() => toggleQuestion(index)}
                   className="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-taipei-cream/30 transition-colors"
                 >
-                  <span className="text-lg font-medium text-taipei-brown pr-4">
+                  <span className="text-lg font-medium text-taipei-ink pr-4">
                     {item.question}
                   </span>
                   <motion.div
@@ -160,7 +160,7 @@ export default function FAQ() {
 
                 <div
                   hidden={!isExpanded}
-                  className={isExpanded ? "px-6 pb-5 text-taipei-brown leading-relaxed" : "hidden"}
+                  className={isExpanded ? "px-6 pb-5 text-taipei-ink leading-relaxed" : "hidden"}
                 >
                   {item.answer}
                 </div>
