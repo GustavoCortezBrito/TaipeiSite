@@ -1,6 +1,6 @@
 # Registro de trabalho — SEO, medição, remarketing e IA (dezembro/2026)
 
-Período: 11 a 21/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 14, deploy automático na Vercel a cada push no `main`).
+Período: 11 a 22/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 14, deploy automático na Vercel a cada push no `main`).
 
 ## Commits
 
@@ -21,6 +21,9 @@ Período: 11 a 21/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 | `c878979` | 21/12 | Identidade visual (fontes, logo, fotos de topo, contraste), aviso de cookies genérico, Microsoft Clarity pronto e correções no WhatsApp flutuante e no bloco do Instagram |
 | `316af26` | 21/12 | Atualização do registro com visual, cookies, medição e commits de 20/12 |
 | `dc6d32b` | 21/12 | Feed Instagram 3:4 com 8 posts reais, avatares da marca, otimização de imagens (`sharp`, 43 MB → 3,2 MB), formulários/Resend (DNS no Registro.br + remetente próprio + escape HTML), mapa real de Cacupé, fim da rolagem lateral no celular, aviso de fim de ano e animação Ken Burns na hero |
+| `c6f0b62` | 21/12 | Atualização do registro com Instagram, imagens, formulários/Resend, fim de ano e hero |
+| `dfb2cd3` | 21/12 | Registro do domínio `taipeicoffeehouse.com.br` verificado no Resend |
+| `e08ce47` | 22/12 | Revisão de SEO (cartão do X e `og:site_name` por página, coordenadas do Maps, cabeçalhos de segurança, `/en` com um salto, página 404) e do visual (topo das páginas internas, divisor com a lanterna, cartões, home e avaliações) |
 
 ## 1. SEO técnico
 
@@ -97,11 +100,25 @@ Período: 11 a 21/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 - **Animação na hero:** movimento cinematográfico sutil (Ken Burns em CSS puro, `.hero-ken-burns`) sobre a foto real da home, respeitando `prefers-reduced-motion` e sem adicionar peso de vídeo.
 - **Verificação:** `npx tsc --noEmit`, `npm run lint`, `npm run build`, `npm run seo:auditar` (10 páginas, 0 erro, 0 aviso) e 38 testes automatizados no Chrome (eventos, cookies, WhatsApp, formulários) aprovados.
 
+## 9. Revisão de SEO e visual (22/12/2026)
+
+- **Diagnóstico:** Search Console com 9 páginas indexadas, Core Web Vitals bons no celular e os 5 endereços em 404 já redirecionando (validação em andamento desde 20/12). Em 3 meses: 363 cliques, 13,9 mil impressões, CTR de 2,6% e posição média 8,4, com CTR baixo em `/brunch` (0,6% em 2.640 impressões), `/restaurante-em-cacupe` (0,3%) e `/sobre-o-taipei` (0,1%). Bing Webmaster sem erros no Site Scan (só o aviso de poucos backlinks de qualidade); GA4 sem visitas em página 404. Novos crawls: Semrush com saúde 98% e 0 erro (os 10 "links externos quebrados" são o `wa.me` respondendo 429 a robôs) e Ahrefs com saúde 100, AI Discoverability 100 e 0 erro. O Screaming Frog rastreou o site publicado e apontou os problemas corrigidos abaixo. O Seobility não rodou (exige login e as verificações grátis do dia tinham acabado).
+- **Metadados:** `paginaMetadata` (`src/lib/seo.ts`) nos `layout.tsx` das páginas internas, cada uma com cartão do X (título, descrição e imagem) e `og:site_name` próprios: antes as 10 páginas tinham o mesmo cartão do X, porque as internas herdavam o da home. Título da home com 60 caracteres (antes 61), H1 do "Sobre" sem "|" e imagem de compartilhamento do "Sobre" em 1200×630 (antes 960×504).
+- **Localização:** coordenadas do pino oficial do Maps (`business.geo` em `src/lib/site.ts`; as antigas ficavam a cerca de 6 km), usadas no `geo` do JSON-LD e nas meta tags `geo.position`/`ICBM`. Links de mapa apontando para a ficha oficial (`maps?cid=`) e de rota para o Google Maps (antes `maps.google.com/?q`, que não respondia a robôs).
+- **Servidor:** cabeçalhos `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` e `Content-Security-Policy` (`frame-ancestors`, `base-uri`, `object-src`, `upgrade-insecure-requests`) em todas as respostas. Redirecionamentos `/en/...` gerados a partir da lista de endereços antigos em `next.config.mjs`, indo ao destino final em um salto (antes, `/en/<endereço antigo>` fazia 2).
+- **Página 404:** `src/app/not-found.tsx` em português, com cabeçalho, rodapé e atalhos para as páginas principais; responde 404 com `noindex`.
+- **Visual:** topo das 8 páginas internas com o texto sobre o creme e a foto emoldurada ao lado (`src/components/PageHero.tsx`, com trilha "Início / página" igual ao `BreadcrumbList`); divisor com a lanterna do logo (`src/components/Ornamento.tsx`) no lugar das 30 barras vermelhas; cartões padronizados (`.cartao` e `.selo-icone` em `src/app/globals.css`); home com etiquetas no topo, mosaico de fotos no "Sobre", bloco "Visite-nos" refeito e avaliações em carrossel no celular, sem o "Há 2 horas" e o "NOVO" fixos desde maio; cabeçalho marcando a página atual; rodapé com o horário; foto do brunch sem o quadrado branco que vinha gravado nela; fotos repetidas trocadas no brunch e no kids; menos espaço entre seções no celular (home de 14.512 para 12.181 px de altura).
+- **Performance:** widget do WhatsApp carregado depois da página (`next/dynamic`), o que reduziu o JavaScript inicial da home de 391 para 161 kB e o do menu de 389 para 158 kB. Lighthouse local no celular: home de 77–79 para 85–86 e menu igual (79–81); acessibilidade, boas práticas e SEO 100.
+- **Verificação:** `npm run build` numa cópia separada da pasta (o build dentro do projeto quebra o `next dev` aberto, que usa a mesma `.next`), `npm run seo:auditar` (10 páginas, 0 erro, 0 aviso) e 50 testes automatizados no Chrome (eventos, comportamento e botões novos) aprovados.
+- **Formulários:** a chave `RESEND_API_KEY` já está cadastrada na Vercel; o envio real não foi testado.
+- **Publicação:** commit `e08ce47` no ar cerca de 70 s depois do push. No site publicado: 10 páginas com status 200, `og:site_name` presente e títulos do cartão do X diferentes nas 10, coordenadas novas no JSON-LD, os 4 cabeçalhos de segurança, 9 endereços antigos testados com um único redirecionamento 308, página 404 em português com `noindex` e `npm run seo:auditar` com 10 páginas, 0 erro e 0 aviso.
+- **IndexNow:** `npm run seo:indexnow` enviou as 10 URLs do sitemap (resposta HTTP 200). O Google não usa o IndexNow: ele encontra as mudanças no rastreio normal e pelas datas do `sitemap.xml`.
+
 ## Pendências
 
 | Item | Quem |
 |---|---|
-| Resend e Vercel: criar chave `Sending access` (só para `taipeicoffeehouse.com.br`) no Resend e cadastrar `RESEND_API_KEY` na Vercel (Production) — domínio já verificado | Gustavo |
+| Confirmar a capacidade do espaço para eventos: `/espaco-eventos-florianopolis` diz "20 a 100 pessoas" e `/service-page/eventos-corporativos-em-florianopolis` diz "Até 200 pessoas" | Taipei |
 | Perfil da Empresa no Google: atualizar URL do site para `https://www.taipeicoffeehouse.com.br/`, ajustar categoria principal ("Cafeteria" ou "Restaurante de brunch") + secundárias, retomar postagens semanais e responder avaliações citando brunch e kids | Taipei |
 | Confirmar se o trecho "jantar com atmosfera intimista" em `/sobre-o-taipei` permanece ou muda para "fins de tarde ao pôr do sol" | Taipei |
 | Confirmar a pontuação dos cafés: `/sobre-o-taipei` diz "exclusivamente" grãos acima de 85 pontos, mas o `/menu` tem o Taipei Especial de 82–83 pontos | Taipei |
@@ -113,6 +130,7 @@ Período: 11 a 21/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 | Decisão sobre consentimento do Pixel (manter como está ou pedir aceite antes) | Taipei |
 | GA4: marcar `form_submit_eventos` e `form_submit_reserva` como eventos principais e desmarcar `purchase`, que nunca recebe dados (exige permissão de Editor na propriedade; WhatsApp, reserva, "como chegar" e Instagram já são principais) | Taipei |
 | Google Ads: importar os eventos principais do GA4 como conversões | Gustavo |
-| Pós-deploy: disparar novo crawl no Ahrefs e no Semrush; conferir em alguns dias se `/politica-de-privacidade` foi indexada (senão, solicitar indexação) e o resultado da validação dos 404 | Gustavo |
+| Conferir em alguns dias se `/politica-de-privacidade` foi indexada (senão, solicitar indexação) e o resultado da validação dos 404 | Gustavo |
+| Rodar o Seobility (exige login) e repetir o Screaming Frog no site novo (ele não roda com 3,45 GB livres no disco C:) | Gustavo |
 | Pedir cadastro/atualização nos guias listados na seção 5 | Gustavo |
 | Colar as diretrizes no criador de agentes do ChatGPT quando for liberado | Gustavo |
