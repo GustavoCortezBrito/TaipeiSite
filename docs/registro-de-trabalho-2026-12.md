@@ -24,6 +24,7 @@ Período: 11 a 22/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 | `c6f0b62` | 21/12 | Atualização do registro com Instagram, imagens, formulários/Resend, fim de ano e hero |
 | `dfb2cd3` | 21/12 | Registro do domínio `taipeicoffeehouse.com.br` verificado no Resend |
 | `e08ce47` | 22/12 | Revisão de SEO (cartão do X e `og:site_name` por página, coordenadas do Maps, cabeçalhos de segurança, `/en` com um salto, página 404) e do visual (topo das páginas internas, divisor com a lanterna, cartões, home e avaliações) |
+| `9c4cb9b` | 22/12 | Registro da revisão de SEO e visual, da publicação e do IndexNow |
 
 ## 1. SEO técnico
 
@@ -113,12 +114,16 @@ Período: 11 a 22/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 - **Formulários:** a chave `RESEND_API_KEY` já está cadastrada na Vercel; o envio real não foi testado.
 - **Publicação:** commit `e08ce47` no ar cerca de 70 s depois do push. No site publicado: 10 páginas com status 200, `og:site_name` presente e títulos do cartão do X diferentes nas 10, coordenadas novas no JSON-LD, os 4 cabeçalhos de segurança, 9 endereços antigos testados com um único redirecionamento 308, página 404 em português com `noindex` e `npm run seo:auditar` com 10 páginas, 0 erro e 0 aviso.
 - **IndexNow:** `npm run seo:indexnow` enviou as 10 URLs do sitemap (resposta HTTP 200). O Google não usa o IndexNow: ele encontra as mudanças no rastreio normal e pelas datas do `sitemap.xml`.
+- **Search Console:** indexação solicitada para `/`, `/brunch`, `/menu` e `/politica-de-privacidade` (fila de rastreio prioritário). A política passou de "o Google não reconhece o URL" para "Detetada – atualmente não indexada": o Google já a encontrou pelo `sitemap.xml` e pelo link no `/menu`.
+- **Seobility (SEO Checker grátis, 3 checagens por dia):** home 91%, `/brunch` 85% e `/menu` 77%. Avisos que se repetem e não pedem correção: domínio longo, lanternas decorativas do logo com `alt=""` (o nome está escrito ao lado), mesmo texto de link no menu e no rodapé e falta de links de outros sites (o item "crítico"). O `/brunch` tem 398 palavras visíveis, e a ferramenta recomenda cerca de 800; crescer depende de conteúdo real do Taipei. No `/menu` ela lê só a categoria aberta (302 palavras), embora o HTML tenha cerca de 1.600 palavras e as 17 categorias.
+- **Screaming Frog:** passou para o modo memória (`storage.mode=MEMORY` no `spider.config`), porque o modo banco de dados não abre com menos de 4 GB livres no disco. Rastreio do site publicado: 91 URLs, as 75 internas com status 200 e nenhum erro 4xx ou 5xx. Em relação ao rastreio da manhã, saíram 7 tipos de problema (189 ocorrências): os 4 cabeçalhos de segurança, título e descrição repetidos do cartão do X e título da home acima de 60 caracteres. Sobram avisos que não são erro: imagens "acima de 100 kB" (ele baixa a versão de 1.920 px em JPEG; o celular recebe AVIF menor), "sem atributo de tamanho" (`fill` do `next/image`), imagens sem `title`, lanternas com `alt=""`, vários H2 por página, legibilidade (fórmula feita para inglês) e 3 páginas com mais de 10 links externos (WhatsApp, Instagram e mapa).
 
 ## Pendências
 
 | Item | Quem |
 |---|---|
-| Confirmar a capacidade do espaço para eventos: `/espaco-eventos-florianopolis` diz "20 a 100 pessoas" e `/service-page/eventos-corporativos-em-florianopolis` diz "Até 200 pessoas" | Taipei |
+| Confirmar a capacidade do espaço para eventos: `/espaco-eventos-florianopolis` diz "20 a 100 pessoas" e `/service-page/eventos-corporativos-em-florianopolis` diz "Até 200 pessoas". A informação não aparece nos PDFs do projeto nem no Instagram | Taipei |
+| Confirmar o horário do brunch: o site usa 10h–13h (story oficial, 21/12/2026), mas um post de 17/09/2025 (`public/imagens site/brunch_taipei_cacupe_florianopolis.pdf`) dizia 10h30–12h30 | Taipei |
 | Perfil da Empresa no Google: atualizar URL do site para `https://www.taipeicoffeehouse.com.br/`, ajustar categoria principal ("Cafeteria" ou "Restaurante de brunch") + secundárias, retomar postagens semanais e responder avaliações citando brunch e kids | Taipei |
 | Confirmar se o trecho "jantar com atmosfera intimista" em `/sobre-o-taipei` permanece ou muda para "fins de tarde ao pôr do sol" | Taipei |
 | Confirmar a pontuação dos cafés: `/sobre-o-taipei` diz "exclusivamente" grãos acima de 85 pontos, mas o `/menu` tem o Taipei Especial de 82–83 pontos | Taipei |
@@ -130,7 +135,6 @@ Período: 11 a 22/12/2026. Site: https://www.taipeicoffeehouse.com.br (Next.js 1
 | Decisão sobre consentimento do Pixel (manter como está ou pedir aceite antes) | Taipei |
 | GA4: marcar `form_submit_eventos` e `form_submit_reserva` como eventos principais e desmarcar `purchase`, que nunca recebe dados (exige permissão de Editor na propriedade; WhatsApp, reserva, "como chegar" e Instagram já são principais) | Taipei |
 | Google Ads: importar os eventos principais do GA4 como conversões | Gustavo |
-| Conferir em alguns dias se `/politica-de-privacidade` foi indexada (senão, solicitar indexação) e o resultado da validação dos 404 | Gustavo |
-| Rodar o Seobility (exige login) e repetir o Screaming Frog no site novo (ele não roda com 3,45 GB livres no disco C:) | Gustavo |
+| Conferir em alguns dias a indexação de `/`, `/brunch`, `/menu` e `/politica-de-privacidade` (pedida em 22/12) e o resultado da validação dos 404 | Gustavo |
 | Pedir cadastro/atualização nos guias listados na seção 5 | Gustavo |
 | Colar as diretrizes no criador de agentes do ChatGPT quando for liberado | Gustavo |
