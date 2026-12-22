@@ -6,6 +6,8 @@ import ContactSection from "@/components/ContactSection";
 import TrackingLink from "@/components/TrackingLink";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Ornamento from "@/components/Ornamento";
+import PageHero from "@/components/PageHero";
 
 const sections = [
   {
@@ -57,61 +59,17 @@ export default function SobreOTaipei() {
       <main className="min-h-screen">
 
         {/* Hero */}
-        <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/images/sobre/historia.jpg"
-              alt="Taipei Coffee House - Nossa História e Cultura Taiwanesa"
-              fill
-              sizes="100vw"
-              className="object-cover object-[center_70%]"
-              priority
-              quality={75}
-            />
-            <div className="absolute inset-0 hero-overlay" />
-          </div>
-
-          {/* Animated blobs */}
-          <motion.div
-            className="absolute inset-0 z-10 opacity-20 pointer-events-none"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.2 }}
-            transition={{ duration: 2 }}
-          >
-            <div className="absolute top-20 left-10 w-72 h-72 bg-taipei-cream rounded-full blur-3xl" />
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-taipei-red rounded-full blur-3xl" />
-          </motion.div>
-
-          <div className="relative z-20 text-center px-4">
-            <motion.p
-              className="text-taipei-cream/80 uppercase tracking-widest text-sm mb-4 font-medium"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              Fundadora Taiwanesa
-            </motion.p>
-            <motion.h1
-              className="text-4xl md:text-6xl lg:text-7xl font-serif text-white mb-6 leading-tight max-w-4xl mx-auto"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              História e Essência | Taipei Coffee House
-            </motion.h1>
-            <motion.p
-              className="text-xl md:text-2xl text-white/80 max-w-2xl mx-auto"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              A história do Taipei Coffee House em Florianópolis
-            </motion.p>
-          </div>
-        </section>
+        <PageHero
+          sobretitulo="Fundadora taiwanesa"
+          titulo="História e Essência do Taipei Coffee House"
+          subtitulo="A história do Taipei Coffee House em Florianópolis"
+          imagem={{ src: "/images/sobre/historia.jpg", alt: "Salão do Taipei Coffee House com vista para o mar, em Cacupé", posicao: "object-[center_70%]" }}
+          trilha={[{ nome: "Sobre o Taipei" }]}
+          selo={<><span className="font-serif text-taipei-red">De Taipei</span> para Cacupé</>}
+        />
 
         {/* Intro */}
-        <section className="py-24 px-4 bg-white relative">
+        <section className="py-16 md:py-24 px-4 bg-white relative">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-taipei-red to-transparent" />
           <div className="container mx-auto max-w-4xl">
             <motion.div
@@ -119,12 +77,12 @@ export default function SobreOTaipei() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="text-center mb-16"
+              className="text-center texto-corrido mb-16"
             >
               <h2 className="text-4xl md:text-5xl font-serif text-taipei-red mb-6">
                 A História do Taipei Coffee House
               </h2>
-              <div className="w-24 h-1 bg-taipei-red mx-auto mb-8" />
+              <Ornamento className="mb-8" />
               <p className="text-lg md:text-xl text-taipei-ink leading-relaxed mb-4">
                 O Taipei Coffee House é um restaurante com vista para o mar localizado no bairro de Cacupé, no norte
                 da ilha de Florianópolis. Mais do que um espaço gastronômico convencional, o Taipei nasceu do encontro
@@ -197,7 +155,7 @@ export default function SobreOTaipei() {
         </section>
 
         {/* CTA */}
-        <section className="py-24 px-4 bg-gradient-to-br from-taipei-red via-taipei-brown to-taipei-red text-white relative overflow-hidden">
+        <section className="py-16 md:py-24 px-4 bg-gradient-to-br from-taipei-red via-[#97403f] to-taipei-espresso text-white relative overflow-hidden">
           <motion.div
             className="absolute inset-0 opacity-10"
             animate={{ backgroundPosition: ["0% 0%", "100% 100%"] }}

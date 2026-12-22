@@ -9,6 +9,10 @@ import { Clock, UtensilsCrossed, Coffee, Sparkles, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { trackMenuClick } from "@/lib/analytics";
+import Ornamento from "@/components/Ornamento";
+import PageHero, { botaoPrincipal, botaoSecundario } from "@/components/PageHero";
+import TrackingLink from "@/components/TrackingLink";
+import { business } from "@/lib/site";
 
 const brunchMain = {
   name: "Brunch Taipei",
@@ -55,75 +59,36 @@ export default function Brunch() {
       <Header />
       <main className="min-h-screen">
         {/* Hero Section */}
-        <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/images/brunch/brunch-hero.jpg"
-              alt="Brunch do Taipei Coffee House em Cacupé"
-              fill
-              sizes="100vw"
-              className="object-cover object-[center_45%]"
-              priority
-              quality={75}
-            />
-            <div className="absolute inset-0 hero-overlay" />
-          </div>
-
-          <motion.div
-            className="absolute inset-0 z-10"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.1 }}
-            transition={{ duration: 2 }}
-          >
-            <motion.div
-              className="absolute top-20 right-20 w-64 h-64 bg-taipei-red rounded-full blur-3xl"
-              animate={{ scale: [1, 1.2, 1], x: [0, 50, 0], y: [0, 30, 0] }}
-              transition={{ duration: 8, repeat: Infinity }}
-            />
-            <motion.div
-              className="absolute bottom-20 left-20 w-80 h-80 bg-taipei-sage rounded-full blur-3xl"
-              animate={{ scale: [1, 1.3, 1], x: [0, -30, 0], y: [0, 50, 0] }}
-              transition={{ duration: 10, repeat: Infinity }}
-            />
-          </motion.div>
-
-          <div className="relative text-center px-4 z-20">
-            <motion.h1
-              className="text-5xl md:text-7xl font-serif text-white mb-6"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-            >
-              Brunch em Florianópolis
-            </motion.h1>
-            <motion.p
-              className="text-2xl md:text-3xl text-taipei-cream mb-6 font-light"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              Brunch à beira-mar em Cacupé
-            </motion.p>
-            <motion.p
-              className="text-lg text-white/90 max-w-2xl mx-auto"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-            >
-              Servido aos sábados e domingos, das 10h às 13h, com cafés especiais, pratos autorais e vista para o mar. Aos finais de semana não fazemos reservas.
-            </motion.p>
-          </div>
-        </section>
+        <PageHero
+          titulo="Brunch em Florianópolis"
+          subtitulo="Brunch à beira-mar em Cacupé"
+          descricao={
+            <p>
+              Servido aos sábados e domingos, das 10h às 13h, com cafés especiais, pratos autorais e vista para o mar. Aos
+              finais de semana não fazemos reservas.
+            </p>
+          }
+          imagem={{ src: "/images/brunch/brunch-hero.jpg", alt: "Brunch do Taipei Coffee House em Cacupé", posicao: "object-[center_40%]" }}
+          trilha={[{ nome: "Brunch" }]}
+          selo={<><span className="font-serif text-taipei-red">Sábados e domingos</span> · 10h às 13h</>}
+        >
+          <TrackingLink href="/menu" trackingType="menu" ctaName="menu_topo_brunch" clickLocation="Brunch - Topo" className={botaoPrincipal}>
+            Ver o cardápio completo
+          </TrackingLink>
+          <TrackingLink href={business.rotaUrl} trackingType="como_chegar" ctaName="rota_topo_brunch" clickLocation="Brunch - Topo" target="_blank" className={botaoSecundario}>
+            Como chegar
+          </TrackingLink>
+        </PageHero>
 
         {/* Highlights */}
-        <section className="py-20 px-4 bg-white">
+        <section className="py-16 md:py-20 px-4 bg-white">
           <div className="container mx-auto max-w-6xl">
             {/* Brunch Images */}
-            <div className="grid md:grid-cols-3 gap-6 mb-12">
+            {/* A foto da moça no deck já aparece no topo; aqui ficam as outras duas, lado a lado */}
+            <div className="grid grid-cols-2 gap-3 md:gap-6 mb-10 md:mb-12">
               {[
-                { src: "/images/brunch/brunch-2.jpg", alt: "Brunch especial" },
-                { src: "/images/brunch/brunch-mesa.jpg", alt: "Mesa de brunch" },
-                { src: "/images/brunch/brunch-hero.jpg", alt: "Brunch completo" },
+                { src: "/images/brunch/brunch-2.jpg", alt: "Mesa do brunch com pães, bolos, frutas e frios" },
+                { src: "/images/brunch/brunch-mesa.jpg", alt: "Prato servido no Taipei Coffee House" },
               ].map((img, index) => (
                 <motion.div
                   key={index}
@@ -131,10 +96,9 @@ export default function Brunch() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
-                  className="relative h-80 rounded-2xl overflow-hidden shadow-lg"
+                  className="relative h-56 md:h-96 rounded-[1.5rem] overflow-hidden shadow-[0_20px_40px_-24px_rgb(74_56_50/0.6)]"
                 >
-                  <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                  <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1152px) 560px, 50vw" className="object-cover" />
                 </motion.div>
               ))}
             </div>
@@ -147,14 +111,13 @@ export default function Brunch() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
-                  whileHover={{ y: -5 }}
-                  className="text-center p-6 bg-taipei-cream rounded-2xl"
+                  className="cartao cartao-interativo p-5 md:p-6"
                 >
-                  <div className="bg-white w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto shadow-md">
-                    <item.icon className="text-taipei-red" size={32} />
-                  </div>
-                  <p className="font-serif text-lg text-taipei-red mb-2">{item.title}</p>
-                  <p className="text-sm text-taipei-ink">{item.description}</p>
+                  <span className="selo-icone mb-4">
+                    <item.icon size={24} aria-hidden="true" />
+                  </span>
+                  <p className="font-serif text-lg md:text-xl text-taipei-red mb-1.5">{item.title}</p>
+                  <p className="text-sm md:text-[15px] leading-relaxed text-taipei-ink">{item.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -162,7 +125,7 @@ export default function Brunch() {
         </section>
 
         {/* Cardápio Real */}
-        <section className="py-24 px-4 bg-gradient-to-b from-white to-taipei-cream">
+        <section className="py-16 md:py-24 px-4 bg-gradient-to-b from-white to-taipei-cream">
           <div className="container mx-auto max-w-4xl">
             <AnimatedSection>
               <h2 className="text-4xl md:text-5xl font-serif text-taipei-red text-center mb-2">
@@ -172,7 +135,7 @@ export default function Brunch() {
               <p className="text-center text-sm font-medium text-taipei-red mb-4">
                 Aos finais de semana não fazemos reservas.
               </p>
-              <div className="w-24 h-1 bg-taipei-red mx-auto mb-14" />
+              <Ornamento className="mb-14" />
             </AnimatedSection>
 
             {/* Brunch Principal */}
@@ -233,11 +196,11 @@ export default function Brunch() {
         </section>
 
         {/* Experiência */}
-        <AnimatedSection className="py-24 px-4 bg-taipei-red text-white">
+        <AnimatedSection className="py-16 md:py-24 px-4 bg-taipei-red text-white">
           <div className="container mx-auto max-w-4xl">
             <div className="text-center mb-12">
               <h2 className="text-4xl md:text-5xl font-serif mb-6">Uma Experiência Completa</h2>
-              <div className="w-24 h-1 bg-white mx-auto mb-8" />
+              <Ornamento claro className="mb-8" />
             </div>
 
             <div className="max-w-xl mx-auto">

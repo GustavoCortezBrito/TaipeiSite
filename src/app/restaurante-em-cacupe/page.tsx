@@ -10,6 +10,10 @@ import { MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { trackMenuClick } from "@/lib/analytics";
+import Ornamento from "@/components/Ornamento";
+import PageHero, { botaoPrincipal, botaoSecundario } from "@/components/PageHero";
+import TrackingLink from "@/components/TrackingLink";
+import { business } from "@/lib/site";
 
 export default function RestauranteEmCacupe() {
   return (
@@ -17,44 +21,28 @@ export default function RestauranteEmCacupe() {
       <Header />
       <main className="min-h-screen bg-white">
         {/* Hero Section */}
-        <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/images/hero/hero-vista.jpg"
-              alt="Vista para o mar do restaurante em Cacupé"
-              fill
-              sizes="100vw"
-              className="object-cover object-[center_68%]"
-              priority
-              quality={75}
-            />
-            <div className="absolute inset-0 hero-overlay" />
-          </div>
-
-          <div className="relative text-center px-4 z-20 text-white max-w-4xl">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <MapPin className="mx-auto mb-6 text-taipei-cream animate-pulse" size={60} />
-              <h1 className="text-4xl md:text-6xl font-serif text-white mb-6 leading-tight">
-                Restaurante em Cacupé com Vista para o Mar
-              </h1>
-              <p className="text-xl md:text-2xl text-taipei-cream max-w-3xl mx-auto font-light leading-relaxed">
-                Gastronomia contemporânea com influência taiwanesa à beira-mar em Florianópolis
-              </p>
-            </motion.div>
-          </div>
-        </section>
+        <PageHero
+          titulo="Restaurante em Cacupé com Vista para o Mar"
+          subtitulo="Gastronomia contemporânea com influência taiwanesa à beira-mar em Florianópolis"
+          imagem={{ src: "/images/hero/hero-vista.jpg", alt: "Vista para o mar do restaurante em Cacupé", posicao: "object-[center_68%]" }}
+          trilha={[{ nome: "Restaurante em Cacupé" }]}
+          selo={<><span className="font-serif text-taipei-red">Frente para o mar</span> · Cacupé</>}
+        >
+          <TrackingLink href="/menu" trackingType="menu" ctaName="menu_topo_restaurante" clickLocation="Restaurante - Topo" className={botaoPrincipal}>
+            Ver o cardápio
+          </TrackingLink>
+          <TrackingLink href={business.rotaUrl} trackingType="como_chegar" ctaName="rota_topo_restaurante" clickLocation="Restaurante - Topo" target="_blank" className={botaoSecundario}>
+            Como chegar
+          </TrackingLink>
+        </PageHero>
 
         {/* Intro Section: Restaurante em Cacupé com Vista para o Mar */}
-        <AnimatedSection className="py-20 px-4 bg-white relative">
-          <div className="container mx-auto max-w-4xl text-center">
+        <AnimatedSection className="py-16 md:py-20 px-4 bg-white relative">
+          <div className="container mx-auto max-w-4xl text-center texto-corrido">
             <h2 className="text-4xl md:text-5xl font-serif text-taipei-red mb-6">
               Restaurante em Cacupé com Vista para o Mar
             </h2>
-            <div className="w-24 h-1 bg-taipei-red mx-auto mb-10" />
+            <Ornamento className="mb-10" />
             <div className="space-y-6 text-lg md:text-xl text-taipei-ink leading-relaxed max-w-3xl mx-auto">
               <p>
                 Se você procura um autêntico restaurante em Cacupé, localizado no norte da ilha de Florianópolis, o Taipei Coffee
@@ -119,7 +107,7 @@ export default function RestauranteEmCacupe() {
                 <h2 className="text-3xl md:text-4xl font-serif text-taipei-red">
                   Onde Comer em Cacupé, Florianópolis
                 </h2>
-                <div className="w-20 h-1 bg-taipei-red" />
+                <Ornamento alinhamento="inicio" />
                 <p className="text-lg text-taipei-ink leading-relaxed">
                   O bairro de Cacupé é amplamente conhecido por sua tranquilidade bucólica, natureza preservada e uma vista deslumbrante 
                   para a Baía Norte de Florianópolis. Para quem busca onde comer em Cacupé com alta qualidade, sofisticação e atendimento acolhedor, 
@@ -164,7 +152,7 @@ export default function RestauranteEmCacupe() {
                 <h2 className="text-3xl md:text-4xl font-serif text-taipei-red">
                   Brunch e Almoço em Cacupé
                 </h2>
-                <div className="w-20 h-1 bg-taipei-red" />
+                <Ornamento alinhamento="inicio" />
                 <p className="text-lg text-taipei-ink leading-relaxed">
                   Nosso{" "}
                   <Link href="/brunch" className="text-taipei-red font-medium underline underline-offset-2 hover:text-taipei-brown">
@@ -222,12 +210,12 @@ export default function RestauranteEmCacupe() {
         </section>
 
         {/* Restaurante em Cacupé para Momentos Especiais */}
-        <AnimatedSection className="py-20 px-4 bg-gradient-to-b from-white to-taipei-cream">
-          <div className="container mx-auto max-w-4xl text-center">
+        <AnimatedSection className="py-16 md:py-20 px-4 bg-gradient-to-b from-white to-taipei-cream">
+          <div className="container mx-auto max-w-4xl text-center texto-corrido">
             <h2 className="text-4xl font-serif text-taipei-red mb-6">
               Restaurante em Cacupé para Momentos Especiais
             </h2>
-            <div className="w-24 h-1 bg-taipei-red mx-auto mb-10" />
+            <Ornamento className="mb-10" />
             <div className="space-y-6 text-lg md:text-xl text-taipei-ink leading-relaxed max-w-3xl mx-auto">
               <p>
                 Um dos maiores atrativos do nosso restaurante em Cacupé é o design arquitetônico que valoriza a integração com a natureza local. 

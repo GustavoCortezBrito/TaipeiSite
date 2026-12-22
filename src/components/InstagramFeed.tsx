@@ -157,7 +157,7 @@ export default function InstagramFeed() {
   }, []);
 
   return (
-    <section aria-labelledby="instagram-titulo" className="py-20 md:py-24 px-4 bg-taipei-cream">
+    <section aria-labelledby="instagram-titulo" className="py-16 md:py-24 px-4 bg-taipei-cream">
       <div className="container mx-auto max-w-6xl">
         {/* Cabeçalho no estilo do perfil */}
         <motion.div

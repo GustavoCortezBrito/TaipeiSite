@@ -24,7 +24,14 @@ export const business = {
     addressCountry: "BR",
     neighborhood: "Cacupé",
   },
-  mapsUrl: "https://maps.google.com/?q=Taipei+Coffee+House+Cacupe+Florianopolis",
+  // Lugar do Taipei no Google Maps pelo identificador (CID), o mesmo do link curto
+  // https://maps.app.goo.gl/Q4j9LJZ2NHcyvXtPA. A busca antiga (maps.google.com/?q=...) não respondia
+  // a robôs (Screaming Frog e Semrush, 22/12/2026) e dependia do resultado da busca.
+  mapsUrl: "https://www.google.com/maps?cid=16529360686665723912",
+  // Rota até o Taipei no Google Maps (abre o app de mapas no celular)
+  rotaUrl: "https://www.google.com/maps/dir/?api=1&destination=Taipei+Coffee+House+Cacupé+Florianópolis",
+  // Pino do Taipei no Google Maps (mesmo link acima, conferido em 22/12/2026)
+  geo: { latitude: -27.5403124, longitude: -48.5275925 },
   logo: `${SITE_URL}/logo-taipei.png`,
   image: `${SITE_URL}/og/home.jpg`,
   sameAs: [

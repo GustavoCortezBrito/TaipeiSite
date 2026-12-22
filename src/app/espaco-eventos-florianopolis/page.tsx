@@ -9,6 +9,9 @@ import { trackInstagramClick, trackWhatsAppClick } from "@/lib/analytics";
 import { Calendar, Users, Sparkles, Heart, Briefcase, PartyPopper, Camera, Music, UtensilsCrossed } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import Ornamento from "@/components/Ornamento";
+import PageHero, { botaoPrincipal, botaoSecundario } from "@/components/PageHero";
+import TrackingLink from "@/components/TrackingLink";
 
 export default function EspacoEventos() {
   const eventTypes = [
@@ -66,68 +69,27 @@ export default function EspacoEventos() {
       <Header />
       <main className="min-h-screen">
         {/* Hero Section */}
-        <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/images/eventos/bar-eventos.jpg"
-              alt="Espaço para eventos no Taipei Coffee House"
-              fill
-              sizes="100vw"
-              className="object-cover object-[center_35%]"
-              priority
-              quality={75}
-            />
-            <div className="absolute inset-0 hero-overlay" />
-          </div>
-
-          <motion.div
-            className="absolute inset-0 z-10"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.2 }}
-          >
-            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yLjIxLTEuNzktNC00LTRzLTQgMS43OS00IDQgMS43OSA0IDQgNCA0LTEuNzkgNC00em0wLTEwYzAtMi4yMS0xLjc5LTQtNC00cy00IDEuNzktNCA0IDEuNzkgNCA0IDQgNC0xLjc5IDQtNHoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-20" />
-          </motion.div>
-
-          <div className="relative text-center px-4 z-20 text-white">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-            >
-              <Calendar className="mx-auto mb-6" size={80} />
-              <h1 className="text-4xl md:text-6xl font-serif mb-6 leading-tight">
-                Espaço para Eventos em Florianópolis
-              </h1>
-            </motion.div>
-            <motion.p 
-              className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-90"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              Celebre momentos especiais em um ambiente único com vista para o mar
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-            >
-              <a
-                href="#contato-eventos"
-                className="inline-block bg-white text-taipei-red px-10 py-4 rounded-full hover:bg-taipei-cream transition-all hover:scale-105 font-semibold"
-              >
-                Solicitar Orçamento
-              </a>
-            </motion.div>
-          </div>
-        </section>
+        <PageHero
+          titulo="Espaço para Eventos em Florianópolis"
+          subtitulo="Celebre momentos especiais em um ambiente único com vista para o mar"
+          imagem={{ src: "/images/eventos/bar-eventos.jpg", alt: "Espaço para eventos no Taipei Coffee House", posicao: "object-[center_35%]" }}
+          trilha={[{ nome: "Espaço para Eventos" }]}
+          selo={<><span className="font-serif text-taipei-red">Eventos sociais</span> e corporativos</>}
+        >
+          <a href="#contato-eventos" className={botaoPrincipal}>
+            Solicitar Orçamento
+          </a>
+          <TrackingLink href="https://wa.me/5548985008964" trackingType="whatsapp" ctaName="whatsapp_topo_eventos" clickLocation="Eventos - Topo" target="_blank" className={botaoSecundario}>
+            Falar no WhatsApp
+          </TrackingLink>
+        </PageHero>
 
         {/* Tipos de Eventos */}
-        <section className="py-24 px-4 bg-white">
+        <section className="py-16 md:py-24 px-4 bg-white">
           <div className="container mx-auto max-w-6xl">
             <AnimatedSection>
               <h2 className="text-4xl md:text-5xl font-serif text-taipei-red text-center mb-4">Tipos de Eventos</h2>
-              <div className="w-24 h-1 bg-taipei-red mx-auto mb-12" />
+              <Ornamento className="mb-12" />
             </AnimatedSection>
 
             {/* Eventos Images */}
@@ -190,11 +152,11 @@ export default function EspacoEventos() {
         </section>
 
         {/* Features */}
-        <section className="py-24 px-4 bg-gradient-to-b from-taipei-cream to-white">
+        <section className="py-16 md:py-24 px-4 bg-gradient-to-b from-taipei-cream to-white">
           <div className="container mx-auto max-w-7xl">
             <AnimatedSection>
               <h2 className="text-4xl md:text-5xl font-serif text-taipei-red text-center mb-4">O Que Oferecemos</h2>
-              <div className="w-24 h-1 bg-taipei-red mx-auto mb-16" />
+              <Ornamento className="mb-16" />
             </AnimatedSection>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -205,14 +167,13 @@ export default function EspacoEventos() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
-                  className="bg-white p-8 rounded-2xl shadow-lg text-center"
+                  className="cartao cartao-interativo p-6 md:p-7"
                 >
-                  <div className="bg-taipei-cream w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
-                    <feature.icon className="text-taipei-red" size={36} />
-                  </div>
-                  <h3 className="text-xl font-serif text-taipei-red mb-3">{feature.title}</h3>
-                  <p className="text-taipei-ink">{feature.description}</p>
+                  <span className="selo-icone mb-5">
+                    <feature.icon size={24} aria-hidden="true" />
+                  </span>
+                  <h3 className="text-xl font-serif text-taipei-red mb-2">{feature.title}</h3>
+                  <p className="text-taipei-ink text-[15px] md:text-base leading-relaxed">{feature.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -220,10 +181,10 @@ export default function EspacoEventos() {
         </section>
 
         {/* Processo */}
-        <AnimatedSection className="py-24 px-4 bg-white">
+        <AnimatedSection className="py-16 md:py-24 px-4 bg-white">
           <div className="container mx-auto max-w-5xl">
             <h2 className="text-4xl md:text-5xl font-serif text-taipei-red text-center mb-4">Como Funciona</h2>
-            <div className="w-24 h-1 bg-taipei-red mx-auto mb-16" />
+            <Ornamento className="mb-16" />
 
             <div className="space-y-8">
               {[
@@ -255,7 +216,7 @@ export default function EspacoEventos() {
         </AnimatedSection>
 
         {/* CTA */}
-        <AnimatedSection className="py-24 px-4 bg-gradient-to-br from-taipei-red to-taipei-brown text-white">
+        <AnimatedSection className="py-16 md:py-24 px-4 bg-gradient-to-br from-taipei-red via-[#97403f] to-taipei-espresso text-white">
           <div className="container mx-auto max-w-4xl text-center">
             <h2 className="text-4xl md:text-5xl font-serif mb-6">Pronto para Celebrar?</h2>
             <p className="text-xl mb-10 opacity-90">

@@ -1,9 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Instagram, Facebook, Linkedin } from "lucide-react";
 import TrackingLink from "@/components/TrackingLink";
 import CookiePreferencesButton from "@/components/CookiePreferencesButton";
 import BrandLogo from "@/components/BrandLogo";
+import { business } from "@/lib/site";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -12,10 +15,7 @@ export default function Footer() {
     // Fundo marrom-café: com o marrom claro de antes, o texto bege ficava com contraste 2,2:1 (agora 5,7:1)
     <footer className="bg-taipei-espresso text-taipei-cream relative overflow-hidden border-t-4 border-taipei-red">
       {/* Decorative Elements */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-10 right-20 w-40 h-40 border border-white rounded-full" />
-        <div className="absolute bottom-20 left-10 w-32 h-32 border border-white rounded-full" />
-      </div>
+      <span aria-hidden="true" className="marca-dagua bg-white opacity-[0.05] -bottom-12 right-4 h-72 w-48 md:right-16" />
 
       <div className="container mx-auto px-4 py-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -133,7 +133,7 @@ export default function Footer() {
               <li className="flex items-start gap-2">
                 <MapPin size={18} className="flex-shrink-0 mt-0.5 text-white" />
                 <TrackingLink
-                  href="https://maps.google.com/?q=Taipei+Coffee+House+Cacupe+Florianopolis"
+                  href={business.mapsUrl}
                   trackingType="como_chegar"
                   ctaName="maps_footer"
                   clickLocation="Footer"
@@ -155,6 +155,15 @@ export default function Footer() {
                 >
                   (48) 98500-8964
                 </TrackingLink>
+              </li>
+              {/* Mesmo horário de src/lib/site.ts e da seção "Visite-nos" da home */}
+              <li className="flex items-start gap-2">
+                <Clock size={18} className="flex-shrink-0 mt-0.5 text-white" />
+                <span>
+                  Ter. e qua.: 11h–19h · Qui. e sex.: 11h–20h
+                  <br />
+                  Sáb.: 10h–20h · Dom.: 10h–19h · Seg.: fechado
+                </span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail size={18} className="flex-shrink-0 text-white" />

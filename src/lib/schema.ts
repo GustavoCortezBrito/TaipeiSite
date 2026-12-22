@@ -62,6 +62,11 @@ export const businessSchema = {
     postalCode: business.address.postalCode,
     addressCountry: business.address.addressCountry,
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: business.geo.latitude,
+    longitude: business.geo.longitude,
+  },
   hasMap: business.mapsUrl,
   hasMenu: `${SITE_URL}/menu`,
   // Taiwanesa: baos e guiozas no /menu e a história da fundadora no /sobre-o-taipei

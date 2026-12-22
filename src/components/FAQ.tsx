@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
+import Ornamento from "@/components/Ornamento";
 
 interface FAQItem {
   question: string;
@@ -112,7 +113,7 @@ export default function FAQ() {
   const hasMore = faqData.length > initialCount;
 
   return (
-    <section className="py-24 px-4 bg-gradient-to-b from-white to-taipei-cream">
+    <section className="py-16 md:py-24 px-4 bg-gradient-to-b from-white to-taipei-cream">
       <div className="container mx-auto max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -121,10 +122,11 @@ export default function FAQ() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
+          <p className="sobretitulo text-taipei-red mb-3">Antes de vir</p>
           <h2 className="text-4xl md:text-5xl font-serif text-taipei-red mb-4">
             Perguntas Frequentes
           </h2>
-          <div className="w-24 h-1 bg-taipei-red mx-auto mb-6" />
+          <Ornamento className="mb-6" />
           <p className="text-lg text-taipei-ink">
             Tire suas dúvidas sobre o Taipei Coffee House
           </p>

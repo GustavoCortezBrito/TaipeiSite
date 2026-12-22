@@ -34,9 +34,126 @@
     font-synthesis-weight: none;
   }
 
+  /* Quebra de linha equilibrada nos títulos (evita uma palavra sozinha na última linha) e
+     parágrafos sem "viúva" no fim. Navegadores antigos ignoram e seguem como antes. */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: rgb(168 69 68 / 0.18);
+  }
+
+  /* Contorno visível para quem navega pelo teclado, na cor da marca */
+  :focus-visible {
+    outline: 2px solid #A84544;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
 }
 
 @layer components {
+  /* Divisor dos títulos: fio, lanterna do logo e fio. A lanterna é a do arquivo /brand/lanterna-branca.png
+     usada como máscara, então pega a cor do texto (vermelho no fundo claro, creme no fundo escuro).
+     Substitui a barra vermelha lisa que se repetia embaixo de todos os títulos. */
+  .ornamento {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: #A84544;
+  }
+
+  .ornamento::before,
+  .ornamento::after {
+    content: "";
+    height: 1px;
+    width: 3.5rem;
+    background-color: currentColor;
+    opacity: 0.45;
+  }
+
+  .ornamento > span {
+    width: 0.75rem;
+    height: 1.15rem;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: url("/brand/lanterna-branca.png") center / contain no-repeat;
+    mask: url("/brand/lanterna-branca.png") center / contain no-repeat;
+  }
+
+  /* Lanterna grande e bem clara no fundo do topo das páginas internas */
+  .marca-dagua {
+    position: absolute;
+    pointer-events: none;
+    background-color: #A84544;
+    opacity: 0.06;
+    -webkit-mask: url("/brand/lanterna-branca.png") center / contain no-repeat;
+    mask: url("/brand/lanterna-branca.png") center / contain no-repeat;
+  }
+
+  /* Sobretítulo: rótulo curto em caixa alta acima de títulos e no topo das páginas */
+  .sobretitulo {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 768px) {
+    .sobretitulo {
+      font-size: 0.8125rem;
+    }
+  }
+
+  /* Texto corrido longo: centralizado no computador e alinhado à esquerda no celular, onde
+     parágrafos centralizados de muitas linhas cansam a leitura */
+  @media (max-width: 767px) {
+    .texto-corrido p {
+      text-align: left;
+    }
+  }
+
+  /* Cartão padrão: borda bege fina e sombra marrom suave (em vez da sombra cinza forte) */
+  .cartao {
+    background-color: #fff;
+    border: 1px solid rgb(205 181 167 / 0.45);
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 2px rgb(74 56 50 / 0.04), 0 10px 30px -18px rgb(74 56 50 / 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .cartao-interativo:hover {
+    transform: translateY(-4px);
+    border-color: rgb(168 69 68 / 0.35);
+    box-shadow: 0 1px 2px rgb(74 56 50 / 0.05), 0 22px 40px -22px rgb(74 56 50 / 0.45);
+  }
+
+  /* Selo do ícone dos cartões: quadrado arredondado creme com o ícone em vermelho */
+  .selo-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.9rem;
+    background-color: #F8F1EB;
+    color: #A84544;
+    box-shadow: inset 0 0 0 1px rgb(168 69 68 / 0.12);
+    flex-shrink: 0;
+  }
+
   /* Filtro das fotos de topo: marrom-café da marca, mais escuro embaixo, com um toque do vermelho no canto.
      Substitui os filtros rosados de cada página, que lavavam as fotos. */
   .hero-overlay {

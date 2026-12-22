@@ -9,6 +9,9 @@ import { trackInstagramClick, trackWhatsAppClick } from "@/lib/analytics";
 import { Heart, Cake, PartyPopper, Sparkles, Camera, Music } from "lucide-react";
 import Testimonials from "@/components/Testimonials";
 import Image from "next/image";
+import Ornamento from "@/components/Ornamento";
+import PageHero, { botaoPrincipal, botaoSecundario } from "@/components/PageHero";
+import TrackingLink from "@/components/TrackingLink";
 
 const spaceImages = [
   { src: "/images/eventos/espaco-frente-eventos.jpg", alt: "Área externa com vista para o mar de Cacupé" },
@@ -33,35 +36,26 @@ export default function EventosSociais() {
       <main className="min-h-screen">
 
         {/* Hero */}
-        <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/images/pessoas-evento.jpg"
-              alt="Eventos sociais no Taipei Coffee House"
-              fill
-              sizes="100vw"
-              className="object-cover object-[center_30%]"
-              priority
-              quality={75}
-            />
-            <div className="absolute inset-0 hero-overlay" />
-          </div>
-          <div className="relative text-center px-4 z-10 text-white">
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
-              <Heart className="mx-auto mb-6" size={80} />
-              <h1 className="text-4xl md:text-6xl font-serif mb-6 leading-tight">Eventos Sociais em Florianópolis</h1>
-              <p className="text-xl md:text-2xl max-w-3xl mx-auto opacity-90">
-                Celebre momentos inesquecíveis com vista para o mar
-              </p>
-            </motion.div>
-          </div>
-        </section>
+        <PageHero
+          titulo="Eventos Sociais em Florianópolis"
+          subtitulo="Celebre momentos inesquecíveis com vista para o mar"
+          imagem={{ src: "/images/pessoas-evento.jpg", alt: "Convidadas reunidas em um evento no Taipei Coffee House", posicao: "object-[center_30%]" }}
+          trilha={[{ nome: "Espaço para Eventos", caminho: "/espaco-eventos-florianopolis" }, { nome: "Eventos Sociais" }]}
+          selo={<><span className="font-serif text-taipei-red">Aniversários</span>, formaturas e celebrações</>}
+        >
+          <a href="#contato-eventos" className={botaoPrincipal}>
+            Solicitar Orçamento
+          </a>
+          <TrackingLink href="https://wa.me/5548985008964" trackingType="whatsapp" ctaName="whatsapp_topo_sociais" clickLocation="Sociais - Topo" target="_blank" className={botaoSecundario}>
+            Falar no WhatsApp
+          </TrackingLink>
+        </PageHero>
 
         {/* Intro */}
-        <AnimatedSection className="py-24 px-4 bg-white">
-          <div className="container mx-auto max-w-4xl text-center">
+        <AnimatedSection className="py-16 md:py-24 px-4 bg-white">
+          <div className="container mx-auto max-w-4xl text-center texto-corrido">
             <h2 className="text-4xl font-serif text-taipei-red mb-6">Momentos Que Ficam Para Sempre</h2>
-            <div className="w-24 h-1 bg-taipei-red mx-auto mb-8" />
+            <Ornamento className="mb-8" />
             <p className="text-xl text-taipei-ink leading-relaxed">
               No Taipei Coffee House, transformamos suas celebrações em experiências memoráveis.
               Com vista privilegiada para o mar de Cacupé, ambiente sofisticado e atendimento personalizado,
@@ -71,11 +65,11 @@ export default function EventosSociais() {
         </AnimatedSection>
 
         {/* Tipos de evento */}
-        <section className="py-24 px-4 bg-gradient-to-b from-taipei-cream to-white">
+        <section className="py-16 md:py-24 px-4 bg-gradient-to-b from-taipei-cream to-white">
           <div className="container mx-auto max-w-6xl">
             <AnimatedSection>
               <h2 className="text-4xl font-serif text-taipei-red text-center mb-4">Tipos de Celebrações</h2>
-              <div className="w-24 h-1 bg-taipei-red mx-auto mb-16" />
+              <Ornamento className="mb-16" />
             </AnimatedSection>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {eventTypes.map((type, index) => (
@@ -85,14 +79,13 @@ export default function EventosSociais() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
-                  whileHover={{ y: -10, scale: 1.05 }}
-                  className="bg-white p-8 rounded-2xl shadow-lg text-center"
+                  className="cartao cartao-interativo p-6 md:p-7"
                 >
-                  <div className="bg-gradient-to-br from-taipei-red to-taipei-brown w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
-                    <type.icon className="text-white" size={36} />
-                  </div>
-                  <h3 className="text-xl font-serif text-taipei-red mb-3">{type.title}</h3>
-                  <p className="text-taipei-ink">{type.description}</p>
+                  <span className="selo-icone mb-5">
+                    <type.icon size={24} aria-hidden="true" />
+                  </span>
+                  <h3 className="text-xl font-serif text-taipei-red mb-2">{type.title}</h3>
+                  <p className="text-taipei-ink text-[15px] md:text-base leading-relaxed">{type.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -100,11 +93,11 @@ export default function EventosSociais() {
         </section>
 
         {/* Galeria do espaco */}
-        <section className="py-24 px-4 bg-white">
+        <section className="py-16 md:py-24 px-4 bg-white">
           <div className="container mx-auto max-w-6xl">
             <AnimatedSection>
               <h2 className="text-4xl font-serif text-taipei-red text-center mb-4">Nosso Espaço</h2>
-              <div className="w-24 h-1 bg-taipei-red mx-auto mb-16" />
+              <Ornamento className="mb-16" />
             </AnimatedSection>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {spaceImages.map((img, index) => (
@@ -126,11 +119,11 @@ export default function EventosSociais() {
         </section>
 
         {/* O que oferecemos */}
-        <section className="py-24 px-4 bg-gradient-to-b from-taipei-cream to-white">
+        <section className="py-16 md:py-24 px-4 bg-gradient-to-b from-taipei-cream to-white">
           <div className="container mx-auto max-w-6xl">
             <AnimatedSection>
               <h2 className="text-4xl font-serif text-taipei-red text-center mb-4">O Que Oferecemos</h2>
-              <div className="w-24 h-1 bg-taipei-red mx-auto mb-16" />
+              <Ornamento className="mb-16" />
             </AnimatedSection>
             <div className="grid md:grid-cols-3 gap-8">
               {[
@@ -147,11 +140,11 @@ export default function EventosSociais() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="bg-white p-8 rounded-2xl shadow-md border border-taipei-beige/30"
+                  className="cartao p-6 md:p-7"
                 >
-                  <div className="bg-taipei-cream w-16 h-16 rounded-full flex items-center justify-center mb-6 shadow-md">
-                    <feature.icon className="text-taipei-red" size={32} />
-                  </div>
+                  <span className="selo-icone mb-5">
+                    <feature.icon size={24} aria-hidden="true" />
+                  </span>
                   <h3 className="text-xl font-serif text-taipei-red mb-3">{feature.title}</h3>
                   <p className="text-taipei-ink">{feature.description}</p>
                 </motion.div>
@@ -163,7 +156,7 @@ export default function EventosSociais() {
         <Testimonials />
 
         {/* CTA */}
-        <AnimatedSection className="py-24 px-4 bg-gradient-to-br from-taipei-red via-taipei-brown to-taipei-red text-white relative overflow-hidden">
+        <AnimatedSection className="py-16 md:py-24 px-4 bg-gradient-to-br from-taipei-red via-[#97403f] to-taipei-espresso text-white relative overflow-hidden">
           <motion.div
             className="absolute inset-0 opacity-10"
             animate={{ backgroundPosition: ["0% 0%", "100% 100%"] }}

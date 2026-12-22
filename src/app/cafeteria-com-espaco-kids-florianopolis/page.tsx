@@ -11,6 +11,9 @@ import { Baby, Dog, Trees, Coffee, Users, Sun, Sparkles, Smile } from "lucide-re
 import Image from "next/image";
 import Link from "next/link";
 import { trackMenuClick } from "@/lib/analytics";
+import Ornamento from "@/components/Ornamento";
+import PageHero, { botaoPrincipal, botaoSecundario } from "@/components/PageHero";
+import { business } from "@/lib/site";
 
 const features = [
   { icon: Baby, title: "Espaço Kids Seguro", description: "Área dedicada onde as crianças podem circular com liberdade e tranquilidade." },
@@ -30,40 +33,28 @@ export default function CafeteriaComEspacoKids() {
       <main className="min-h-screen">
 
         {/* Hero */}
-        <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/images/parquinho-kids-cacupe.jpg"
-              alt="Espaço kids do Taipei Coffee House em Cacupé"
-              fill
-              sizes="100vw"
-              className="object-cover"
-              style={{ objectPosition: "center 65%" }} // Ajuste preciso para enquadrar mais da parte de baixo do parquinho
-              priority
-              quality={75}
-            />
-            <div className="absolute inset-0 hero-overlay" />
-          </div>
-          <div className="relative text-center px-4 z-10 text-white">
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>
-              <Baby className="mx-auto mb-6" size={80} />
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif mb-6 leading-tight">
-                Café e Restaurante com<br />Espaço Kids em Florianópolis
-              </h1>
-              <p className="text-xl md:text-2xl max-w-3xl mx-auto opacity-90">
-                Um lugar pet friendly onde famílias também se sentem em casa
-              </p>
-            </motion.div>
-          </div>
-        </section>
+        <PageHero
+          titulo="Café e Restaurante com Espaço Kids em Florianópolis"
+          subtitulo="Um lugar pet friendly onde famílias também se sentem em casa"
+          imagem={{ src: "/images/parquinho-kids-cacupe.jpg", alt: "Espaço kids do Taipei Coffee House em Cacupé", posicao: "object-[center_65%]" }}
+          trilha={[{ nome: "Cafeteria com Espaço Kids" }]}
+          selo={<><span className="font-serif text-taipei-red">Espaço kids</span> · área externa pet friendly</>}
+        >
+          <TrackingLink href="/menu" trackingType="menu" ctaName="menu_topo_kids" clickLocation="Espaço Kids - Topo" className={botaoPrincipal}>
+            Ver o cardápio
+          </TrackingLink>
+          <TrackingLink href={business.rotaUrl} trackingType="como_chegar" ctaName="rota_topo_kids" clickLocation="Espaço Kids - Topo" target="_blank" className={botaoSecundario}>
+            Como chegar
+          </TrackingLink>
+        </PageHero>
 
         {/* Intro */}
-        <section className="py-24 px-4 bg-white relative">
+        <section className="py-16 md:py-24 px-4 bg-white relative">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-taipei-red to-transparent" />
-          <div className="container mx-auto max-w-4xl text-center">
+          <div className="container mx-auto max-w-4xl text-center texto-corrido">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
               <h2 className="text-4xl md:text-5xl font-serif text-taipei-red mb-6">Um Lugar para Toda a Família</h2>
-              <div className="w-24 h-1 bg-taipei-red mx-auto mb-8" />
+              <Ornamento className="mb-8" />
               <p className="text-xl text-taipei-ink leading-relaxed mb-4">
                 No Taipei Coffee House, acreditamos que bons momentos à mesa devem poder ser vividos por todos
                 — inclusive por quem chega acompanhado de crianças.
@@ -82,7 +73,7 @@ export default function CafeteriaComEspacoKids() {
         </section>
 
         {/* Espaco Kids — imagem + texto lado a lado */}
-        <section className="py-24 px-4 bg-gradient-to-b from-taipei-cream to-white">
+        <section className="py-16 md:py-24 px-4 bg-gradient-to-b from-taipei-cream to-white">
           <div className="container mx-auto max-w-6xl">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -92,13 +83,14 @@ export default function CafeteriaComEspacoKids() {
                 transition={{ duration: 0.7 }}
                 className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl"
               >
+                {/* A foto do parquinho já está no topo da página; aqui, famílias com crianças no gramado */}
                 <Image
-                  src="/images/parquinho-kids-cacupe.jpg"
-                  alt="Parquinho do Taipei Coffee House"
+                  src="/images/hero/hero-main.jpg"
+                  alt="Famílias e crianças reunidas no gramado do Taipei Coffee House"
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
-                  style={{ objectPosition: "center 50%" }} // Ajuste de enquadramento da foto lateral
+                  style={{ objectPosition: "center 70%" }}
                 />
               </motion.div>
               <motion.div
@@ -108,7 +100,7 @@ export default function CafeteriaComEspacoKids() {
                 transition={{ duration: 0.7 }}
               >
                 <h2 className="text-3xl md:text-4xl font-serif text-taipei-red mb-6">Um lugar pensado para famílias</h2>
-                <div className="w-16 h-1 bg-taipei-red mb-6" />
+                <Ornamento alinhamento="inicio" className="mb-6" />
                 <p className="text-taipei-ink leading-relaxed mb-4">
                   Encontrar um café ou restaurante com espaço kids em Florianópolis nem sempre é fácil.
                   Muitos lugares são pensados apenas para adultos. No Taipei, acreditamos que momentos
@@ -140,7 +132,7 @@ export default function CafeteriaComEspacoKids() {
         </section>
 
         {/* Pet Friendly — texto + imagem lado a lado (invertido) */}
-        <section className="py-24 px-4 bg-white">
+        <section className="py-16 md:py-24 px-4 bg-white">
           <div className="container mx-auto max-w-6xl">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -153,7 +145,7 @@ export default function CafeteriaComEspacoKids() {
                   <Dog className="text-taipei-red" size={48} />
                   <h2 className="text-3xl md:text-4xl font-serif text-taipei-red">Café Pet Friendly em Florianópolis</h2>
                 </div>
-                <div className="w-16 h-1 bg-taipei-red mb-6" />
+                <Ornamento alinhamento="inicio" className="mb-6" />
                 <p className="text-taipei-ink leading-relaxed mb-4">
                   Sabemos que muitos momentos especiais incluem também os companheiros de quatro patas.
                 </p>
@@ -193,11 +185,11 @@ export default function CafeteriaComEspacoKids() {
         </section>
 
         {/* Features grid */}
-        <section className="py-24 px-4 bg-gradient-to-b from-taipei-cream to-white">
+        <section className="py-16 md:py-24 px-4 bg-gradient-to-b from-taipei-cream to-white">
           <div className="container mx-auto max-w-6xl">
             <AnimatedSection>
               <h2 className="text-4xl font-serif text-taipei-red text-center mb-4">O Que Oferecemos</h2>
-              <div className="w-24 h-1 bg-taipei-red mx-auto mb-16" />
+              <Ornamento className="mb-16" />
             </AnimatedSection>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {features.map((f, index) => (
@@ -207,14 +199,13 @@ export default function CafeteriaComEspacoKids() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
-                  whileHover={{ y: -8, scale: 1.03 }}
-                  className="bg-white p-6 rounded-2xl shadow-md border border-taipei-beige/30 text-center"
+                  className="cartao cartao-interativo p-5 md:p-6"
                 >
-                  <div className="bg-gradient-to-br from-taipei-red to-taipei-brown w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto">
-                    <f.icon className="text-white" size={28} />
-                  </div>
-                  <h3 className="font-serif text-taipei-red text-lg mb-2">{f.title}</h3>
-                  <p className="text-taipei-ink text-sm">{f.description}</p>
+                  <span className="selo-icone mb-4">
+                    <f.icon size={24} aria-hidden="true" />
+                  </span>
+                  <h3 className="font-serif text-taipei-red text-lg md:text-xl mb-1.5">{f.title}</h3>
+                  <p className="text-taipei-ink text-sm md:text-[15px] leading-relaxed">{f.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -222,14 +213,14 @@ export default function CafeteriaComEspacoKids() {
         </section>
 
         {/* Refugio gastronômico — CTA escuro */}
-        <section className="py-24 px-4 bg-gradient-to-br from-taipei-red via-taipei-brown to-taipei-red text-white relative overflow-hidden">
+        <section className="py-16 md:py-24 px-4 bg-gradient-to-br from-taipei-red via-[#97403f] to-taipei-espresso text-white relative overflow-hidden">
           <motion.div
             className="absolute inset-0 opacity-10"
             animate={{ backgroundPosition: ["0% 0%", "100% 100%"] }}
             transition={{ duration: 20, repeat: Infinity, repeatType: "reverse" }}
             style={{ backgroundImage: "radial-gradient(circle, white 2px, transparent 2px)", backgroundSize: "50px 50px" }}
           />
-          <div className="container mx-auto max-w-3xl text-center relative z-10">
+          <div className="container mx-auto max-w-3xl text-center texto-corrido relative z-10">
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

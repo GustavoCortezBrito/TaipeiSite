@@ -1,3 +1,67 @@
+// Endereços antigos (Wix, erros de digitação e variações com acento) e o novo destino de cada um.
+// A ordem importa: as regras específicas vêm antes dos coringas (:path*).
+const enderecosAntigos = [
+  // Página principal antiga do Wix
+  { source: '/home', destination: '/' },
+  { source: '/inicio', destination: '/' },
+  { source: '/inicial', destination: '/' },
+  // Endereços que o Search Console e o Bing mostravam como 404 (19/12/2026): rotas legadas do Wix e erros de digitação
+  { source: '/brunch-florianopolis', destination: '/brunch' },
+  { source: '/eventos-florianopolis', destination: '/espaco-eventos-florianopolis' },
+  { source: '/menus', destination: '/menu' },
+  { source: '/caferia-com-espaco-kids-florianopolis', destination: '/cafeteria-com-espaco-kids-florianopolis' },
+  { source: '/incio', destination: '/' },
+  { source: '/reservations', destination: '/#contato-form' },
+  { source: '/online-ordering', destination: '/menu' },
+  { source: '/category/:path*', destination: '/menu' },
+  // Páginas de agendamento do Wix que ainda aparecem no Semrush e no Bing IndexNow
+  { source: '/book-online', destination: '/' },
+  { source: '/booking-calendar/eventos-corporativos-em-florian%C3%B3polis', destination: '/service-page/eventos-corporativos-em-florianopolis' },
+  { source: '/booking-calendar/eventos-corporativos-em-florianópolis', destination: '/service-page/eventos-corporativos-em-florianopolis' },
+  { source: '/booking-calendar/eventos-sociais', destination: '/service-page/eventos-sociais' },
+  { source: '/booking-calendar/:path*', destination: '/espaco-eventos-florianopolis' },
+  // Caminhos comuns em português
+  { source: '/cardapio', destination: '/menu' },
+  { source: '/sobre', destination: '/sobre-o-taipei' },
+  { source: '/quem-somos', destination: '/sobre-o-taipei' },
+  { source: '/sobre-nos', destination: '/sobre-o-taipei' },
+  { source: '/contato', destination: '/#contato-form' },
+  { source: '/eventos', destination: '/espaco-eventos-florianopolis' },
+  // Página de eventos que tinha acento e cedilha no Wix
+  { source: '/espa%C3%A7o-eventos-florianopolis', destination: '/espaco-eventos-florianopolis' },
+  { source: '/espaço-eventos-florianopolis', destination: '/espaco-eventos-florianopolis' },
+  // Variações com acento da página Espaço Kids
+  { source: '/cafeteria-com-espa%C3%A7o-kids-florian%C3%B3polis', destination: '/cafeteria-com-espaco-kids-florianopolis' },
+  { source: '/cafeteria-com-espaço-kids-florianópolis', destination: '/cafeteria-com-espaco-kids-florianopolis' },
+  { source: '/cafeteria-com-espaco-kids-florian%C3%B3polis', destination: '/cafeteria-com-espaco-kids-florianopolis' },
+  { source: '/cafeteria-com-espa%C3%A7o-kids-florianopolis', destination: '/cafeteria-com-espaco-kids-florianopolis' },
+  // Página de eventos corporativos que tinha acento no Wix
+  { source: '/service-page/eventos-corporativos-em-florian%C3%B3polis', destination: '/service-page/eventos-corporativos-em-florianopolis' },
+  { source: '/service-page/eventos-corporativos-em-florianópolis', destination: '/service-page/eventos-corporativos-em-florianopolis' },
+  // Serviços antigos do Wix (agendamento e loja)
+  { source: '/booking-services/:path*', destination: '/' },
+  { source: '/store-categories/:path*', destination: '/menu' },
+  { source: '/product-page/:path*', destination: '/menu' },
+];
+
+// A antiga versão em inglês do Wix (/en/...) vai direto ao destino final de cada endereço antigo.
+// Antes só 5 deles tinham regra própria, e o coringa abaixo fazia /en/eventos -> /eventos ->
+// /espaco-eventos-florianopolis, com 2 saltos (22/12/2026).
+const versaoEmIngles = enderecosAntigos.map((r) => ({ source: `/en${r.source}`, destination: r.destination }));
+
+// Coringa /en/<qualquer coisa> -> /<qualquer coisa>, para as páginas que existem com o mesmo nome.
+// Na Vercel ele passava na frente das regras /en/ (20/12/2026), por isso o lookahead exclui os
+// caminhos que já têm regra própria.
+const escaparRegex = (texto) => texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const excecoesEn = enderecosAntigos
+  .map(({ source }) => {
+    const caminho = source.slice(1);
+    return caminho.endsWith('/:path*')
+      ? `${escaparRegex(caminho.slice(0, -'/:path*'.length))}(?:/|$)`
+      : `${escaparRegex(caminho)}$`;
+  })
+  .join('|');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -15,222 +79,32 @@ const nextConfig = {
       },
     ],
   },
-  async redirects() {
+  // Cabeçalhos de segurança que o Screaming Frog apontava como ausentes (22/12/2026). A CSP só
+  // limita quem pode pôr o site num iframe e alguns pontos fixos; não restringe scripts, para não
+  // quebrar Google Analytics, Meta Pixel, Clarity, WhatsApp e o mapa.
+  async headers() {
     return [
-      // Redireciona a página principal antiga do Wix para evitar 404 e transferir autoridade
       {
-        source: '/home',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/inicio',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/inicial',
-        destination: '/',
-        permanent: true,
-      },
-      // Endereços antigos que o Search Console e o Bing mostravam como 404 (19/12/2026):
-      // rotas legadas do Wix, erros de digitação e antiga versão em inglês
-      {
-        source: '/brunch-florianopolis',
-        destination: '/brunch',
-        permanent: true,
-      },
-      {
-        source: '/eventos-florianopolis',
-        destination: '/espaco-eventos-florianopolis',
-        permanent: true,
-      },
-      {
-        source: '/menus',
-        destination: '/menu',
-        permanent: true,
-      },
-      {
-        source: '/caferia-com-espaco-kids-florianopolis',
-        destination: '/cafeteria-com-espaco-kids-florianopolis',
-        permanent: true,
-      },
-      {
-        source: '/incio',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/reservations',
-        destination: '/#contato-form',
-        permanent: true,
-      },
-      {
-        source: '/online-ordering',
-        destination: '/menu',
-        permanent: true,
-      },
-      {
-        source: '/category/:path*',
-        destination: '/menu',
-        permanent: true,
-      },
-      // Rotas diretas de /en/ que apontavam para slugs antigos (evita cadeia de 2 redirecionamentos)
-      {
-        source: '/en/brunch-florianopolis',
-        destination: '/brunch',
-        permanent: true,
-      },
-      {
-        source: '/en/eventos-florianopolis',
-        destination: '/espaco-eventos-florianopolis',
-        permanent: true,
-      },
-      {
-        source: '/en/espa%C3%A7o-eventos-florianopolis',
-        destination: '/espaco-eventos-florianopolis',
-        permanent: true,
-      },
-      {
-        source: '/en/espaço-eventos-florianopolis',
-        destination: '/espaco-eventos-florianopolis',
-        permanent: true,
-      },
-      {
-        source: '/en/menus',
-        destination: '/menu',
-        permanent: true,
-      },
-      {
-        source: '/en',
-        destination: '/',
-        permanent: true,
-      },
-      // Na Vercel este coringa passava na frente das regras /en/ acima (20/12/2026), gerando
-      // cadeia /en/menus -> /menus -> /menu. O lookahead exclui os caminhos que têm regra própria.
-      {
-        source:
-          '/en/:path((?!menus$|brunch-florianopolis$|eventos-florianopolis$|espa%C3%A7o-eventos-florianopolis$|espaço-eventos-florianopolis$).+)',
-        destination: '/:path',
-        permanent: true,
-      },
-      // Páginas de agendamento do Wix que ainda aparecem no Semrush e no Bing IndexNow
-      {
-        source: '/book-online',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/booking-calendar/eventos-corporativos-em-florian%C3%B3polis',
-        destination: '/service-page/eventos-corporativos-em-florianopolis',
-        permanent: true,
-      },
-      {
-        source: '/booking-calendar/eventos-corporativos-em-florianópolis',
-        destination: '/service-page/eventos-corporativos-em-florianopolis',
-        permanent: true,
-      },
-      {
-        source: '/booking-calendar/eventos-sociais',
-        destination: '/service-page/eventos-sociais',
-        permanent: true,
-      },
-      {
-        source: '/booking-calendar/:path*',
-        destination: '/espaco-eventos-florianopolis',
-        permanent: true,
-      },
-      // Redireciona caminhos comuns em português para suas novas rotas
-      {
-        source: '/cardapio',
-        destination: '/menu',
-        permanent: true,
-      },
-      {
-        source: '/sobre',
-        destination: '/sobre-o-taipei',
-        permanent: true,
-      },
-      {
-        source: '/quem-somos',
-        destination: '/sobre-o-taipei',
-        permanent: true,
-      },
-      {
-        source: '/sobre-nos',
-        destination: '/sobre-o-taipei',
-        permanent: true,
-      },
-      {
-        source: '/contato',
-        destination: '/#contato-form',
-        permanent: true,
-      },
-      {
-        source: '/eventos',
-        destination: '/espaco-eventos-florianopolis',
-        permanent: true,
-      },
-      // Redireciona a página de eventos que tinha acento/cedilha no Wix
-      {
-        source: '/espa%C3%A7o-eventos-florianopolis',
-        destination: '/espaco-eventos-florianopolis',
-        permanent: true,
-      },
-      {
-        source: '/espaço-eventos-florianopolis',
-        destination: '/espaco-eventos-florianopolis',
-        permanent: true,
-      },
-      // Redireciona variações com acento da página Espaço Kids
-      {
-        source: '/cafeteria-com-espa%C3%A7o-kids-florian%C3%B3polis',
-        destination: '/cafeteria-com-espaco-kids-florianopolis',
-        permanent: true,
-      },
-      {
-        source: '/cafeteria-com-espaço-kids-florianópolis',
-        destination: '/cafeteria-com-espaco-kids-florianopolis',
-        permanent: true,
-      },
-      {
-        source: '/cafeteria-com-espaco-kids-florian%C3%B3polis',
-        destination: '/cafeteria-com-espaco-kids-florianopolis',
-        permanent: true,
-      },
-      {
-        source: '/cafeteria-com-espa%C3%A7o-kids-florianopolis',
-        destination: '/cafeteria-com-espaco-kids-florianopolis',
-        permanent: true,
-      },
-      // Redireciona a página de eventos corporativos que tinha acento no Wix
-      {
-        source: '/service-page/eventos-corporativos-em-florian%C3%B3polis',
-        destination: '/service-page/eventos-corporativos-em-florianopolis',
-        permanent: true,
-      },
-      {
-        source: '/service-page/eventos-corporativos-em-florianópolis',
-        destination: '/service-page/eventos-corporativos-em-florianopolis',
-        permanent: true,
-      },
-      // Redireciona serviços antigos do Wix (agendamento e loja) para evitar erros 404
-      {
-        source: '/booking-services/:path*',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/store-categories/:path*',
-        destination: '/menu',
-        permanent: true,
-      },
-      {
-        source: '/product-page/:path*',
-        destination: '/menu',
-        permanent: true,
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          {
+            key: 'Content-Security-Policy',
+            value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+          },
+        ],
       },
     ];
+  },
+  async redirects() {
+    return [
+      ...enderecosAntigos,
+      ...versaoEmIngles,
+      { source: '/en', destination: '/' },
+      { source: `/en/:path((?!${excecoesEn}).+)`, destination: '/:path' },
+    ].map((r) => ({ ...r, permanent: true }));
   },
 };
 

@@ -2,12 +2,17 @@
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppButtonTracked from "@/components/WhatsAppButtonTracked";
+import dynamic from "next/dynamic";
 import ContactSection from "@/components/ContactSection";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useRef } from "react";
 import Image from "next/image";
 import { Leaf, Sandwich, UtensilsCrossed, Coffee, Salad, ShoppingBag, Beer, Wine, Droplets, Cookie, Soup, Croissant, ChevronLeft, ChevronRight } from "lucide-react";
+import PageHero from "@/components/PageHero";
+
+// O botão do WhatsApp carrega depois da página: a biblioteca tem 319 kB (traz som e imagens
+// embutidos) e entrava no JavaScript inicial da home e do cardápio (22/12/2026).
+const WhatsAppButtonTracked = dynamic(() => import("@/components/WhatsAppButtonTracked"), { ssr: false });
 
 interface MenuItem {
   name: string;
@@ -413,20 +418,13 @@ export default function Menu() {
       <WhatsAppButtonTracked />
       <main className="min-h-screen">
         {/* Hero */}
-        <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <Image src="/images/menu/cafe-especial.jpg" alt="Menu Taipei Coffee House" fill sizes="100vw" className="object-cover object-[center_45%]" priority quality={75} />
-            <div className="absolute inset-0 hero-overlay" />
-          </div>
-          <div className="relative text-center px-4 z-10">
-            <motion.h1 className="text-4xl md:text-6xl font-serif text-white mb-3" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-              Cardápio Taipei Coffee House
-            </motion.h1>
-            <motion.p className="text-lg text-taipei-cream" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }}>
-              Servido de terça a domingo, com cafés especiais, brunch no fim de semana e culinária taiwanesa.
-            </motion.p>
-          </div>
-        </section>
+        <PageHero
+          titulo="Cardápio Taipei Coffee House"
+          subtitulo="Servido de terça a domingo, com cafés especiais, brunch no fim de semana e culinária taiwanesa."
+          imagem={{ src: "/images/menu/cafe-especial.jpg", alt: "Cookie com chocolate servido no Taipei Coffee House", posicao: "object-[center_45%]" }}
+          trilha={[{ nome: "Menu" }]}
+          selo={<><span className="font-serif text-taipei-red">Terça a domingo</span> · segunda fechado</>}
+        />
 
         <section className="py-16 px-4 bg-taipei-cream min-h-screen">
           <div className="container mx-auto max-w-5xl">
@@ -442,15 +440,12 @@ export default function Menu() {
                 {showScrollIndicator && (
                   <motion.div
                     initial={{ opacity: 0, x: -5 }}
-                    animate={{ 
-                      opacity: [0, 0.9, 0.9, 0],
-                      x: [-4, 6, 6, -4]
-                    }}
+                    // Só desliza (antes piscava de 0 a 0,9 e o texto ficava sem contraste no meio do caminho)
+                    animate={{ opacity: 1, x: [-4, 6, -4] }}
                     exit={{ opacity: 0 }}
                     transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut"
+                      opacity: { duration: 0.3 },
+                      x: { duration: 2, repeat: Infinity, ease: "easeInOut" },
                     }}
                     className="absolute right-3 top-1/2 -translate-y-1/2 z-20 md:hidden bg-taipei-red text-white px-2.5 py-1.5 rounded-full shadow-lg pointer-events-none flex items-center gap-1 border border-white/20"
                   >

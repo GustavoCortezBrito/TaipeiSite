@@ -6,15 +6,16 @@ import { SITE_URL } from "@/lib/site";
 const routes: { path: string; lastModified: string }[] = [
   // 14/12: FAQ e reservas do fim de semana, horário do brunch, foto do restaurante.
   // 19/12: schema Organization, textos e acentos, cardápio completo no HTML, galerias de eventos e aviso de fim de semana sem reserva.
-  { path: "", lastModified: "2026-12-19" },
-  { path: "/brunch", lastModified: "2026-12-19" },
-  { path: "/cafeteria-com-espaco-kids-florianopolis", lastModified: "2026-12-19" },
-  { path: "/espaco-eventos-florianopolis", lastModified: "2026-12-19" },
-  { path: "/menu", lastModified: "2026-12-19" },
-  { path: "/restaurante-em-cacupe", lastModified: "2026-12-19" },
-  { path: "/sobre-o-taipei", lastModified: "2026-12-19" },
-  { path: "/service-page/eventos-corporativos-em-florianopolis", lastModified: "2026-12-19" },
-  { path: "/service-page/eventos-sociais", lastModified: "2026-12-19" },
+  // 22/12: novo topo das páginas internas (trilha visível, botões), textos alternativos das fotos, coordenadas e mapa.
+  { path: "", lastModified: "2026-12-22" },
+  { path: "/brunch", lastModified: "2026-12-22" },
+  { path: "/cafeteria-com-espaco-kids-florianopolis", lastModified: "2026-12-22" },
+  { path: "/espaco-eventos-florianopolis", lastModified: "2026-12-22" },
+  { path: "/menu", lastModified: "2026-12-22" },
+  { path: "/restaurante-em-cacupe", lastModified: "2026-12-22" },
+  { path: "/sobre-o-taipei", lastModified: "2026-12-22" },
+  { path: "/service-page/eventos-corporativos-em-florianopolis", lastModified: "2026-12-22" },
+  { path: "/service-page/eventos-sociais", lastModified: "2026-12-22" },
   { path: "/politica-de-privacidade", lastModified: "2026-12-14" },
 ];
 

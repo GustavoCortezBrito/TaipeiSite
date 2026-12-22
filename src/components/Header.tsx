@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, Calendar, Users, Heart } from "lucide-react";
@@ -35,6 +36,9 @@ export default function Header() {
   const [eventosOpen, setEventosOpen] = useState(false);
   const [mobileEventosOpen, setMobileEventosOpen] = useState(false);
   const dropdownRef = useRef<HTMLLIElement>(null);
+  const pathname = usePathname();
+  const ativo = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const eventosAtivo = eventosDropdown.some((item) => pathname.startsWith(item.href));
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -86,10 +90,11 @@ export default function Header() {
                       ? () => trackMenuClick({ cta_name: "menu_header", click_location: "Header", link_text: item.label, link_url: item.href })
                       : undefined
                   }
-                  className="text-taipei-ink hover:text-taipei-red transition-colors relative group font-medium"
+                  aria-current={ativo(item.href) ? "page" : undefined}
+                  className={`${ativo(item.href) ? "text-taipei-red" : "text-taipei-ink"} hover:text-taipei-red transition-colors relative group font-medium`}
                 >
                   {item.label}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-taipei-red transition-all group-hover:w-full" />
+                  <span className={`absolute -bottom-1 left-0 h-0.5 bg-taipei-red transition-all group-hover:w-full ${ativo(item.href) ? "w-full" : "w-0"}`} />
                 </Link>
               </motion.li>
             ))}
@@ -98,13 +103,15 @@ export default function Header() {
             <li ref={dropdownRef} className="relative">
               <button
                 onClick={() => setEventosOpen(!eventosOpen)}
-                className="flex items-center gap-1 text-taipei-ink hover:text-taipei-red transition-colors font-medium relative group"
+                aria-expanded={eventosOpen}
+                aria-haspopup="true"
+                className={`flex items-center gap-1 ${eventosAtivo ? "text-taipei-red" : "text-taipei-ink"} hover:text-taipei-red transition-colors font-medium relative group`}
               >
                 Eventos
                 <motion.span animate={{ rotate: eventosOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
                   <ChevronDown size={16} />
                 </motion.span>
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-taipei-red transition-all group-hover:w-full" />
+                <span className={`absolute -bottom-1 left-0 h-0.5 bg-taipei-red transition-all group-hover:w-full ${eventosAtivo ? "w-full" : "w-0"}`} />
               </button>
 
               <AnimatePresence>
@@ -157,7 +164,8 @@ export default function Header() {
           <motion.button
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden text-taipei-red p-2 hover:bg-taipei-cream rounded-lg transition-colors"
-            aria-label="Toggle menu"
+            aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={isOpen}
             whileTap={{ scale: 0.9 }}
           >
             <AnimatePresence mode="wait">
@@ -195,7 +203,8 @@ export default function Header() {
                         }
                         setIsOpen(false);
                       }}
-                      className="block text-taipei-ink hover:text-taipei-red transition-colors py-2"
+                      aria-current={ativo(item.href) ? "page" : undefined}
+                      className={`block ${ativo(item.href) ? "text-taipei-red font-medium" : "text-taipei-ink"} hover:text-taipei-red transition-colors py-2`}
                     >
                       {item.label}
                     </Link>

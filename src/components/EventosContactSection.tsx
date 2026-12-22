@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { Send, CheckCircle, MapPin, Phone, Mail, Clock, Navigation } from "lucide-react";
 import TrackingLink from "@/components/TrackingLink";
 import { useFormTracking } from "@/hooks/useFormTracking";
+import { business } from "@/lib/site";
+import Ornamento from "@/components/Ornamento";
 
 interface EventosContactSectionProps {
   title?: string;
@@ -159,8 +161,8 @@ function EventosContactForm({ formType = 'eventos', formTitle = "Solicite um Or�
 }
 
 function LocationCard() {
-  const mapsUrl = "https://www.google.com/maps/search/Taipei+Coffee+House+Cacupé+Florianópolis";
-  const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=Taipei+Coffee+House+Cacupé+Florianópolis";
+  const mapsUrl = business.mapsUrl;
+  const directionsUrl = business.rotaUrl;
 
   return (
     <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-taipei-beige/40 flex flex-col h-full">
@@ -260,7 +262,7 @@ export default function EventosContactSection({
   pageName = "Eventos"
 }: EventosContactSectionProps) {
   return (
-    <section id="contato-eventos" className="py-24 px-4 bg-taipei-cream">
+    <section id="contato-eventos" className="py-16 md:py-24 px-4 bg-taipei-cream">
       <div className="container mx-auto max-w-7xl">
         {/* Header */}
         <motion.div
@@ -270,10 +272,11 @@ export default function EventosContactSection({
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
+          <p className="sobretitulo text-taipei-red mb-3">Orçamento</p>
           <h2 className="text-4xl md:text-5xl font-serif text-taipei-red mb-4">
             {title}
           </h2>
-          <div className="w-24 h-1 bg-taipei-red mx-auto mb-4" />
+          <Ornamento className="mb-4" />
           <p className="text-taipei-ink text-lg">
             {subtitle}
           </p>
