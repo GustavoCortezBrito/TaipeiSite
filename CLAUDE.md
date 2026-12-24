@@ -9,7 +9,7 @@ Next.js 14 (App Router), Tailwind. Café e brunch em Cacupé, Florianópolis.
 - GA4 (ID da propriedade): ID de medição `G-6CJ4J83H41` (número da propriedade: )
 - Search Console (propriedade): `https://www.taipeicoffeehouse.com.br/` (prefixo de URL)
 - Google Ads (customer ID):       GTM (contêiner): não usa (gtag direto no `src/app/layout.tsx`)
-- Meta Pixel: `1004217395784376`
+- Meta Pixel: `1004217395784376` (portfólio do Gustavo) e `1736581021131586` (portfólio do Taipei, usado nas campanhas); os dois recebem os mesmos eventos
 - Pode publicar / dar push sem perguntar? não
 
 ## Planos

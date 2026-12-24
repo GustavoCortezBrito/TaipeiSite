@@ -5,7 +5,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { CONSENT_STORAGE_KEY, setConsent, useConsent, useConsentPanel } from "@/lib/consent";
-import { CLARITY_PROJECT_ID, GA_TRACKING_ID, META_PIXEL_ID } from "@/lib/site";
+import { CLARITY_PROJECT_ID, GA_TRACKING_ID, META_PIXEL_IDS } from "@/lib/site";
 
 declare global {
   interface Window {
@@ -33,7 +33,7 @@ const GA_SETUP = `
 
 // Código oficial do Meta Pixel. Carrega para todos, menos para quem recusou os anúncios. O
 // PageView daqui vale para a página em que o Pixel carregou; as trocas de página seguintes são
-// enviadas pelo efeito abaixo.
+// enviadas pelo efeito abaixo. Cada fbq('track') vai para todos os Pixels iniciados com fbq('init').
 const PIXEL_SETUP = `
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -43,7 +43,7 @@ const PIXEL_SETUP = `
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '${META_PIXEL_ID}');
+  ${META_PIXEL_IDS.map((id) => `fbq('init', '${id}');`).join("\n  ")}
   fbq('track', 'PageView');
   if (location.pathname === '/menu') fbq('track', 'ViewContent', { content_name: 'Cardápio', content_category: 'Menu' });
 `;
